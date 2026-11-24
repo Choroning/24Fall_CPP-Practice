@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-24
 
 ## Table of Contents
 
@@ -68,8 +68,8 @@
 - Sections 03 and 04 of Computer Language Ⅱ, the department's sections, are graded together on a relative scale.
 - A student who misses the midterm or final exam or is absent for half or more of the class days receives an F.
 - The assignments are programming assignments and solutions to the chapter exercises. The weeks in which the assignments were given are listed in [5. Weekly Plan and Progress](#5-weekly-plan-and-progress).
-- **Theory Homework:** Students solve the chapter exercises of the textbook and write the answers in the theory homework submission template (.hwp) distributed by the course, and the exercises actually assigned were those of Chapters 1-2, 3, 4, 5, 6, 7, 8, and 9. The problems and their solutions are in the exercises and solutions (`Exercises`, `Solutions`) of each unit.
-- **Lab Assignments:** Students solve the lab problems of Chapters 3-10 in C++ code and submit it. The problems are in the exercises (`Exercises`) of each unit, and the solution code is in the [`Coursework` index](Coursework/README.md).
+- **Theory Homework:** Students solve the chapter exercises of the textbook, and the exercises actually assigned were those of Chapters 1-2, 3, 4, 5, 6, 7, 8, and 9. The problems and their solutions are in the exercises and solutions (`Exercises`, `Solutions`) of each unit.
+- **Lab Assignments:** Students solve the lab problems of Chapters 3-10 in C++ code. The problems are in the exercises (`Exercises`) of each unit, and the solution code is in the [`Coursework` index](Coursework/README.md).
 - **Quiz:** A quiz on the types of inheritance was given in week 12.
 - **Exam Coverage:** The old version of the course Time Table set the midterm coverage to Chapter 1 through Section 6.1 and the final exam coverage to Section 6.2 through Chapter 10.
 
@@ -137,7 +137,7 @@
 | Lab Materials | Lab assignment problems for each chapter (Chapters 3-10) set by the instructor |
 | Lab Decks | Weekly lab decks of Computer Language and Training Ⅱ (weeks 1-7 and 9-15) |
 | Lecture Videos | Videos of the week 5 makeup class on 10/1 (inline functions and C++ structures in Chapter 3), the first period of the week 5 makeup class on 10/2, the week 6 makeup class on 10/9, and the week 7 worked examples of copy constructors in Chapter 5 |
-| Other | Answers to the odd-numbered theory exercises of the textbook, the theory homework submission template, and the old version of the Fall 2024 Computer Language 2 Time Table |
+| Other | Answers to the odd-numbered theory exercises of the textbook and the old version of the Fall 2024 Computer Language 2 Time Table |
 | Supplementary-Unit Reference | ISO/IEC JTC 1/SC 22/WG 21, *Working Draft, Standard for Programming Language C++*, Document N4659, Mar. 2017. |
 
 - The syllabus states that the main textbook would be announced after the semester begins, and the course used 명품 C++ Programming (revised edition) as the textbook. The short source line `명품 C++ Programming, 황기태, Ch N` in the header of the notes refers to this textbook.
