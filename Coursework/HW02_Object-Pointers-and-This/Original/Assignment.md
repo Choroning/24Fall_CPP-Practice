@@ -2,12 +2,10 @@
 
 [Repository Guide](../../../README.md) | [English](Assignment.md) | [한국어](Assignment.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-24
 
 This is the second assignment of section 3 of Computer Language and Training Ⅱ. It consists of one problem from the Week 5 lecture slides, one free coding problem that handles an object through a pointer, and two items that prepare for the next class (an analysis of code from the slides and free code about the `this` pointer).
 
-- **Deadline:** 2024-10-07 (Mon) 13:00, before the class starts. After the deadline the assignment is hidden automatically.
-- **Submission:** Write the answers in the assignment template (.hwp) distributed by the course and submit it in the assignment area of Blackboard.
 - **Contents:** For a coding problem, an analysis of the code must be written together with the code.
 
 ---
