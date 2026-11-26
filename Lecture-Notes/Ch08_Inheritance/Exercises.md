@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -57,7 +57,7 @@ protected:
 
 class ColorPoint : public Point {
     // definition of the ColorPoint class
-    [ 빈칸 ]
+    [ blank ]
 };
 
 int main() {
@@ -82,7 +82,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 RED색으로 (5, 5)에 위치한 점입니다.
 BLUE색으로 (10, 20)에 위치한 점입니다.
 BLACK색으로 (5, 5)에 위치한 점입니다.
@@ -116,7 +116,7 @@ In Figure 1, the element highlighted in red (the name) is `private`, and the ele
 
 **Example Code**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -140,7 +140,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 이름: 홍길동
 국어: 90
 정보: 81
@@ -242,10 +242,10 @@ public:
 int main() {
     A a;
     B b;
-    a.x = 3;      // ①
-    b.y = 3;      // ②
-    a.setX(5);    // ③
-    b.setX(5);    // ④
+    a.x = 3;      // (1)
+    b.y = 3;      // (2)
+    a.setX(5);    // (3)
+    b.setX(5);    // (4)
 }
 ```
 
@@ -306,7 +306,7 @@ dp = ap;
 
 **Problem:** Answer the questions about the following code.
 
-```cpp
+```cpp wide-ok
 class A {
 public:
     A(int x) { cout << "생성자 A " << x << endl; }

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-10-27
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -173,14 +173,14 @@ With the blanks filled, program (1) prints the entered integer plus 1 (entering 
 
 **Explanation:** (1) The entered `Kitae` is stored in `name`, so `Kitae님 환영합니다` is printed. The program prints no newline, but the `<Enter>` the user pressed is reflected on the screen, so the output appears on the next line.
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae
 Kitae님 환영합니다
 ```
 
 (2) The `>>` operator skips leading whitespace and then reads only up to just before the next whitespace character, so only `Kitae` is stored in `name`, and the space after it and `Hwang` remain in the input buffer together with the newline of `<Enter>`. The output is therefore the same as in (1).
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae Hwang
 Kitae님 환영합니다
 ```

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -185,7 +185,7 @@ int main() {
 
 **Chaining:** Multiple `<<` operators can be chained in a single statement.
 
-```cpp
+```cpp wide-ok
 int age = 20;
 double gpa = 3.8;
 
@@ -195,7 +195,7 @@ cout << "Age: " << age << ", GPA: " << gpa << endl;
 
 Unlike C's `printf`, `cout` **automatically detects the type** of the data being output. There is no need for format specifiers like `%d` or `%f`.
 
-```cpp
+```cpp wide-ok
 // C style: must specify format
 printf("Age: %d, GPA: %.1f\n", age, gpa);
 
@@ -211,7 +211,7 @@ cout << "Age: " << age << ", GPA: " << gpa << endl;
 
 C++20 introduced `std::format`, which provides Python-like string formatting. It combines the type safety of `cout` with the readability of format strings.
 
-```cpp
+```cpp wide-ok
 #include <format>
 #include <iostream>
 using namespace std;
@@ -228,7 +228,7 @@ cout << format("Age: {}, GPA: {:.1f}", age, gpa) << endl;
 
 C++23 goes further with `std::print`, which writes directly to the output without needing `cout`.
 
-```cpp
+```cpp wide-ok
 #include <print>
 
 int age = 20;
@@ -293,7 +293,7 @@ cout << (a > b) << endl;       // Output: 1 (true)
 
 The following program prints values of several types, an expression, and a function's return value at once.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 
 double area(int r) {           // return the area of a circle with radius r
@@ -309,7 +309,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 #5.5-3hello1
 n + 5 = 8
 Area is 28.26
@@ -407,7 +407,7 @@ The format specifiers of printf are a way for the programmer to tell the type, s
 
 `cin` is a predefined object of type `istream` that is connected to the standard input (keyboard). The `>>` operator is the **stream extraction operator**, which extracts data from the input stream.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -438,14 +438,14 @@ int main() {
 
 **Chaining:** Multiple `>>` operators can be chained.
 
-```cpp
+```cpp wide-ok
 int a, b;
 cout << "Enter two numbers: ";
 cin >> a >> b;    // reads two integers separated by whitespace
 cout << "Sum: " << a + b << endl;
 ```
 
-```text
+```text wide-ok
 Input:  10 20
 Output: Sum: 30
 ```
@@ -458,7 +458,7 @@ The state `cin` enters when the input does not match the type of the variable, a
 
 The `>>` operator reads only until the next whitespace, which makes it unsuitable for reading strings that contain spaces. The `getline` function reads an **entire line**, including spaces, into a `string` object.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -472,7 +472,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Input:  John Doe
 Output: Hello, John Doe!
 ```
@@ -483,7 +483,7 @@ When `>>` reads a value, it leaves the trailing newline (`'\n'`) in the input bu
 
 **Solution:** Use `cin.ignore()` to discard the leftover newline before calling `getline`.
 
-```cpp
+```cpp wide-ok
 int age;
 string name;
 
@@ -501,7 +501,7 @@ cout << age << " " << name << endl;
 
 **Step-by-step visualization of the problem:**
 
-```text
+```text wide-ok
 User types: 25[Enter]John Doe[Enter]
 
 Step 1: cin >> age;
@@ -562,7 +562,7 @@ cin >> x;              // no format specifier, no &
 
 In C++, variables can be declared anywhere among the statements, not only at the beginning of a block. C has allowed the same since C99, but earlier C (C89) required variables to be declared at the beginning of a block.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -578,7 +578,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter the width>>3
 Enter the height>>5
 The area is 15
@@ -611,7 +611,7 @@ timer = 3;
 
 The expression `cin >> x` itself also has a value. Used as a condition, it is true if the read succeeds and false if the input has ended or a value that does not fit the type of `x` appears. This property allows input of unknown length to be read to the end.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -626,7 +626,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 $ printf '10 20\n30\n' | ./readsum
 count 3, sum 60
 $ printf '10 20 abc 30\n' | ./readsum
@@ -728,7 +728,7 @@ using namespace std;   // import all names from std into the current scope
 
 After this declaration, you can use `cout`, `cin`, `endl`, `string`, `vector`, etc. directly. Because every name declared in `<iostream>` is in the `std` namespace, programs that use `<iostream>` usually place `using namespace std;` after `#include <iostream>`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -740,7 +740,7 @@ int main() {
 
 **Selective using declaration:** Import only specific names.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using std::cout;
 using std::endl;
@@ -864,7 +864,7 @@ C-strings are handled with C string functions (`strcmp()`, `strlen()`, `strcpy()
 
 **String input with `cin`:** `cin >> name;` stores the string read from the keyboard in the `char` array `name` and appends `'\0'`. Because `>>` stops at a whitespace character, only the first word of a string containing spaces is read.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -876,12 +876,12 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter your name>>Michael
 Your name is Michael
 ```
 
-```text
+```text wide-ok
 Enter your name>>Mi chael
 Your name is Mi
 ```
@@ -890,7 +890,7 @@ Up to C++17, `>>` does not check the array size, so entering a string longer tha
 
 The following program compares a password using a C-string and `strcmp()`, and exits when the password `C++` is entered.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>                   // header for strcmp()
 using namespace std;
@@ -911,7 +911,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter the password to exit the program.
 Password>>Java
 Wrong password!
@@ -992,7 +992,7 @@ cout << a[0] << endl;             // 'H'
 
 The following program concatenates strings with `+`, accesses a character with `[]`, reads a string containing spaces with `getline()`, and compares strings with `==`. `getline()` is a global function provided for reading a line into a `string` object.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>                    // header for the string class
 using namespace std;
@@ -1012,7 +1012,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Who sang Falling in love with you (hint: first letter is E)?Elvis Pride
 Wrong. It is Elvis Presley.
 ```
@@ -1073,7 +1073,7 @@ true true -1
 
 **Comparing C strings with `==`.** Even when two `char` arrays hold the same string, `pw == input` is false.
 
-```cpp
+```cpp wide-ok
 char pw[10] = "C++";
 char input[10] = "C++";
 if (pw == input) cout << "== equal" << endl;          // compares the addresses of the arrays
@@ -1081,7 +1081,7 @@ else cout << "== different" << endl;
 if (strcmp(pw, input) == 0) cout << "strcmp equal" << endl;   // compares the contents
 ```
 
-```text
+```text wide-ok
 == different
 strcmp equal
 ```

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -52,13 +52,13 @@
 ```text
 Coursework/HW02_Object-Pointers-and-This/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 포인터로 다루는 Complex 객체 배열
-    ├── Q2.cpp               # 포인터로 객체를 참조하는 Person 클래스
-    ├── Q3.cpp               # 분석 대상인 강의자료의 정적 배열과 동적 배열 코드
-    └── Q4.cpp               # this 포인터를 리턴하는 Counter 클래스
+    ├── Q1.cpp               # an array of Complex objects handled through a pointer
+    ├── Q2.cpp               # the Person class referred to through a pointer
+    ├── Q3.cpp               # the static and dynamic array code of the slides, to be analyzed
+    └── Q4.cpp               # the Counter class that returns the this pointer
 ```
 
 *그림 1. HW2 과제의 디렉토리 구성*
@@ -149,7 +149,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 3.3 실행 결과와 검토
 
-```text
+```text wide-ok
 안녕하세요, 제 이름은 김철수이고 20살입니다.
 안녕하세요, 제 이름은 엘리자베스이고 25살입니다.
 안녕하세요, 제 이름은 엘리자베스이고 31살입니다.

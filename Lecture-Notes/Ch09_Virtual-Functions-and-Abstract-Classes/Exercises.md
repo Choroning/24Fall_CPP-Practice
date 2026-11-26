@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 9
 
@@ -58,7 +58,7 @@ In the class design above, elements marked in red use `private` access control, 
 
 **Example Code:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -84,7 +84,7 @@ int main() {
 
 **Sample Run:**
 
-```text
+```text wide-ok
 [1학년]
 이름: 고길동
 국어: 80
@@ -190,7 +190,7 @@ int main() {
 
 **Sample Run:**
 
-```text
+```text wide-ok
 23.2 마일 = 37.3368 킬로미터
 10.3 리터 = 2.72098 갤런
 섭씨 24.5도 = 화씨 76.1도
@@ -293,7 +293,7 @@ public:
 class B : public A {
 public:
     void g() {
-        // 빈칸
+        // blank
     }
     void f() { cout << "B::f() called" << endl; }
 };
@@ -317,7 +317,7 @@ public:
 
 **Problem:** The following is an example of writing a `Person` class and its derived class `Student`.
 
-```cpp
+```cpp wide-ok
 class Person {
     int id;
 public:

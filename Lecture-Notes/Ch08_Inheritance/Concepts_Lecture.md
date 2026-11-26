@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -109,7 +109,7 @@ class Derived : public Base {
 - **`public` inheritance** is the most common and preserves the IS-A relationship.
 - If `class Student : public Person` is inherited again as `class StudentWorker : public Student`, `StudentWorker` inherits the members of `Student` together with the members that `Student` inherited from `Person`.
 
-```cpp
+```cpp wide-ok
 class Vehicle {
     string brand;
     int year;
@@ -300,7 +300,7 @@ If `Car` inherits from `Engine`, all the public member functions of `Engine` bec
 
 An object of a derived class contains a whole object of the base class inside it. This contained part is called the **base class subobject**; in single inheritance it is usually placed at the very front of the derived class object, followed by the members the derived class adds. Checking Figure 2 with actual sizes and positions gives the following.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -336,7 +336,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 sizeof(Point)=8, sizeof(ColorPoint)=12
 &cp == pp ? 1
 position of color: +8
@@ -591,7 +591,7 @@ Derived d(10, 20);
 
 If a derived class constructor does not specify a base class constructor, the compiler implicitly inserts a call to the base class's default constructor (`: A()`) into that constructor. The same applies to derived class constructors with parameters.
 
-```cpp
+```cpp wide-ok
 class A {
 public:
     A() { cout << "Constructor A" << endl; }
@@ -639,7 +639,7 @@ public:
 
 ### 3.3 Example with Output Trace
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -689,7 +689,7 @@ int main() {
 
 **Output:**
 
-```text
+```text wide-ok
 Employee constructor
 Manager constructor
 Name: Alice
@@ -709,7 +709,7 @@ Employee destructor
 
 With several levels of inheritance, constructors run from the topmost base class and destructors from the bottommost derived class. When `C c;` is declared, the compiler compiles `C()` to call `B()` first and `B()` to call `A()` first, so the calls happen in the order C, B, A, but the constructor bodies run in the order A, B, C.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -739,7 +739,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 Constructor A
 Constructor B
 Constructor C
@@ -834,7 +834,7 @@ When a derived class has an object of another class as a member variable (the co
 
 Destruction follows exactly the reverse of this order.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -873,7 +873,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Vehicle created
 Wheel created
 Engine created
@@ -1106,7 +1106,7 @@ int main() {
 
 In multiple inheritance, the base class constructors run in the **order written in the inheritance list** of the derived class declaration, and the destructors run in the reverse order. If two base classes have members with the same name, using that name through a derived class object is ambiguous, so one must be chosen with the scope resolution operator.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1146,7 +1146,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 MP3 created
 MobilePhone created
 MusicPhone created
@@ -1167,7 +1167,7 @@ MP3 destroyed
 
 Making the diamond problem (Figure 5) concrete with input/output classes gives the following. `BaseIO` holds the input/output mode `mode`, the input class `In` and the output class `Out` each inherit from `BaseIO`, and the input/output class `InOut` inherits from both `In` and `Out`. First, inheriting without `virtual` creates two `BaseIO` objects inside an `InOut` object.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1201,7 +1201,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 BaseIO(1) created
 In created
 BaseIO(2) created
@@ -1215,7 +1215,7 @@ The constructor of `BaseIO` runs twice, and the `mode` reached through `In` (1) 
 
 If `In` and `Out` inherit `BaseIO` virtually, only one `BaseIO` is created. In the following input/output classes, each class has its own member (`readPos`, `writePos`, `safe`) and a constructor that prints a creation message.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1255,7 +1255,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 BaseIO(3) created
 In created
 Out created
@@ -1281,7 +1281,7 @@ ioObj (InOut object)
 
 Virtual inheritance merges the common base class into one, but in exchange the object grows a little. Keeping only the members of the input/output classes of Section 5.3 and comparing the sizes of the two approaches gives the following.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1301,7 +1301,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 no virtual inheritance: sizeof(InOut1)=16
 virtual inheritance:    sizeof(InOut2)=32
 ```
@@ -1332,7 +1332,7 @@ class Base final {
 
 **Preventing function overriding:**
 
-```cpp
+```cpp wide-ok
 class Animal {
 public:
     virtual void speak() { }
@@ -1383,7 +1383,7 @@ public:
 
 C++11 allows a derived class to **inherit** the constructors of the base class through a `using` declaration, avoiding the need to manually write forwarding constructors.
 
-```cpp
+```cpp wide-ok
 class Base {
 public:
     Base(int x) { cout << "Base(int): " << x << endl; }
@@ -1410,7 +1410,7 @@ int main() {
 
 The output is as follows. For `d4`, `Derived()` first calls `Base(0)` in its initializer list, so `Base(int): 0` is printed first.
 
-```text
+```text wide-ok
 Base(int): 42
 Base(int, int): 1, 2
 Base(string): hello

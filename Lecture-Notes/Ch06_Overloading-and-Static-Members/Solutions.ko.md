@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -39,23 +39,23 @@
 
 **코드:** [Lab_Q1.cpp](../../Coursework/Lab06_Overloading-and-Static-Members/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C06Q1.cpp
- * @brief   Q1. 게시판
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Bulletin board
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
 #include <iostream>
 #include <string>
-#define MAX_NO 5        // 게시물의 최대 개수
+#define MAX_NO 5        // maximum number of posts
 using namespace std;
 
 class Board {
-    static int no;       // 현재 게시물의 개수
+    static int no;       // current number of posts
     static string board[MAX_NO];
-    Board() {}           // private 접근 제어로 외부에서 객체 생성 방지
+    Board() {}           // private access control prevents creating objects from outside
 public:
     static void add(string t);
     static void del(int i);
@@ -64,7 +64,7 @@ public:
     static void modify(int no, string newtext);
 };
 
-// 각각의 멤버 함수 정의
+// definitions of each member function
 void Board::add(string t) {
     if (no < MAX_NO) {
         board[no] = t;
@@ -122,7 +122,7 @@ void Board::modify(int no, string newtext) {
 }
 
 
-// static 멤버 변수 외부 선언
+// out-of-class definition of the static member variable
 int Board::no = 0;
 string Board::board[MAX_NO] = {};
 
@@ -137,18 +137,18 @@ int main() {
     Board::add("수업시간에 확인받지 못한 경우에만 업로드하면 됩니다.");
     Board::print();
 
-    // add() 오류 사례 - 게시물 최대 개수 초과
+    // add() error case - maximum number of posts exceeded
     Board::add("소스코드는 압축 없이 개별 파일로 업로드하세요.");
     Board::modify(3, "(수정) 6장 실습과제는 이번주 금요일까지 온라인 제출하세요.");
     Board::print();
 
-    Board::del(5);       // del() 오류 사례 - 존재하지 않는 게시물 삭제 요청
+    Board::del(5);       // del() error case - request to delete a post that does not exist
     Board::del(2);
     Board::print();
     Board::del(0);
     Board::print();
 
-    // modify() 오류 사례 - 존재하지 않는 게시물
+    // modify() error case - post that does not exist
     Board::modify(4, "프로그램 제출기한 엄수바랍니다.");
     Board::add("실습과제 수행 시 PL센터의 도움을 받을 수 있습니다.");
     Board::print();
@@ -176,7 +176,7 @@ int main() {
 
 다음은 두 문제를 고친 `del()`이다. Lab 파일의 코드가 아니라 비교를 위해 고친 구현이며, 같은 `main()`으로 실행하면 출력은 그대로이고 범위 밖 접근이 없어진다.
 
-```cpp
+```cpp wide-ok
 void Board::del(int i) {
     if (i < 0 || i >= no) {
         cout << "삭제 실패! 존재하지 않는 게시물입니다.\n" << endl;
@@ -203,11 +203,11 @@ void Board::del(int i) {
 
 **코드:** [Lab_Q2.cpp](../../Coursework/Lab06_Overloading-and-Static-Members/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C06Q2.cpp
- * @brief   Q2. 구구단
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Multiplication table
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
@@ -234,8 +234,8 @@ void print99(int i = 19) {
 }
 
 int main() {
-    print99(3);     // 3단 출력
-    print99();      // 1 - 9단(전체) 출력
+    print99(3);     // print the 3 times table
+    print99();      // print the 1 - 9 times tables (all)
     
     return 0;
 }
@@ -378,6 +378,6 @@ int main() {
 
 **정답:** ③
 
-**해설:** 범위 지정 연산자 `::`의 왼쪽에는 클래스 이름이 와야 하므로 `StaticTest::getA()`(①)는 옳지만, 객체 이름을 쓴 `s::getA()`는 컴파일 오류이다. static 멤버 함수는 객체를 통해 호출할 수도 있으므로 `s.getA()`(②)와 `p->getA()`(④)도 옳다([6장 3.2절](Concepts_Lecture.ko.md#32-static-멤버의-접근-방법)). 객체를 통해 호출해도 그 객체와 관계없이 클래스에 하나뿐인 static 멤버가 쓰인다.
+**해설:** 범위 지정 연산자 `::`의 왼쪽에는 클래스 이름이 와야 하므로 `StaticTest::getA()`((1))는 옳지만, 객체 이름을 쓴 `s::getA()`는 컴파일 오류이다. static 멤버 함수는 객체를 통해 호출할 수도 있으므로 `s.getA()`((2))와 `p->getA()`((4))도 옳다([6장 3.2절](Concepts_Lecture.ko.md#32-static-멤버의-접근-방법)). 객체를 통해 호출해도 그 객체와 관계없이 클래스에 하나뿐인 static 멤버가 쓰인다.
 
 > **참고:** 이 클래스는 `static int a;`를 선언만 하고 정의하지 않았다. 실제로 `getA()`를 호출하는 프로그램을 링크하려면 클래스 밖에 `int StaticTest::a;`처럼 정의를 두어야 하며, 정의가 없으면 컴파일은 되지만 링크 단계에서 `StaticTest::a`를 찾지 못한다는 오류가 난다([6장 3.1절](Concepts_Lecture.ko.md#31-static-멤버-변수)).

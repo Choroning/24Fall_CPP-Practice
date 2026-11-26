@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-10-27
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -173,14 +173,14 @@ square.c:6:9: error: mixing declarations and code is a C99 extension [-Werror,-W
 
 **해설:** (1) 입력한 `Kitae`가 `name`에 저장되므로 `Kitae님 환영합니다`가 출력된다. 프로그램은 줄바꿈을 출력하지 않지만, 사용자가 누른 `<Enter>`가 화면에 반영되어 출력은 다음 줄에 나타난다.
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae
 Kitae님 환영합니다
 ```
 
 (2) `>>` 연산자는 앞의 공백을 건너뛴 뒤 다음 공백 문자 직전까지만 읽으므로 `name`에는 `Kitae`만 저장되고, 그 뒤의 공백 문자와 `Hwang`은 `<Enter>`의 줄바꿈 문자와 함께 입력 버퍼에 남는다. 따라서 출력은 (1)과 같다.
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae Hwang
 Kitae님 환영합니다
 ```

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -106,7 +106,7 @@ For this reason a compound assignment operator usually returns a reference to `*
 
 ### 2.3 Output and Review
 
-```text
+```text wide-ok
 청춘 20500원 300페이지
 미래 29500원 500페이지
 ```
@@ -159,7 +159,7 @@ bool operator != (Book op) {
 
 ### 3.3 Output and Review
 
-```text
+```text wide-ok
 명품 C++ 입니다.
 두 책은 다른 책입니다.
 ```
@@ -216,7 +216,7 @@ Four points can be considered to make the code more robust.
 
 ### 4.3 Output and Review
 
-```text
+```text wide-ok
 [초기 상태]
 s1: Hello 
 s2: World!

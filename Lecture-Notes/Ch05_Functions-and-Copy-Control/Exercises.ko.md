@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -41,33 +41,33 @@
 
 **프로그램 요구사항:**
 
-1. `main()` 함수의 [ 빈칸 ]을 채우되, 다른 내용은 변경할 수 없다.
+1. `main()` 함수의 `[ blank ]`를 채우되, 다른 내용은 변경할 수 없다.
 2. 필요하면 `Circle` 클래스의 생성자를 추가로 정의할 수 있다.
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
-   Circle x(10), y(5);  // 각각 반지름이 10, 5인 원 객체 생성
+   Circle x(10), y(5);  // create circle objects with radii 10 and 5
 
-   [ 빈칸 ]              // 참조 버전의 mySwap() 호출
+   [ blank ]              // call the reference version of mySwap()
    cout << "x 객체: ";
    x.show();
    cout << "y 객체: ";
    y.show();
    cout << endl;
 
-   [ 빈칸 ]              // 포인터 버전의 mySwap() 호출
+   [ blank ]              // call the pointer version of mySwap()
    cout << "x 객체: ";
    x.show();
    cout << "y 객체: ";
    y.show();
    cout << endl;
 
-   increaseBy(x, y);    // x 객체를 y 객체만큼 증가
+   increaseBy(x, y);    // increase the x object by the y object
    cout << "x 객체: ";
    x.show();
    cout << "y 객체: ";
@@ -79,7 +79,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 x 객체: 반지름이 5인 원
 y 객체: 반지름이 10인 원
 
@@ -112,7 +112,7 @@ char& find(char a[], char c, bool& success);
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -125,7 +125,7 @@ int main() {
       cout << "k를 발견할 수 없음" << endl;
       return 0;
    }
-   loc1 = 'm';          // 'k' 위치에 'm' 기록
+   loc1 = 'm';          // write 'm' at position 'k'
    cout << s << endl;
 
    char& loc2 = find(s, 'k', b);
@@ -133,7 +133,7 @@ int main() {
       cout << "k를 발견할 수 없음" << endl;
       return 0;
    }
-   loc2 = 't';          // 'k' 위치에 't' 기록
+   loc2 = 't';          // write 't' at position 'k'
    cout << s << endl;
 
    return 0;
@@ -142,7 +142,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 Mime
 k를 발견할 수 없음
 
@@ -168,13 +168,13 @@ Program ended with exit code: 0
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Book {
-   char* title;   // 도서 제목 문자열
-   int price;     // 도서 가격
+   char* title;   // book title string
+   int price;     // book price
 public:
    Book(const char* title, int price);
    ~Book();
@@ -186,7 +186,7 @@ public:
 
 int main() {
    Book cpp("C++가이드", 10000);
-   Book java = cpp;  // 복사 생성자 호출
+   Book java = cpp;  // call the copy constructor
    java.set("Java완전정복", 12000);
    cpp.show();
    java.show();
@@ -197,7 +197,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 C++가이드 10000원
 Java완전정복 12000원
 

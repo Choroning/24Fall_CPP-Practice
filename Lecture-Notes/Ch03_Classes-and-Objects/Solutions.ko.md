@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -49,11 +49,11 @@
 
 **코드:** [Lab_Q1.cpp](../../Coursework/Lab03_Classes-and-Objects/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C03Q1.cpp
- * @brief   Q1. 클래스 연습
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Class practice
+ * @author  Cheolwon Park
  * @date    2024-09-26
  */
 
@@ -81,8 +81,8 @@ int Tower::getHeight() {
 
 
 int main() {
-    Tower myTower;          // 1미터
-    Tower seoulTower(100);  // 100미터
+    Tower myTower;          // 1 meter
+    Tower seoulTower(100);  // 100 meters
     cout << "높이는 " << myTower.getHeight() << "미터" << endl;
     cout << "높이는 " << seoulTower.getHeight() << "미터" << endl;
     
@@ -92,7 +92,7 @@ int main() {
 
 **실행 결과:**
 
-```text
+```text wide-ok
 높이는 1미터
 높이는 100미터
 ```
@@ -134,11 +134,11 @@ int main() {
 
 **코드:** [Lab_Q2.cpp](../../Coursework/Lab03_Classes-and-Objects/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C03Q2.cpp
- * @brief   Q2. 커피 머신
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Coffee machine
+ * @author  Cheolwon Park
  * @date    2024-09-26
  */
 
@@ -208,7 +208,7 @@ void CoffeeMachine::fill() {
 
 
 int main() {
-    CoffeeMachine java(5, 8, 2);  // 커피 5, 물 8, 설탕 2로 초기화
+    CoffeeMachine java(5, 8, 2);  // initialize with coffee 5, water 8, sugar 2
     
     java.drinkAmericano();
     java.show();
@@ -235,7 +235,7 @@ int main() {
 
 **실행 결과:**
 
-```text
+```text wide-ok
 커피머신 상태: 커피 = 4   물 = 6   설탕 = 2
 커피머신 상태: 커피 = 3   물 = 4   설탕 = 1
 커피머신 상태: 커피 = 2   물 = 3   설탕 = 1
@@ -454,9 +454,9 @@ int main() {
 
 ### 풀이
 
-**정답:** ①
+**정답:** (1)
 
-**해설:** 인라인 확장은 코드가 짧고 자주 호출되는 함수에 적합하다. ①의 `big()`은 조건 연산자 하나로 이루어진 짧은 함수이므로 가장 알맞다. ②는 자기 자신을 호출하는 재귀 함수이므로 호출하는 곳에 몸체를 끝없이 펼칠 수 없고, ③은 반복문을 가져 몸체가 길고 실행 시간에 비해 호출 오버헤드의 비중이 작다. ④는 `static` 지역 변수를 가지며, 이런 함수도 표준상 인라인으로 선언할 수는 있지만 호출마다 같은 변수를 공유해야 하므로 확장의 이득이 적다. `inline`은 컴파일러에 대한 요청일 뿐이므로, 컴파일러는 ②~④ 같은 함수를 인라인으로 처리하지 않을 수 있다.
+**해설:** 인라인 확장은 코드가 짧고 자주 호출되는 함수에 적합하다. (1)의 `big()`은 조건 연산자 하나로 이루어진 짧은 함수이므로 가장 알맞다. (2)는 자기 자신을 호출하는 재귀 함수이므로 호출하는 곳에 몸체를 끝없이 펼칠 수 없고, (3)은 반복문을 가져 몸체가 길고 실행 시간에 비해 호출 오버헤드의 비중이 작다. (4)는 `static` 지역 변수를 가지며, 이런 함수도 표준상 인라인으로 선언할 수는 있지만 호출마다 같은 변수를 공유해야 하므로 확장의 이득이 적다. `inline`은 컴파일러에 대한 요청일 뿐이므로, 컴파일러는 (2)~(4) 같은 함수를 인라인으로 처리하지 않을 수 있다.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain with the copy constructor why, when an object is passed by value, the constructor message is printed once but the destructor message twice
@@ -61,7 +61,7 @@ All code is compiled and run with the C++17 standard (for example, `g++ -std=c++
 
 The following `Circle` prints a message every time its constructor or destructor runs. `increase()` tries to increase the radius of the circle it receives by 1.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -102,7 +102,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 생성자 실행 radius = 30
 소멸자 실행 radius = 31
 30
@@ -130,7 +130,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 생성자 실행 radius = 30
 31
 소멸자 실행 radius = 31
@@ -260,7 +260,7 @@ int& refReturn(int* p, int index) {
 
 **Problem:** Write `average()`, which returns the average of an integer array through the reference parameter `avg` and returns whether the computation succeeded as its return value. An array size of 0 or less is a failure.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -289,7 +289,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 평균은 2
 매개 변수 오류
 ```
@@ -305,7 +305,7 @@ int main() {
 
 > **Definition:** A **copy constructor** is the constructor called when a new object is initialized from an object of the same class; it takes a reference to its own class as its parameter.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -336,7 +336,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 인자 1개 생성자: 30
 복사 생성자 실행 radius = 30
 원본의 면적 = 2826

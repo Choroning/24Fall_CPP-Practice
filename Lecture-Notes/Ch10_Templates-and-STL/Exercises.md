@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 **Problem Source:** Prof. Younghee Im, Computer Language Ⅱ (DCCS102-04)
 
@@ -92,7 +92,7 @@ Program ended with exit code: 0
 
 **Problem:** The given example code was written to run as follows.
 
-```text
+```text wide-ok
 20과 50 중 더 큰 값은 50
 rect1과 rect2 중 더 큰 것의 면적은 279.48
 
@@ -105,7 +105,7 @@ The error in the example code below can be fixed in two typical ways.
 
 **Example Code:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 

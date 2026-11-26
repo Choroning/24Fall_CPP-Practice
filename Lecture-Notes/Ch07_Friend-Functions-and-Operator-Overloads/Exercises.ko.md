@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-10-27
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -38,7 +38,7 @@
 
 **프로그램 요구사항**
 
-1. [ 빈칸 ]을 완성하되, 주어진 예시 코드는 변경할 수 없다.
+1. `[ blank ]`를 완성하되, 주어진 예시 코드는 변경할 수 없다.
 2. 분모는 `0`이 될 수 없으며, 최종 출력된 분수가 기약분수의 형태가 아니어도 상관없다.
 3. 다음 조건을 만족하는 각 연산자 함수를 작성한다.
    - 멤버 함수로 작성해야 하는 이항 연산자 함수: `분수 + 분수`, `분수 == 분수`, `분수 ^ 정수` (분수의 정수 제곱), `분수 *= 분수`, `분수 / 정수`
@@ -46,13 +46,13 @@
 
 **예시 코드**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Fraction {
-    int num;    // 분자(numerator)
-    int denom;  // 분모(denominator)
+    int num;    // numerator
+    int denom;  // denominator
 public:
     Fraction() { num = denom = 1; }
     Fraction(int n, int d) { num = n; denom = d; }
@@ -60,32 +60,32 @@ public:
         stream << f.num << "/" << f.denom;
         return stream;
     }
-    // 연산자 함수 선언
-    [ 빈칸 ]
+    // operator function declarations
+    [ blank ]
 };
 
-// 연산자 함수 정의
-[ 빈칸 ]
+// operator function definitions
+[ blank ]
 
 int main() {
     Fraction f1(3, 4), f2(2, 5), f3, f4(7, 15), f5(6, 15);
     
-    f3 = f1 + f2;   // 분수 + 분수
+    f3 = f1 + f2;   // fraction + fraction
     cout << f1 << " + " << f2 << " = " << f3 << "\n\n";
     
     if (f2 == f5) cout << f2 << " == " << f5 << "\n\n";
     if (f2 == f4) cout << f2 << " == " << f4 << "\n\n";
     
-    f1 *= f2;       // 분수 *= 분수
+    f1 *= f2;       // fraction *= fraction
     cout << "f1 *= f2 " << "===> f1 = " << f1 << "\n\n";
     
-    f3 = f2 ^ 3;    // 분수 ^ 정수 (분수의 정수 제곱)
+    f3 = f2 ^ 3;    // fraction ^ integer (integer power of a fraction)
     cout << "( " << f2 << " )^3 = " << f3 << "\n\n";
     
-    f3 = f2 / 5;    // 분수 / 정수
+    f3 = f2 / 5;    // fraction / integer
     cout << f2 << " / 5 = " << f3 << "\n\n";
     
-    f3 = ~f2;       // ~ 분수 (분수의 역수)
+    f3 = ~f2;       // ~ fraction (reciprocal)
     cout << "~( " << f2 << " ) = " << f3 << "\n";
     cout << "f2는 변하지 않음! f2 = " << f2 << "\n\n";
     
@@ -105,7 +105,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 3/4 + 2/5 = 23/20
 
 2/5 == 6/15
@@ -140,25 +140,25 @@ Program ended with exit code: 0
 
 **프로그램 요구사항**
 
-1. [ 빈칸 ]을 완성하되, 주어진 예시 코드는 변경할 수 없다.
+1. `[ blank ]`를 완성하되, 주어진 예시 코드는 변경할 수 없다.
 2. 다음 조건을 만족하는 각 연산자 함수를 작성한다.
    - 프렌드 함수로 작성해야 하는 이항 연산자 함수: `정수 + 복소수`, `복소수 * 복소수`, `복소수 -= 복소수`, `복소수 != 복소수`
    - 프렌드 함수로 작성해야 하는 단항 연산자 함수: `~복소수` (켤레복소수), `복소수--` (후위 연산), `++복소수` (전위 연산)
 
 **예시 코드**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Complex {
-    int real;         // 실수부
-    int imaginary;    // 허수부
+    int real;         // real part
+    int imaginary;    // imaginary part
 public:
     Complex(int r = 0, int i = 0) { real = r; imaginary = i; }
     friend ostream& operator<<(ostream& stream, Complex op2);
-    // 연산자 함수 선언
-    [ 빈칸 ]
+    // operator function declarations
+    [ blank ]
 };
 ostream& operator<<(ostream& stream, Complex op2) {
     stream << op2.real;
@@ -168,8 +168,8 @@ ostream& operator<<(ostream& stream, Complex op2) {
 
     return stream;
 }
-// 연산자 함수 정의
-[ 빈칸 ]
+// operator function definitions
+[ blank ]
 
 int main() {
     Complex a(-5, 7), b(2, -3), c;
@@ -209,7 +209,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 [c = 10 + b 실행 후]
 10 + b = 10 + (2-3i) = 12-3i
 
@@ -245,7 +245,7 @@ Program ended with exit code: 0
 
 **프로그램 요구사항**
 
-1. [ 빈칸 ]을 완성하되, 주어진 예시 코드는 변경할 수 없다.
+1. `[ blank ]`를 완성하되, 주어진 예시 코드는 변경할 수 없다.
 2. 모든 `Time` 객체는 정규화(normalize)된 상태, 곧 분과 초가 0~59 사이인 상태를 유지해야 한다(실행 예시의 첫 번째 줄 참고).
 3. 다음 조건을 만족하는 각 연산자 함수를 작성한다.
    - 멤버 함수로 작성해야 하는 연산자 함수: `객체 - 객체` (두 객체의 시간 차), `객체 <= 객체`, `객체[정수]`
@@ -254,7 +254,7 @@ Program ended with exit code: 0
 
 **예시 코드**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -262,18 +262,18 @@ class Time {
     int hour;
     int min;
     int sec;
-    void normalize();    // 분, 초를 0~59 사이로 조정
+    void normalize();    // adjusts minutes and seconds to 0-59
 public:
     Time(int h = 0, int m = 0, int s = 0);
-    // 연산자 함수 선언
-    [ 빈칸 ]
+    // operator function declarations
+    [ blank ]
 };
 Time::Time(int h, int m, int s) {
     hour = h; min = m; sec = s;
     normalize();
 }
-// normalize() 함수 및 연산자 함수 정의
-[ 빈칸 ]
+// definitions of normalize() and the operator functions
+[ blank ]
 
 int main() {
     Time t1(20, 75, 63), t2(2, 50, 59), t3;
@@ -292,9 +292,9 @@ int main() {
 
     cout << t2 << " - " << t2 << " = " << t2 - t2 << "\n\n";
 
-    t3[0] = 3;     // t3의 시간을 3으로 변환
-    t3[1] = 9;     // t3의 분을 9로 변환
-    t3[2] = 27;    // t3의 초를 27로 변환
+    t3[0] = 3;     // sets the hours of t3 to 3
+    t3[1] = 9;     // sets the minutes of t3 to 9
+    t3[2] = 27;    // sets the seconds of t3 to 27
     cout << "변환 후 t3 = " << t3 << "\n\n";
 
     Time t4(11, 18, 27), t5(11, 18, 20);
@@ -315,7 +315,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 t1 = (21:16:3)
 t2 = (2:50:59)
 
@@ -439,7 +439,7 @@ class Sample {
 public:
     int x;
     Sample(int x) { this->x = x; }
-    friend bool isZero(Sample &a);   // 이곳에 주목
+    friend bool isZero(Sample &a);   // note this part
 };
 bool isZero(Sample& a) {
     if (a.x == 0) return true;
@@ -459,7 +459,7 @@ bool isZero(Sample& a) {
 
 **문제:** 다음에 보이는 다형성에 일치하는 다른 사례를 하나만 들어라.
 
-```text
+```text wide-ok
 2 + 3 = 5
 빨강 + 파랑 = 보라
 남자 + 여자 = 결혼
@@ -478,7 +478,7 @@ bool isZero(Sample& a) {
 **문제:** `Power` 클래스의 객체 `a`, `b`에 대해, 다음 중 멤버 함수로 `+` 연산자 함수를 작성할 수 없는 경우는?
 
 ```cpp
-Power a, b;   // Power 클래스에 대해
+Power a, b;   // for the Power class
 ```
 
 - ① `a = a + b`

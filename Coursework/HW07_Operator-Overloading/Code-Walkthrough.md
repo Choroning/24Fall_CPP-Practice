@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -59,11 +59,11 @@ Each of the three solutions puts, in one file, the header includes, the class de
 
 ### 2.1 Full Code
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A7Q1.cpp
- * @brief   Q1. 멤버 함수로 중복한 +=, -= 연산자 (12주차 실습 2-2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The += and -= operators overloaded as member functions (Week 12, Lab 2-2)
+ * @author  Cheolwon Park
  * @date    2024-11-24
  */
 
@@ -148,11 +148,11 @@ int main() {
 
 ### 3.1 Full Code
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A7Q2.cpp
- * @brief   Q2. 두 가지 == 연산자를 갖춘 Book 클래스 (12주차 실습 3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The Book class with two == operators (Week 12, Lab 3)
+ * @author  Cheolwon Park
  * @date    2024-11-24
  */
 
@@ -192,11 +192,11 @@ public:
 int main() {
     Book a("명품 C++", 30000, 500), b("고품 C++", 30000, 500);
     
-    // 책 title 비교
+    // compare the book titles
     if (a == "명품 C++")
         cout << "명품 C++ 입니다." << endl;
     
-    // title, price, pages 모두 비교
+    // compare title, price, and pages
     if (a == b)
         cout << "두 책이 같은 책입니다." << endl;
     else
@@ -242,11 +242,11 @@ Both functions take their parameter by value, so the `string` parameter `op` is 
 
 ### 4.1 Full Code
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A7Q3.cpp
- * @brief   Q3. 연산자 중복 관련 자유 코드 (MyString 클래스)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. Free-form code on operator overloading (the MyString class)
+ * @author  Cheolwon Park
  * @date    2024-11-24
  */
 
@@ -258,26 +258,26 @@ class MyString {
     char* str;
     int len;
 public:
-    // 생성자
+    // constructor
     MyString(const char* s = "") {
         len = strlen(s);
         str = new char[len + 1];
         strcpy(str, s);
     }
     
-    // 복사 생성자
+    // copy constructor
     MyString(const MyString& s) {
         len = s.len;
         str = new char[len + 1];
         strcpy(str, s.str);
     }
     
-    // 소멸자
+    // destructor
     ~MyString() {
         if(str) delete[] str;
     }
     
-    // = 연산자 중복
+    // overload the = operator
     MyString& operator=(const MyString& s) {
         if(this == &s) return *this;
         if(str) delete[] str;
@@ -287,7 +287,7 @@ public:
         return *this;
     }
     
-    // + 연산자 중복 (문자열 연결)
+    // overload the + operator (string concatenation)
     MyString operator+(const MyString& s) {
         char* temp = new char[len + s.len + 1];
         strcpy(temp, str);
@@ -297,17 +297,17 @@ public:
         return result;
     }
     
-    // < 연산자 중복 (사전식 비교)
+    // overload the < operator (lexicographic comparison)
     bool operator<(const MyString& s) {
         return strcmp(str, s.str) < 0;
     }
     
-    // == 연산자 중복
+    // overload the == operator
     bool operator==(const MyString& s) {
         return strcmp(str, s.str) == 0;
     }
 
-    // += 연산자 중복
+    // overload the += operator
     MyString& operator+=(const MyString& s) {
         char* temp = new char[len + s.len + 1];
         strcpy(temp, str);
@@ -318,7 +318,7 @@ public:
         return *this;
     }
     
-    // [] 연산자 중복 (인덱스로 문자 접근)
+    // overload the [] operator (access a character by index)
     char& operator[](int index) {
         if(index < 0 || index >= len) {
             cout << "Index out of range" << endl;
@@ -343,24 +343,24 @@ int main() {
     cout << "s3: " << s3.show() << endl << endl;
     
     cout << "[연산 수행]" << endl;
-    // + 연산자 사용
+    // use the + operator
     s3 = s1 + s2;
     cout << "s1 + s2 = " << s3.show() << endl;
     
-    // += 연산자 사용
+    // use the += operator
     s1 += "C++";
     cout << "s1 += 'C++' = " << s1.show() << endl;
     
-    // < 연산자 사용 (사전식 비교)
+    // use the < operator (lexicographic comparison)
     MyString a("Apple");
     MyString b("Banana");
     if(a < b)
         cout << a.show() << "은 " << b.show() << "보다 사전순으로 앞에 있습니다." << endl;
     
-    // [] 연산자 사용
+    // use the [] operator
     cout << "s2의 첫 번째 문자: " << s2[0] << endl;
     
-    // == 연산자 사용
+    // use the == operator
     MyString str1("Test");
     MyString str2("Test");
     if(str1 == str2)

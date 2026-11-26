@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Write a derived class that overrides pure virtual functions to fit the execution flow defined by an abstract class
@@ -50,7 +50,7 @@ All code is compiled and run with the C++17 standard (for example, `g++ -std=c++
 
 **Problem:** The abstract class `Converter` that converts units is as follows. Inherit it and write a `WonToDollar` class that converts Korean won into dollars. The constructor's argument is the number of won equal to one dollar.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -87,7 +87,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 원을 달러로 바꿉니다. 원을 입력하세요>> 100000
 변환 결과 : 90.9091달러
 ```
@@ -122,7 +122,7 @@ public:
 
 **Problem:** Inherit `Shape` and write an ellipse class `Oval`, a rectangle class `Rect`, and a triangle class `Triangular` so that the following `main()` prints as in the sample run.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -170,7 +170,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 빈대떡 넓이는 628
 찰떡 넓이는 1200
 토스트 넓이는 600
@@ -191,7 +191,7 @@ int main() {
     virtual double getArea() = 0;               // Pure virtual function: Shape is an abstract class
 ```
 
-```text
+```text wide-ok
 빈대떡 넓이는 628
 찰떡 넓이는 1200
 토스트 넓이는 600
@@ -208,7 +208,7 @@ int main() {
 
 **Problem:** Write an `IntStack` that inherits the following abstract class `AbstractStack`. `IntStack` has as `private` members the stack size `capacity`, the number of stored integers `tos` (top of stack), and the dynamically allocated stack memory `int* p`, and it has a constructor that takes one integer argument, a destructor, and definitions of the inherited pure virtual functions.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -265,7 +265,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 push 성공
 push 성공
 스택 full

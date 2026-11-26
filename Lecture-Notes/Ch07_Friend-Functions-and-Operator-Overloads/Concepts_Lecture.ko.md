@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -79,12 +79,12 @@ class Box {
     int width;
 public:
     Box(int w) : width(w) {}
-    friend void printWidth(const Box &b);   // 프렌드 선언
+    friend void printWidth(const Box &b);   // friend declaration
 };
 
-// 정의: 멤버 함수가 아님 (Box:: 범위 지정 없음)
+// Definition: NOT a member function (no Box:: scope)
 void printWidth(const Box &b) {
-    cout << b.width << endl;   // private 멤버에 직접 접근
+    cout << b.width << endl;   // direct access to private member
 }
 ```
 
@@ -108,13 +108,13 @@ class Engine {
     int horsepower;
 public:
     Engine(int hp) : horsepower(hp) {}
-    friend class Car;   // Car가 Engine의 private 멤버에 접근 가능
+    friend class Car;   // Car can access Engine's private members
 };
 
 class Car {
 public:
     void showHP(const Engine &e) {
-        cout << e.horsepower << endl;   // OK: Car는 Engine의 프렌드
+        cout << e.horsepower << endl;   // OK: Car is a friend of Engine
     }
 };
 ```
@@ -145,7 +145,7 @@ public:
 #include <iostream>
 using namespace std;
 
-class Rect;   // 전방 선언: RectManager가 Rect를 먼저 참조하기 때문
+class Rect;   // forward declaration: RectManager refers to Rect first
 
 class RectManager {
 public:
@@ -156,11 +156,11 @@ class Rect {
     int width, height;
 public:
     Rect(int width, int height) { this->width = width; this->height = height; }
-    friend bool RectManager::equals(Rect r, Rect s);   // 다른 클래스의 멤버 함수를 프렌드로 선언
+    friend bool RectManager::equals(Rect r, Rect s);   // member function of another class as friend
 };
 
 bool RectManager::equals(Rect r, Rect s) {
-    return r.width == s.width && r.height == s.height;   // Rect의 private 멤버에 접근
+    return r.width == s.width && r.height == s.height;   // accesses Rect's private members
 }
 
 int main() {
@@ -194,15 +194,15 @@ equal
 연산자 중복이 없으면, 사용자 정의 타입의 연산에 명시적 메서드 호출이 필요하다. 두 접근 방식을 비교하면 다음과 같다.
 
 ```cpp
-// 연산자 중복 없이: 장황하고 읽기 어려움
+// WITHOUT operator overloading: verbose, hard to read
 Vector2D a(1, 2), b(3, 4), c(5, 6);
-Vector2D result = a.add(b).subtract(c);          // 무엇을 계산하는지 알기 어려움
+Vector2D result = a.add(b).subtract(c);          // What does this compute?
 if (result.equals(Vector2D(-1, 0)))
     cout << result.toString() << endl;
 
-// 연산자 중복 사용: 자연스럽고 수학처럼 읽힘
+// WITH operator overloading: natural, reads like math
 Vector2D a(1, 2), b(3, 4), c(5, 6);
-Vector2D result = a + b - c;                     // 명확: (1+3-5, 2+4-6)
+Vector2D result = a + b - c;                     // Obviously: (1+3-5, 2+4-6)
 if (result == Vector2D(-1, 0))
     cout << result << endl;
 ```
@@ -224,7 +224,7 @@ if (result == Vector2D(-1, 0))
 **연산자 중복(Operator Overloading)** 은 사용자 정의 타입(클래스)에 대해 C++ 연산자의 의미를 재정의하는 것이다. `operator` 키워드 뒤에 연산자 기호를 붙여 사용한다.
 
 ```cpp
-Vector2D operator+(const Vector2D &rhs);   // Vector2D에 대해 + 연산자 중복
+Vector2D operator+(const Vector2D &rhs);   // overloads + for Vector2D
 ```
 
 연산자 함수(operator function)의 일반 형식은 `리턴타입 operator연산자(매개변수리스트);`이며, 연산자 함수를 구현하는 방법은 두 가지이다.
@@ -278,10 +278,10 @@ Vector2D operator+(const Vector2D &rhs);   // Vector2D에 대해 + 연산자 중
 *표 8. 멤버 함수와 프렌드 함수로 구현한 연산자 함수의 비교*
 
 ```cpp
-// 멤버: 좌측 피연산자가 *this
+// Member: left operand is *this
 Vector2D Vector2D::operator+(const Vector2D &rhs);
 
-// 프렌드: 양쪽 피연산자 모두 매개변수
+// Friend: both operands are parameters
 friend Vector2D operator+(const Vector2D &lhs, const Vector2D &rhs);
 ```
 
@@ -342,7 +342,7 @@ flowchart TD
 
 표 7에서 `&&`, `||`, `,`(쉼표)는 중복할 수 있는 연산자이지만, 중복하면 기본 타입에서 가지던 중요한 성질 하나를 잃는다. `bool`의 `&&`는 왼쪽 피연산자가 거짓이면 결과가 이미 거짓으로 정해지므로 오른쪽 피연산자를 평가하지 않는다. 이를 **단락 평가(short-circuit evaluation)** 라고 한다. 중복한 `&&`는 연산자 함수의 호출 `operator&&(a, b)`이고, 함수를 호출하려면 인자를 모두 먼저 계산해야 하므로 단락 평가가 일어나지 않는다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -353,7 +353,7 @@ public:
     bool get() const { return value; }
 };
 
-bool operator&&(const Flag &a, const Flag &b) {      // && 중복
+bool operator&&(const Flag &a, const Flag &b) {      // overloading &&
     return a.get() && b.get();
 }
 
@@ -378,7 +378,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [bool의 &&]
 왼쪽 평가
 결과 0
@@ -413,9 +413,9 @@ public:
     }
 };
 
-// 사용
+// Usage
 Vector2D a(1, 2), b(3, 4);
-Vector2D c = a + b;   // a.operator+(b) 호출  →  (4, 6)
+Vector2D c = a + b;   // calls a.operator+(b)  →  (4, 6)
 ```
 
 ### 3.2 프렌드 함수로 구현
@@ -428,15 +428,15 @@ class Color {
 public:
     Color(int r = 0, int g = 0, int b = 0) : r(r), g(g), b(b) {}
 
-    // 좌측 피연산자가 int이므로 프렌드 필요
+    // Left operand is int, not Color → must be friend
     friend Color operator+(int lhs, const Color &rhs) {
         return Color(lhs + rhs.r, lhs + rhs.g, lhs + rhs.b);
     }
 };
 
-// 사용
+// Usage
 Color sky(100, 150, 200);
-Color c = 50 + sky;   // operator+(50, sky) 호출  →  (150, 200, 250)
+Color c = 50 + sky;   // calls operator+(50, sky)  →  (150, 200, 250)
 ```
 
 ### 3.3 복합 대입 연산자
@@ -452,13 +452,13 @@ public:
     Vector2D& operator*=(int scalar) {
         x *= scalar;
         y *= scalar;
-        return *this;   // 참조로 반환
+        return *this;   // return by reference
     }
 };
 
-// 사용
+// Usage
 Vector2D v(3, 4);
-v *= 2;   // v가 (6, 8)이 됨
+v *= 2;   // v becomes (6, 8)
 ```
 
 | 리턴 타입 | 이유 |
@@ -471,7 +471,7 @@ v *= 2;   // v가 (6, 8)이 됨
 
 비교 연산자는 `bool`을 리턴한다. 보통 `const` 멤버 함수로 작성한다.
 
-```cpp
+```cpp wide-ok
 class Vector2D {
     int x, y;
 public:
@@ -482,9 +482,9 @@ public:
     }
 };
 
-// 사용
+// Usage
 Vector2D v1(3, 4), v2(3, 4);
-if (v1 == v2)   // 참: 두 성분이 모두 일치
+if (v1 == v2)   // true: both components match
     cout << "같음" << endl;
 ```
 
@@ -492,7 +492,7 @@ if (v1 == v2)   // 참: 두 성분이 모두 일치
 
 발차기(`kick`)와 주먹(`punch`)의 힘을 가진 `Power` 클래스로 이항 연산자 네 개를 멤버 함수로 작성하면 다음과 같다. 두 `Power` 객체를 더하는 `+`, `Power` 객체에 정수를 더하는 `+`, 두 객체를 비교하는 `==`, 왼쪽 객체에 오른쪽 객체를 더하는 `+=`이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -509,10 +509,10 @@ public:
 };
 
 Power Power::operator+(Power op2) {
-    Power tmp;                       // 결과를 담을 임시 객체
+    Power tmp;                       // temporary object that holds the result
     tmp.kick = this->kick + op2.kick;
     tmp.punch = this->punch + op2.punch;
-    return tmp;                      // 피연산자는 바뀌지 않는다
+    return tmp;                      // the operands do not change
 }
 Power Power::operator+(int op2) {
     Power tmp;
@@ -524,9 +524,9 @@ bool Power::operator==(Power op2) {
     return kick == op2.kick && punch == op2.punch;
 }
 Power &Power::operator+=(Power op2) {
-    kick = kick + op2.kick;          // 왼쪽 피연산자 자신을 바꾼다
+    kick = kick + op2.kick;          // changes the left operand itself
     punch = punch + op2.punch;
-    return *this;                    // 자신의 참조 리턴
+    return *this;                    // returns a reference to itself
 }
 
 int main() {
@@ -543,7 +543,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 kick=7,punch=11
 kick=5,punch=7
 다르다
@@ -576,9 +576,9 @@ public:
     friend Power operator+(Power op1, Power op2);   // a + b
 };
 
-Power operator+(int op1, Power op2) {    // 외부 함수: Power:: 를 붙이지 않는다
+Power operator+(int op1, Power op2) {    // external function: no Power::
     Power tmp;
-    tmp.kick = op1 + op2.kick;           // 프렌드이므로 private 멤버에 접근할 수 있다
+    tmp.kick = op1 + op2.kick;           // as a friend, it can access private members
     tmp.punch = op1 + op2.punch;
     return tmp;
 }
@@ -595,7 +595,7 @@ int main() {
     c.show();
     c = a + b;      // c = operator+(a, b)
     c.show();
-    c = a + 2;      // 2가 Power(2)로 변환되어 operator+(a, Power(2))
+    c = a + 2;      // 2 is converted to Power(2): operator+(a, Power(2))
     c.show();
     return 0;
 }
@@ -632,7 +632,7 @@ class Power {
 public:
     Power(int kick = 0, int punch = 0) { this->kick = kick; this->punch = punch; }
     void show() { cout << "kick=" << kick << ',' << "punch=" << punch << endl; }
-    Power &operator=(int n) {       // 정수를 대입하는 대입 연산자
+    Power &operator=(int n) {       // assignment operator that assigns an integer
         kick = n;
         punch = n;
         return *this;
@@ -643,7 +643,7 @@ int main() {
     Power a(3, 5), b;
     a = 7;                          // a.operator=(7)
     a.show();
-    b = a = 9;                      // b.operator=(a.operator=(9)): 바깥은 복사 대입
+    b = a = 9;                      // b.operator=(a.operator=(9)): the outer one is copy assignment
     a.show();
     b.show();
     return 0;
@@ -676,34 +676,34 @@ class Vector2D {
 public:
     Vector2D(int x = 0, int y = 0) : x(x), y(y) {}
 
-    // ~ 는 수직 벡터를 반환 (원본을 수정하지 않음)
+    // ~ returns the perpendicular vector (does NOT modify the original)
     Vector2D operator~() const {
         return Vector2D(-y, x);
     }
 };
 
-// 사용
+// Usage
 Vector2D v(3, 4);
-Vector2D perp = ~v;   // perp = (-4, 3),  v는 변하지 않음
+Vector2D perp = ~v;   // perp = (-4, 3),  v is unchanged
 ```
 
 논리 부정 연산자 `!`도 같은 방식으로 중복한다. 다음 `Power` 클래스의 `!a`는 `kick`과 `punch`가 모두 0이면 `true`, 아니면 `false`를 리턴한다.
 
-```cpp
+```cpp wide-ok
 class Power {
     int kick, punch;
 public:
     Power(int kick = 0, int punch = 0) { this->kick = kick; this->punch = punch; }
 
-    bool operator!() const {   // 매개변수 없음: *this가 피연산자
+    bool operator!() const {   // no parameters: *this is the operand
         return kick == 0 && punch == 0;
     }
 };
 
-// 사용
+// Usage
 Power a(0, 0), b(5, 5);
-if (!a) cout << "a의 파워가 0이다." << endl;   // 출력됨
-if (!b) cout << "b의 파워가 0이다." << endl;   // 출력되지 않음
+if (!a) cout << "a의 파워가 0이다." << endl;   // printed
+if (!b) cout << "b의 파워가 0이다." << endl;   // not printed
 ```
 
 ### 4.2 프렌드 함수로 구현
@@ -716,15 +716,15 @@ class Color {
 public:
     Color(int r = 0, int g = 0, int b = 0) : r(r), g(g), b(b) {}
 
-    // ~ 는 반전 색상을 반환
+    // ~ returns the inverted color
     friend Color operator~(const Color &obj) {
         return Color(255 - obj.r, 255 - obj.g, 255 - obj.b);
     }
 };
 
-// 사용
+// Usage
 Color red(255, 0, 0);
-Color c = ~red;   // c = (0, 255, 255) (시안),  red는 변하지 않음
+Color c = ~red;   // c = (0, 255, 255) (cyan),  red is unchanged
 ```
 
 ### 4.3 증가 / 감소 연산자
@@ -737,15 +737,15 @@ class Vector2D {
 public:
     Vector2D(int x = 0, int y = 0) : x(x), y(y) {}
 
-    // 전위 --obj: 수정한 후, 수정된 객체를 참조로 반환
+    // Prefix --obj: modify, then return the modified object by reference
     Vector2D& operator--() {
         x--;
         y--;
         return *this;
     }
 
-    // 후위 obj++: 원본을 저장하고, 수정한 후, 저장한 복사본을 값으로 반환
-    Vector2D operator++(int) {   // int는 더미 매개변수
+    // Postfix obj++: save original, modify, return the saved copy by value
+    Vector2D operator++(int) {   // int is a dummy parameter
         Vector2D old = *this;
         x++;
         y++;
@@ -771,7 +771,7 @@ class Color {
 public:
     Color(int r = 0, int g = 0, int b = 0) : r(r), g(g), b(b) {}
 
-    // 전위 ++obj
+    // Prefix ++obj
     friend Color& operator++(Color &obj) {
         obj.r++;
         obj.g++;
@@ -779,7 +779,7 @@ public:
         return obj;
     }
 
-    // 후위 obj--
+    // Postfix obj--
     friend Color operator--(Color &obj, int) {
         Color old = obj;
         obj.r--;
@@ -797,13 +797,13 @@ public:
 전위와 후위의 차이를 정확히 이해하는 것이 중요하다. 먼저 기본 타입 `int`로 동작을 추적하면 다음과 같다.
 
 ```text
- 표현식               단계별 설명                        결과
--------------       ----------------------------    -----------
-int x = 5;          x가 5로 초기화                      x=5
-int a = ++x;        x가 6이 되고, 그 후 a에 값 대입       x=6, a=6
-int b = x++;        b에 값(6) 대입, 그 후 x가 7이 됨      x=7, b=6
-int c = --x;        x가 6이 되고, 그 후 c에 값 대입       x=6, c=6
-int d = x--;        d에 값(6) 대입, 그 후 x가 5가 됨      x=5, d=6
+ Expression         Step-by-step                             Result
+--------------     ------------------------------------     -----------
+int x = 5;         x is initialized to 5                     x=5
+int a = ++x;       x becomes 6, THEN a gets the value        x=6, a=6
+int b = x++;       b gets the value (6), THEN x becomes 7    x=7, b=6
+int c = --x;       x becomes 6, THEN c gets the value        x=6, c=6
+int d = x--;       d gets the value (6), THEN x becomes 5    x=5, d=6
 ```
 
 *그림 2. `int` 변수에 대한 전위와 후위 연산의 단계별 추적*
@@ -821,17 +821,17 @@ public:
     Counter(int v = 0) : value(v) {}
     int getValue() const { return value; }
 
-    // 전위 ++obj: 먼저 수정, 수정된 객체를 참조로 반환
+    // Prefix ++obj: modify first, return modified object by REFERENCE
     Counter& operator++() {
-        value++;            // 단계 1: 수정
-        return *this;       // 단계 2: 수정된 객체 반환
+        value++;            // Step 1: modify
+        return *this;       // Step 2: return the modified object
     }
 
-    // 후위 obj++: 이전 상태 저장, 수정, 이전 상태를 값으로 반환
+    // Postfix obj++: save old state, modify, return OLD state by VALUE
     Counter operator++(int) {
-        Counter old = *this;  // 단계 1: 이전 상태 저장
-        value++;              // 단계 2: 수정
-        return old;           // 단계 3: 이전 상태(복사본) 반환
+        Counter old = *this;  // Step 1: save old state
+        value++;              // Step 2: modify
+        return old;           // Step 3: return the old state (copy)
     }
 };
 ```
@@ -839,11 +839,11 @@ public:
 클래스의 추적은 다음과 같다.
 
 ```text
- 코드                      value (이전)    리턴값          value (이후)
----------------------    ------------   ------   -----------------------
-Counter x(5);                 -          -                  5
-Counter a = ++x;              5          6        6 (먼저 수정, 새 값 리턴)
-Counter b = x++;              6          6       7 (이전 값 리턴, 그 후 수정)
+Code                   value (before)     returned             value (after)
+------------------     --------------     --------     -----------------------------
+Counter x(5);                -                -                      5
+Counter a = ++x;             5                6         6 (modify first, return new)
+Counter b = x++;             6                6         7 (return old, then modify)
 ```
 
 *그림 3. `Counter` 객체에 대한 전위와 후위 연산의 추적*
@@ -866,20 +866,20 @@ class Power {
 public:
     Power(int kick = 0, int punch = 0) { this->kick = kick; this->punch = punch; }
     void show() { cout << "kick=" << kick << ',' << "punch=" << punch << endl; }
-    Power &operator++();            // 전위 ++a
-    Power operator++(int);          // 후위 a++
+    Power &operator++();            // prefix ++a
+    Power operator++(int);          // postfix a++
 };
 
 Power &Power::operator++() {
     kick++;
     punch++;
-    return *this;                   // 변경된 객체 자신(a)의 참조 리턴
+    return *this;                   // returns a reference to the changed object itself (a)
 }
 Power Power::operator++(int) {
-    Power tmp = *this;              // 증가 이전의 객체 상태 저장
+    Power tmp = *this;              // saves the state of the object before the increment
     kick++;
     punch++;
-    return tmp;                     // 증가 이전의 상태 리턴
+    return tmp;                     // returns the state before the increment
 }
 
 int main() {
@@ -921,20 +921,20 @@ class Power {
 public:
     Power(int kick = 0, int punch = 0) { this->kick = kick; this->punch = punch; }
     void show() { cout << "kick=" << kick << ',' << "punch=" << punch << endl; }
-    friend Power &operator++(Power &op);        // 전위 ++ 연산자 함수 프렌드 선언
-    friend Power operator++(Power &op, int);    // 후위 ++ 연산자 함수 프렌드 선언
+    friend Power &operator++(Power &op);        // friend declaration of the prefix ++ operator function
+    friend Power operator++(Power &op, int);    // friend declaration of the postfix ++ operator function
 };
 
-Power &operator++(Power &op) {      // 참조 매개변수: 원본 a를 바꾼다
+Power &operator++(Power &op) {      // reference parameter: changes the original a
     op.kick++;
     op.punch++;
-    return op;                      // 연산 결과 리턴
+    return op;                      // returns the result of the operation
 }
 Power operator++(Power &op, int) {
-    Power tmp = op;                 // 변경하기 전의 op 상태 저장
+    Power tmp = op;                 // saves the state of op before the change
     op.kick++;
     op.punch++;
-    return tmp;                     // 변경 이전의 op 리턴
+    return tmp;                     // returns op as it was before the change
 }
 
 int main() {
@@ -966,7 +966,7 @@ kick=4,punch=6
 
 삽입 연산자 `<<`는 좌측 피연산자가 `ostream`이므로 반드시 **프렌드**(또는 자유 함수)여야 한다.
 
-```cpp
+```cpp wide-ok
 class Vector2D {
     int x, y;
 public:
@@ -974,13 +974,13 @@ public:
 
     friend ostream& operator<<(ostream &out, const Vector2D &v) {
         out << "(" << v.x << ", " << v.y << ")";
-        return out;   // 연쇄를 위해 out 반환
+        return out;   // return out for chaining
     }
 };
 
-// 사용
+// Usage
 Vector2D v(3, 4);
-cout << "값: " << v << endl;   // "값: (3, 4)" 출력
+cout << "값: " << v << endl;   // prints "Value: (3, 4)"
 ```
 
 | 사항 | 설명 |
@@ -1004,14 +1004,14 @@ public:
     Vector2D(int x = 0, int y = 0) : x(x), y(y) {}
 
     friend istream& operator>>(istream &in, Vector2D &v) {
-        in >> v.x >> v.y;   // "3 4" 형태의 입력을 기대
+        in >> v.x >> v.y;   // expects input like "3 4"
         return in;
     }
 };
 
-// 사용
+// Usage
 Vector2D v;
-cin >> v;   // 사용자가 "3 4" 입력
+cin >> v;   // user types "3 4"
 ```
 
 ### 5.3 참조를 리턴하는 `<<` 연산자
@@ -1028,13 +1028,13 @@ class Power {
 public:
     Power(int kick = 0, int punch = 0) { this->kick = kick; this->punch = punch; }
     void show() { cout << "kick=" << kick << ',' << "punch=" << punch << endl; }
-    Power &operator<<(int n);       // 연산 후 Power 객체의 참조 리턴
+    Power &operator<<(int n);       // returns a reference to the Power object after the operation
 };
 
 Power &Power::operator<<(int n) {
     kick += n;
     punch += n;
-    return *this;                   // 이 객체의 참조 리턴
+    return *this;                   // returns a reference to this object
 }
 
 int main() {
@@ -1081,16 +1081,16 @@ public:
             case 0: return year;
             case 1: return month;
             case 2: return day;
-            default: return year;   // 기본값
+            default: return year;   // fallback
         }
     }
 };
 
-// 사용
+// Usage
 Date d(2026, 3, 16);
-d[0] = 2025;   // year를 2025로 설정
-d[1] = 12;     // month를 12로 설정
-d[2] = 25;     // day를 25로 설정
+d[0] = 2025;   // sets year to 2025
+d[1] = 12;     // sets month to 12
+d[2] = 25;     // sets day to 25
 cout << d[0] << "-" << d[1] << "-" << d[2] << endl;   // 2025-12-25
 ```
 
@@ -1111,20 +1111,20 @@ using namespace std;
 class IntArray {
     int data[3] = {10, 20, 30};
 public:
-    int &operator[](int i) { return data[i]; }               // 비const 객체용: 읽기와 쓰기
-    const int &operator[](int i) const { return data[i]; }   // const 객체용: 읽기만
+    int &operator[](int i) { return data[i]; }               // for non-const objects: read and write
+    const int &operator[](int i) const { return data[i]; }   // for const objects: read only
 };
 
-void print(const IntArray &arr) {        // arr는 const 참조
+void print(const IntArray &arr) {        // arr is a const reference
     for (int i = 0; i < 3; i++)
-        cout << arr[i] << ' ';           // const 버전이 호출된다
+        cout << arr[i] << ' ';           // the const version is called
     cout << endl;
-    // arr[0] = 0;                       // 컴파일 오류: const int&에 대입할 수 없음
+    // arr[0] = 0;                       // compile error: cannot assign to a const int&
 }
 
 int main() {
     IntArray a;
-    a[1] = 25;                           // 비const 버전이 호출된다
+    a[1] = 25;                           // the non-const version is called
     print(a);
     return 0;
 }
@@ -1146,7 +1146,7 @@ int main() {
 
 `operator+`, `operator==`, `operator<<`가 함께 자연스럽게 동작하는 완전한 프로그램은 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1156,17 +1156,17 @@ class Vector2D {
 public:
     Vector2D(int x = 0, int y = 0) : x(x), y(y) {}
 
-    // 이항 +  (멤버: 좌측 피연산자가 *this)
+    // Binary +  (member: left operand is *this)
     Vector2D operator+(const Vector2D &rhs) const {
         return Vector2D(x + rhs.x, y + rhs.y);
     }
 
-    // 비교 ==  (멤버: const, bool 반환)
+    // Comparison ==  (member: const, returns bool)
     bool operator==(const Vector2D &rhs) const {
         return x == rhs.x && y == rhs.y;
     }
 
-    // 스트림 <<  (프렌드: 좌측 피연산자가 ostream이지 Vector2D가 아님)
+    // Stream <<  (friend: left operand is ostream, not Vector2D)
     friend ostream& operator<<(ostream &out, const Vector2D &v) {
         out << "(" << v.x << ", " << v.y << ")";
         return out;
@@ -1180,7 +1180,7 @@ int main() {
     cout << a << " + " << b << " = " << c << endl;   // (1, 2) + (3, 4) = (4, 6)
 
     if (c == Vector2D(4, 6))
-        cout << "같음!" << endl;       // 같음!
+        cout << "같음!" << endl;       // Equal!
 
     Vector2D d = a + b + Vector2D(5, 4);
     cout << "(1,2) + (3,4) + (5,4) = " << d << endl;  // (1,2) + (3,4) + (5,4) = (9, 10)
@@ -1191,7 +1191,7 @@ int main() {
 
 **예상 출력:**
 
-```text
+```text wide-ok
 (1, 2) + (3, 4) = (4, 6)
 같음!
 (1,2) + (3,4) + (5,4) = (9, 10)
@@ -1206,13 +1206,13 @@ int main() {
 ### 8.1 후위에서 `(int)` 더미 매개변수를 빠뜨림
 
 ```cpp
-// 잘못된 코드: 둘 다 전위가 된다!
-Counter& operator++();       // 이것은 전위 ++obj
-Counter operator++();        // 오류: 반환 타입만으로는 중복할 수 없음
+// WRONG: both are prefix!
+Counter& operator++();       // This is prefix ++obj
+Counter operator++();        // ERROR: cannot overload on return type alone
 
-// 올바른 코드: int 더미로 구분
-Counter& operator++();       // 전위  ++obj
-Counter operator++(int);     // 후위 obj++   (int가 더미 매개변수)
+// CORRECT: use int dummy to distinguish
+Counter& operator++();       // Prefix  ++obj
+Counter operator++(int);     // Postfix obj++   (int is the dummy parameter)
 ```
 
 `int` 매개변수는 실제로 사용되지 않는다. 유일한 목적은 컴파일러가 전위와 후위를 구분할 수 있게 하는 것이다.
@@ -1220,18 +1220,18 @@ Counter operator++(int);     // 후위 obj++   (int가 더미 매개변수)
 ### 8.2 참조로 리턴해야 할 때 값으로 리턴
 
 ```cpp
-// 잘못된 코드: 복합 대입에서 값으로 반환
-Vector2D operator+=(const Vector2D &rhs) {   // Vector2D&이어야 함
+// WRONG: returning by value in compound assignment
+Vector2D operator+=(const Vector2D &rhs) {   // Should be Vector2D&
     x += rhs.x;
     y += rhs.y;
-    return *this;   // 복사본을 반환: (a += b) += c에서 두 번째 +=가 임시 객체에 적용됨
+    return *this;   // Returns a COPY: in (a += b) += c, the second += applies to a temporary
 }
 
-// 올바른 코드: 참조로 반환
+// CORRECT: return by reference
 Vector2D& operator+=(const Vector2D &rhs) {
     x += rhs.x;
     y += rhs.y;
-    return *this;   // 실제 객체를 반환: 연쇄가 동작함
+    return *this;   // Returns the actual object: chaining works
 }
 ```
 
@@ -1242,18 +1242,18 @@ Vector2D& operator+=(const Vector2D &rhs) {
 ### 8.3 복합 대입 연산자에서 `*this` 리턴을 잊음
 
 ```cpp
-// 잘못된 코드: 객체를 수정하지만 반환을 잊음
-void operator+=(const Vector2D &rhs) {   // void 반환: 연쇄 불가!
+// WRONG: modifies the object but forgets to return it
+void operator+=(const Vector2D &rhs) {   // void return: cannot chain!
     x += rhs.x;
     y += rhs.y;
-    // 빠짐: return *this;
+    // Missing: return *this;
 }
 
-// 올바른 코드:
+// CORRECT:
 Vector2D& operator+=(const Vector2D &rhs) {
     x += rhs.x;
     y += rhs.y;
-    return *this;   // a += b += c 가능하게 함
+    return *this;   // Enables  a += b += c
 }
 ```
 
@@ -1277,20 +1277,20 @@ Vector2D& operator+=(const Vector2D &rhs) {
 ### 8.5 operator<<를 프렌드가 아닌 멤버 함수로 만듦
 
 ```cpp
-// 잘못된 코드: operator<<를 멤버 함수로 구현
+// WRONG: operator<< as member function
 class Vector2D {
     int x, y;
 public:
-    // 컴파일은 되지만 호출 구문이 거꾸로:
-    //     vec << cout;     가 아니라     cout << vec;   이어야 함
+    // This compiles, but the calling syntax is backwards:
+    //     vec << cout;     instead of     cout << vec;
     ostream& operator<<(ostream &out) {
         out << "(" << x << ", " << y << ")";
         return out;
     }
 };
-// 사용:  v << cout;  // 컴파일은 되지만 이상해 보임!
+// Usage:  v << cout;  // Compiles but looks wrong!
 
-// 올바른 코드: operator<<를 프렌드 함수로 구현
+// CORRECT: operator<< as friend function
 class Vector2D {
     int x, y;
 public:
@@ -1299,7 +1299,7 @@ public:
         return out;
     }
 };
-// 사용:  cout << v;  // 자연스럽고 올바름!
+// Usage:  cout << v;  // Natural and correct!
 ```
 
 > **핵심:** 스트림 출력에서 `<<`의 좌측 피연산자는 `ostream`이지 자신의 클래스가 아니다. `ostream`에 멤버 함수를 추가할 수 없으므로, 스트림 출력용 `operator<<`는 **반드시** 프렌드 또는 자유 함수여야 한다.
@@ -1314,7 +1314,7 @@ class Point {
     int x, y;
 public:
     Point(int x = 0, int y = 0) : x(x), y(y) {}
-    friend ostream operator<<(ostream os, const Point &p);   // 잘못: ostream을 값으로 받고 값으로 리턴
+    friend ostream operator<<(ostream os, const Point &p);   // wrong: takes and returns ostream by value
 };
 
 ostream operator<<(ostream os, const Point &p) {
@@ -1346,7 +1346,7 @@ class Power {
 public:
     Power(int k = 0) : kick(k) {}
     int get() const { return kick; }
-    Power operator+(const Power &op2) {   // 잘못: 왼쪽 피연산자 자신을 바꾼다
+    Power operator+(const Power &op2) {   // wrong: changes the left operand itself
         kick += op2.kick;
         return *this;
     }

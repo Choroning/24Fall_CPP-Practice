@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 스트림과 버퍼의 개념을 설명하고 표준 스트림 객체 `cin`, `cout`, `cerr`, `clog`의 차이를 구별할 수 있다
@@ -124,14 +124,14 @@ C++ 스트림은 C의 `FILE *`과 달리 객체이므로 연산자와 멤버 함
 
 ```cpp
 cout << "1 cout\n";
-cerr << "2 cerr\n";      // cerr는 cout에 묶여 있으므로 쓰기 전에 cout을 플러시한다
+cerr << "2 cerr\n";      // cerr is tied to cout, so cout is flushed before writing
 cout << "3 cout\n";
-clog << "4 clog\n";      // clog는 묶여 있지 않으므로 cout의 버퍼에 "3 cout"이 남아 있을 수 있다
+clog << "4 clog\n";      // clog is not tied, so "3 cout" may still be in cout's buffer
 cout << "5 cout\n";
 ```
 
 ```text
-$ ./tie_order                터미널에 출력        $ ./tie_order 2>&1 | cat     파이프에 출력
+$ ./tie_order                to the terminal      $ ./tie_order 2>&1 | cat     to a pipe
 1 cout                                            1 cout
 2 cerr                                            2 cerr
 3 cout                                            4 clog
@@ -235,9 +235,9 @@ C++ 프로그램에서도 `printf`, `scanf` 같은 C 표준 입출력 함수를 
 
 ```cpp
 int main() {
-    ios_base::sync_with_stdio(false);   // C 표준 입출력과의 동기화를 끈다 (첫 입출력 전에 호출)
-    cin.tie(nullptr);                   // cin이 읽기 전에 cout을 플러시하지 않게 한다
-    // ... 이후에는 cin과 cout만 사용한다
+    ios_base::sync_with_stdio(false);   // turns off synchronization with C standard I/O (call before the first I/O)
+    cin.tie(nullptr);                   // stops cin from flushing cout before each read
+    // ... from here on, use only cin and cout
 }
 ```
 
@@ -266,9 +266,9 @@ ostream& put(char ch);
 `put()`은 문자 하나를 출력 스트림에 넣고 자기 자신(`*this`)의 참조를 리턴한다. 매개변수가 `char`이므로 정수를 넘기면 그 코드 값의 문자가 출력된다. 같은 65라도 `cout << 65`는 텍스트 `65`를, `cout.put(65)`는 문자 `A`를 출력한다.
 
 ```cpp
-cout.put('C').put('+').put('+').put('\n');   // C++와 개행을 출력한다
-cout << 65 << ' ';                           // 정수 65를 텍스트 "65"로 바꾸어 출력한다
-cout.put(65);                                // 코드 값 65의 문자 'A'를 출력한다
+cout.put('C').put('+').put('+').put('\n');   // outputs C++ and a newline
+cout << 65 << ' ';                           // converts the integer 65 to the text "65"
+cout.put(65);                                // outputs the character 'A' with code value 65
 ```
 
 ### 2.2 `write()`
@@ -281,8 +281,8 @@ ostream& write(const char* s, streamsize n);
 
 ```cpp
 const char* msg = "Hello, stream world";
-cout.write(msg, 5);                          // 앞의 5바이트 "Hello"만 출력한다
-cout.write(msg, strlen(msg)).put('\n');      // 문자열 전체를 출력한다
+cout.write(msg, 5);                          // outputs only the first 5 bytes, "Hello"
+cout.write(msg, strlen(msg)).put('\n');      // outputs the whole string
 ```
 
 > **주의:** `write(msg, n)`에서 `n`이 실제 데이터보다 크면 문자열 뒤의 메모리까지 읽어 출력하므로 정의되지 않은 동작이 된다. 문자열 전체를 출력하려면 `strlen(msg)`처럼 실제 길이를 넘긴다.
@@ -362,7 +362,7 @@ before flush, after flush
 
 ```cpp
 int ch;
-while ((ch = cin.get()) != EOF)   // ch는 int여야 EOF와 문자를 구별할 수 있다
+while ((ch = cin.get()) != EOF)   // ch must be an int to tell EOF from a character
     cout.put(ch);
 ```
 
@@ -426,22 +426,22 @@ istream& getline(char* s, streamsize n, char delim = '\n');
 ```cpp
 int ch;
 int count = 0;
-while ((ch = cin.get()) != '\n' && ch != EOF) {   // 공백을 포함한 모든 문자를 읽는다
+while ((ch = cin.get()) != '\n' && ch != EOF) {   // reads every character, spaces included
     cout.put(ch);
     count++;
 }
 cout << " (" << count << " characters)" << endl;
 
 int year;
-cin >> year;                         // 2024 뒤의 공백에서 멈춘다
+cin >> year;                         // stops at the space after 2024
 string word;
-cin >> word;                         // 공백을 건너뛰고 "fall"을 읽은 뒤 '\n'에서 멈춘다
+cin >> word;                         // skips the space, reads "fall", stops at '\n'
 cout << "year=" << year << ", word=" << word << endl;
-cout << "next code: " << cin.peek() << endl;      // '\n'(10)이 아직 스트림에 있다
+cout << "next code: " << cin.peek() << endl;      // the '\n' (10) is still in the stream
 
-cin.ignore(100, '\n');               // '\n'까지 꺼내 버린다
+cin.ignore(100, '\n');               // discards characters up to and including '\n'
 char name[20];
-cin.getline(name, 20);               // "Kim Minsu"를 읽고 '\n'을 버린다
+cin.getline(name, 20);               // reads "Kim Minsu" and discards the '\n'
 cout << "name=" << name << ", gcount=" << cin.gcount() << endl;
 ```
 
@@ -540,21 +540,21 @@ C++11부터 표준은 변환할 수 없는 입력에는 0을, 범위를 넘는 �
 
 ```cpp
 int n = -1;
-cin >> n;                            // "abc"는 정수가 아니다
+cin >> n;                            // "abc" is not an integer
 cout << "after reading abc: n=" << n << endl;
 showState(cin);
 
-cin >> n;                            // failbit가 남아 있으므로 즉시 실패한다
+cin >> n;                            // fails at once because failbit is still set
 cout << "second attempt without clear: n=" << n << endl;
 
-cin.clear();                         // 상태를 goodbit로 되돌린다
-cin.ignore(numeric_limits<streamsize>::max(), ' ');   // "abc "를 버린다
+cin.clear();                         // resets the state to goodbit
+cin.ignore(numeric_limits<streamsize>::max(), ' ');   // drops "abc "
 cin >> n;
 cout << "after clear and ignore: n=" << n << endl;
 showState(cin);
 
 int sum = 0, value;
-while (true) {                       // 나머지를 읽으며 잘못된 토큰은 건너뛴다
+while (true) {                       // reads the rest, skipping bad tokens
     if (cin >> value) {
         sum += value;
     } else if (cin.eof()) {
@@ -587,7 +587,7 @@ sum of the remaining integers: 25
 
 ```cpp
 int x, sum = 0;
-while (cin >> x)          // 읽기에 성공하는 동안 반복한다
+while (cin >> x)          // repeats while reads succeed
     sum += x;
 ```
 
@@ -635,9 +635,9 @@ while (cin >> x)          // 읽기에 성공하는 동안 반복한다
 
 ```cpp
 cout << 255 << ' ';                          // 255
-cout.setf(ios::hex, ios::basefield);         // basefield 안에서 dec를 hex로 바꾼다
+cout.setf(ios::hex, ios::basefield);         // replaces dec with hex inside basefield
 cout << 255 << ' ';                          // ff
-cout.setf(ios::showbase | ios::uppercase);   // 두 플래그를 더한다
+cout.setf(ios::showbase | ios::uppercase);   // adds two flags
 cout << 255 << endl;                         // 0XFF
 ```
 
@@ -726,7 +726,7 @@ cout << left << setw(10) << "Item" << right << setw(5) << "Qty"
      << setw(10) << "Price" << setw(10) << "Total" << '\n';
 cout << setfill('-') << setw(35) << "" << setfill(' ') << '\n';
 
-cout << fixed << setprecision(2);            // 이 두 설정은 바꿀 때까지 유지된다
+cout << fixed << setprecision(2);            // these two settings stay until changed
 double sum = 0;
 for (const Item& it : items) {
     double total = it.quantity * it.price;
@@ -758,12 +758,12 @@ false 0
 포맷 플래그, 채움 문자, 정밀도는 바꿀 때까지 유지되므로, 함수 안에서 `cout`의 형식을 바꾸고 되돌리지 않으면 그 함수를 호출한 쪽의 출력까지 바뀐다. 예를 들어 금액을 출력하는 함수가 `fixed`와 정밀도 2를 설정하고 끝나면, 그 뒤에 출력하는 모든 실수가 소수점 아래 두 자리로 나온다. 형식을 바꾸는 함수는 처음에 현재 상태를 저장하고 끝에서 되돌린다.
 
 ```cpp
-ios::fmtflags saved = cout.flags();          // 포맷 플래그 전체를 저장한다
+ios::fmtflags saved = cout.flags();          // saves every format flag
 streamsize savedPrecision = cout.precision();
 cout.setf(ios::showpos | ios::showpoint);
 cout.precision(5);
 cout << 2.5 << ' ' << 10 << endl;            // "+2.5000 +10"
-cout.flags(saved);                           // 플래그를 되돌린다
+cout.flags(saved);                           // restores the flags
 cout.precision(savedPrecision);
 cout << 2.5 << ' ' << 10 << endl;            // "2.5 10"
 ```
@@ -805,7 +805,7 @@ C++20의 `std::format`은 형식을 스트림의 상태로 기억하지 않고 �
 ```cpp
 ostream& operator<<(ostream& out, const Point& p) {
     out << '(' << p.x << ", " << p.y << ')';
-    return out;                                  // 스트림을 리턴해야 연쇄할 수 있다
+    return out;                                  // returning the stream allows chaining
 }
 ```
 
@@ -821,12 +821,12 @@ ostream& operator<<(ostream& out, const Point& p) {
 istream& operator>>(istream& in, Point& p) {
     char open, comma, close;
     int x, y;
-    if (in >> open >> x >> comma >> y >> close) {   // >>가 각 부분 앞의 공백을 건너뛴다
+    if (in >> open >> x >> comma >> y >> close) {   // >> skips spaces before each part
         if (open == '(' && comma == ',' && close == ')') {
-            p = Point(x, y);                     // 모두 읽은 뒤에만 p를 바꾼다
+            p = Point(x, y);                     // changes p only after a complete read
             return in;
         }
-        in.setstate(ios::failbit);               // 형식이 틀렸으므로 실패를 알린다
+        in.setstate(ios::failbit);               // the shape is wrong: report failure
     }
     return in;
 }
@@ -859,9 +859,9 @@ fail=1, last good value (10, 20)
 매개변수가 없는 조작자는 스트림의 참조를 받아 스트림의 참조를 리턴하는 함수이다. `ostream`은 이런 함수의 포인터를 받는 `<<`를 멤버로 가지고 있으며, 이 연산자는 받은 함수를 자기 자신에 대해 호출한다[1].
 
 ```cpp
-// ostream의 멤버 (개념적으로 보인 것)
+// a member of ostream (shown conceptually)
 ostream& ostream::operator<<(ostream& (*pf)(ostream&)) {
-    return pf(*this);                   // cout << endl은 endl(cout)을 호출한다
+    return pf(*this);                   // cout << endl calls endl(cout)
 }
 ```
 
@@ -870,9 +870,9 @@ ostream& ostream::operator<<(ostream& (*pf)(ostream&)) {
 ```text
 cout << "Hi" << endl << 42;
 
-(cout << "Hi")            → cout을 리턴
-       << endl            → cout.operator<<(endl) → endl(cout) → '\n' 출력, 플러시, cout을 리턴
-               << 42      → cout.operator<<(42)   → "42" 출력
+(cout << "Hi")            → returns cout
+       << endl            → cout.operator<<(endl) → endl(cout) → outputs '\n', flushes, returns cout
+               << 42      → cout.operator<<(42)   → outputs "42"
 ```
 
 *그림 3. 조작자 `endl`이 연쇄 안에서 호출되는 과정*
@@ -882,11 +882,11 @@ cout << "Hi" << endl << 42;
 같은 모양의 함수를 만들면 그것이 곧 사용자 조작자이다. [Example_UserManipulators.cpp](Example_UserManipulators.cpp)의 `bar`는 구분자를 출력하고, `money`는 여러 형식 설정을 한 번에 바꾼다.
 
 ```cpp
-ostream& bar(ostream& out) {                     // 조작자는 이 모양의 함수이다
+ostream& bar(ostream& out) {                     // a manipulator is a function of this shape
     return out << " | ";
 }
 
-ostream& money(ostream& out) {                   // 여러 설정을 한 번에 바꾼다
+ostream& money(ostream& out) {                   // changes several settings at once
     out.setf(ios::fixed, ios::floatfield);
     out.precision(2);
     return out << '$';
@@ -903,7 +903,7 @@ cout << money << 1234.5 << endl;                             // $1234.50
 `setw(10)`처럼 인자를 받는 조작자는 함수 포인터 하나로 만들 수 없다. `<<`에 넘어가는 것은 함수 호출의 결과값이기 때문이다. 표준 라이브러리는 `setw(n)`이 `n`을 담은 객체를 리턴하고, 그 객체 타입에 대한 `<<`가 `width(n)`을 호출하도록 구현한다. 사용자도 같은 방법으로, 인자를 저장하는 클래스와 그 클래스에 대한 `<<`를 정의한다.
 
 ```cpp
-class Repeat {                                   // 인자가 있는 조작자는 객체로 만든다
+class Repeat {                                   // a manipulator with arguments needs an object
     char ch;
     int count;
 public:
@@ -925,8 +925,8 @@ cout << Repeat('=', 20) << endl;                 // ====================
 입력 조작자는 `istream&`을 받아 `istream&`을 리턴하는 함수이다. 다음 `skipComment`는 설정 파일처럼 `#`으로 시작하는 주석 줄이 섞인 입력에서 주석을 건너뛴다.
 
 ```cpp
-istream& skipComment(istream& in) {              // "# ... \n" 형태의 줄을 버린다
-    in >> ws;                                    // 앞쪽의 공백 문자를 버린다
+istream& skipComment(istream& in) {              // an input manipulator: drops "# ... \n"
+    in >> ws;                                    // ws discards leading whitespace
     while (in.peek() == '#') {
         in.ignore(1000, '\n');
         in >> ws;
@@ -964,7 +964,7 @@ width = 80
 
 ```cpp
 string line = "Kim 90 85 77";
-istringstream in(line);                      // line의 문자에서 읽는다
+istringstream in(line);                      // reads from the characters of line
 string name;
 int score, total = 0, count = 0;
 in >> name;
@@ -973,7 +973,7 @@ while (in >> score) {
     count++;
 }
 
-ostringstream out;                           // 내부 문자열에 쓴다
+ostringstream out;                           // writes into an internal string
 out << name << " average " << fixed << setprecision(2) << double(total) / count;
 string report = out.str();
 ```
@@ -997,7 +997,7 @@ Lee 100
 string csv = "apple,3,1.20";
 istringstream fields(csv);
 string item, qty, price;
-getline(fields, item, ',');                  // 쉼표 앞까지 읽는다
+getline(fields, item, ',');                  // reads up to each comma
 getline(fields, qty, ',');
 getline(fields, price);
 cout << item << " x" << stoi(qty) << " at " << stod(price) << endl;   // apple x3 at 1.2
@@ -1008,8 +1008,8 @@ cout << item << " x" << stoi(qty) << " at " << stod(price) << endl;   // apple x
 **재사용.** 이미 끝까지 읽은 문자열 스트림은 `eofbit`가 켜져 있으므로, 새 내용을 넣어 다시 쓰려면 `clear()`로 상태를 지우고 `str()`로 내용을 바꾼다.
 
 ```cpp
-in.clear();                                  // 앞의 반복에서 켜진 eofbit와 failbit를 지운다
-in.str("Lee 100");                           // 새 내용으로 다시 쓴다
+in.clear();                                  // clears the eofbit and failbit set by the earlier loop
+in.str("Lee 100");                           // reuses the stream with new contents
 in >> name >> score;                         // Lee 100
 ```
 
@@ -1116,7 +1116,7 @@ in >> name >> score;                         // Lee 100
 
 5. **무한 반복:** 다음 코드에 `abc`를 입력하면 무한 반복에 빠진다. 원인과 수정 방법을 쓰라.
 
-   ```cpp
+   ```cpp wide-ok
    int n;
    do {
        cout << "양수 입력: ";

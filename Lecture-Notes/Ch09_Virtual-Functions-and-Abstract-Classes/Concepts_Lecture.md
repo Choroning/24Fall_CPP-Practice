@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 9
 
@@ -113,7 +113,7 @@ Derived* dp = (Derived*)p;   // C-style downcast: compiles, but risky
 
 Use `dynamic_cast` for **safe downcasting**. It performs a runtime check and returns `nullptr` if a pointer cast is invalid (requires at least one virtual function in the base class). A failed cast to a reference throws a `std::bad_cast` exception.
 
-```cpp
+```cpp wide-ok
 Base* p = new Base;
 Derived* dp = dynamic_cast<Derived*>(p);  // runtime check
 if (dp == nullptr) {
@@ -127,7 +127,7 @@ if (dp == nullptr) {
 
 The `dynamic_cast` of Section 1.2 checks at run time the actual type of the object a base class pointer points to. The following example gathers shapes of several kinds in a `Shape*` array, picks out only the ones that are `Circle`, and calls a member function that exists only in `Circle`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -166,7 +166,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 0: Circle, radius=5
 1: not a Circle
 2: Circle, radius=7
@@ -283,7 +283,7 @@ The `virtual` keyword is the switch that changes a function from static binding 
 
 **Side-by-Side Comparison (Same Code, Different Behavior):**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -337,7 +337,7 @@ int main() {
 
 Output:
 
-```text
+```text wide-ok
 ...
 ...
 Woof!
@@ -699,7 +699,7 @@ If even one condition is missing, the compiler chooses the function by the decla
 
 The last row deserves particular attention. As seen in Section 3 of Chapter 8, a derived class object is constructed starting from its base class part, and while the base class constructor runs, the members of the derived class have not been initialized yet. If a derived class function ran at this point, it would use uninitialized members, so C++ treats a virtual function call inside a constructor or destructor as a call to the function of the class to which that constructor or destructor belongs.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -726,7 +726,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Base constructor: Base
 Derived constructor: Derived, *data=7
 call(): Derived, *data=7
@@ -863,7 +863,7 @@ delete p;    // Output: "~Base" only! ~Derived never called → memory leak
 
 This complete, runnable program demonstrates the problem and the fix side by side:
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -925,7 +925,7 @@ int main() {
 
 Output:
 
-```text
+```text wide-ok
 --- Without virtual destructor (BUG) ---
 [BadDerived] allocated: leak
 [BadBase] destructor
@@ -1071,7 +1071,7 @@ Output:
 
 In textbook Example 9-7, `Calculator` implements `run()`, which handles user input and result output, and leaves only the actual calculation as the pure virtual function `calc()`. The derived classes `Adder` and `Subtractor` only need to implement `calc()`. The call `calc(a, b)` inside `run()` is dynamically bound to the `calc()` of the actual object, like `paint()` in Section 2.8.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1114,7 +1114,7 @@ int main() {
 
 Sample run (entering `5 3` both times):
 
-```text
+```text wide-ok
 Enter two integers>> 5 3
 Calculated value: 8
 Enter two integers>> 5 3
@@ -1207,7 +1207,7 @@ Through `p->func()`, the correct derived version is called based on what `p` act
 
 A complete, runnable program demonstrating a `Shape` hierarchy with virtual `draw()` and `area()`, polymorphic behavior through an array of base pointers, and proper virtual destructor usage.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1285,7 +1285,7 @@ int main() {
 
 Output:
 
-```text
+```text wide-ok
 Drawing Circle (radius=5)
   Area = 78.5398
 Drawing Rectangle (3x4)
@@ -1304,7 +1304,7 @@ The textbook demonstrates the same principle with a linked list. `Shape` has a `
 
 A complete, runnable unit conversion system using abstract classes and polymorphism. The abstract base `Converter` defines the interface, and each concrete derived class implements a specific conversion. An array of `Converter*` pointers processes all converters uniformly.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1378,7 +1378,7 @@ int main() {
 
 Output:
 
-```text
+```text wide-ok
 10 liters = 2.64173 gallons
 100 C = 212 F
 42.195 km = 26.2187 miles
@@ -1560,7 +1560,7 @@ public:
 
 When a derived object is passed **by value** to a function expecting the base type, the derived part is **sliced off** and only the base part is copied. Virtual functions no longer work as expected because the parameter object is now genuinely an object of the base class type, not of the derived class.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 

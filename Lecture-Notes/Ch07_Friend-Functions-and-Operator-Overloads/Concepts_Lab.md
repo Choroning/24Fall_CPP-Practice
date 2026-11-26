@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain why an ordinary function that modifies an object must take its parameter by reference
@@ -52,7 +52,7 @@ All code is compiled and run with the C++17 standard (for example, `g++ -std=c++
 
 **Problem:** Write an ordinary function `Sub()` that lowers a book's price by a given amount, so that the following `Book` class and `main()` run.
 
-```cpp
+```cpp wide-ok
 class Book {
     string title;
     int price;
@@ -88,7 +88,7 @@ void Sub(Book& b, int amount) {         // Take it by reference to change the or
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```
@@ -104,7 +104,7 @@ If the parameter is changed to `Book b`, the result is as follows.
 void Sub(Book b, int amount) { b.setPrice(b.getPrice() - amount); }
 ```
 
-```text
+```text wide-ok
 청춘 20000원 300 페이지
 ```
 
@@ -114,7 +114,7 @@ In a call by value, `b` is a copy of the argument `a`, so only the copy's price 
 
 If `Book` provides no get/set functions, or if the function must handle several `private` members together, the function can be declared a friend of the class.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -148,7 +148,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```
@@ -160,7 +160,7 @@ int main() {
 
 As in the call by address of Chapter 5, taking the address of the object also allows the original object to be changed.
 
-```cpp
+```cpp wide-ok
 void Sub(Book *p, int amount) {         // takes an address and changes the original object
     if (p == nullptr) return;           // does nothing if there is no object to point to
     p->setPrice(p->getPrice() - amount);
@@ -176,7 +176,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```

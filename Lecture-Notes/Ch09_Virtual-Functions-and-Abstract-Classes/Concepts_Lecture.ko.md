@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 9
 
@@ -76,8 +76,8 @@ class Base { };
 class Derived : public Base { };
 
 Derived d;
-Base* p = &d;       // 업캐스팅: 암시적, 항상 안전
-Base& r = d;        // 참조를 이용한 업캐스팅
+Base* p = &d;       // upcasting: implicit, always safe
+Base& r = d;        // upcasting with reference
 ```
 
 기본 클래스 포인터 `p`를 통해서는 **기본 클래스의 멤버에만 접근할 수 있다**. 실제 객체가 `Derived`이더라도 컴파일러는 `Base*` 타입만 보고 접근 범위를 제한한다.
@@ -95,9 +95,9 @@ public:
 };
 
 Circle c;
-Shape* p = &c;      // 업캐스팅
-p->draw();           // "Shape": Shape::draw() 호출 (정적 바인딩)
-// p->getRadius();   // 컴파일 오류: Shape에 getRadius()가 없음
+Shape* p = &c;      // upcasting
+p->draw();           // "Shape": calls Shape::draw() (static binding)
+// p->getRadius();   // compile error: Shape has no getRadius()
 ```
 
 > **핵심:** 업캐스팅 후에는 포인터 타입에 따라 접근 가능한 멤버가 결정된다. 파생 클래스에만 있는 멤버는 기본 클래스 포인터로 접근할 수 없다.
@@ -108,14 +108,14 @@ p->draw();           // "Shape": Shape::draw() 호출 (정적 바인딩)
 
 ```cpp
 Base* p = new Derived;
-Derived* dp = (Derived*)p;   // C 스타일 다운캐스트: 컴파일되지만 위험
+Derived* dp = (Derived*)p;   // C-style downcast: compiles, but risky
 ```
 
 **안전한 다운캐스팅**을 위해 `dynamic_cast`를 사용한다. 런타임에 타입을 검사하고, 포인터 변환이 불가능하면 `nullptr`을 리턴한다(기본 클래스에 가상함수가 하나 이상 있어야 함). 참조로 변환할 때 실패하면 `std::bad_cast` 예외가 발생한다.
 
-```cpp
+```cpp wide-ok
 Base* p = new Base;
-Derived* dp = dynamic_cast<Derived*>(p);  // 런타임 검사
+Derived* dp = dynamic_cast<Derived*>(p);  // runtime check
 if (dp == nullptr) {
     cout << "캐스트 실패: p가 Derived를 가리키지 않음" << endl;
 }
@@ -127,7 +127,7 @@ if (dp == nullptr) {
 
 1.2절의 `dynamic_cast`는 기본 클래스 포인터가 가리키는 객체의 실제 타입을 실행 중에 검사한다. 여러 종류의 도형을 `Shape*` 배열에 모아 두고, 그중 `Circle`인 것만 골라 `Circle`에만 있는 멤버 함수를 호출하는 예는 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -152,7 +152,7 @@ int main() {
     Shape *shapes[3] = { new Circle(5), new Rect(), new Circle(7) };
     int sum = 0;
     for (int i = 0; i < 3; i++) {
-        Circle *c = dynamic_cast<Circle *>(shapes[i]);   // 실제로 Circle이면 그 주소, 아니면 nullptr
+        Circle *c = dynamic_cast<Circle *>(shapes[i]);   // its address if it actually is a Circle, otherwise nullptr
         if (c != nullptr) {
             cout << i << ": Circle, radius=" << c->getRadius() << endl;
             sum += c->getRadius();
@@ -166,7 +166,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 0: Circle, radius=5
 1: Circle이 아님
 2: Circle, radius=7
@@ -205,7 +205,7 @@ canvas[2] = new Triangle(5, 5, 10, 20, 15, 5);
 // ...
 
 for (int i = 0; i < count; i++) {
-    canvas[i]->draw();   // 어떤 draw()가 호출될까?
+    canvas[i]->draw();   // Which draw() gets called?
 }
 ```
 
@@ -231,7 +231,7 @@ public:
 };
 
 Base* p = new Derived;
-p->func();    // 출력: "Base::func()", 정적 바인딩!
+p->func();    // Output: "Base::func()", static binding!
 delete p;
 ```
 
@@ -251,11 +251,11 @@ public:
 
 class Derived : public Base {
 public:
-    void func() { cout << "Derived::func()" << endl; }  // 오버라이딩
+    void func() { cout << "Derived::func()" << endl; }  // overrides
 };
 
 Base* p = new Derived;
-p->func();    // 출력: "Derived::func()", 동적 바인딩!
+p->func();    // Output: "Derived::func()", dynamic binding!
 delete p;
 ```
 
@@ -283,11 +283,11 @@ delete p;
 
 **나란히 비교(같은 코드, 다른 동작):**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-// ============ virtual 없음 (정적 바인딩) ============
+// ============ WITHOUT virtual (static binding) ============
 class AnimalStatic {
 public:
     void speak() { cout << "..." << endl; }
@@ -301,7 +301,7 @@ public:
     void speak() { cout << "야옹!" << endl; }
 };
 
-// ============ virtual 있음 (동적 바인딩) ============
+// ============ WITH virtual (dynamic binding) ============
 class AnimalDynamic {
 public:
     virtual void speak() { cout << "..." << endl; }
@@ -317,18 +317,18 @@ public:
 };
 
 int main() {
-    // --- 정적 바인딩 ---
+    // --- Static binding ---
     AnimalStatic* s1 = new DogStatic;
     AnimalStatic* s2 = new CatStatic;
-    s1->speak();   // "..."  (틀림! AnimalStatic::speak 호출)
-    s2->speak();   // "..."  (틀림! AnimalStatic::speak 호출)
+    s1->speak();   // "..."  (wrong! calls AnimalStatic::speak)
+    s2->speak();   // "..."  (wrong! calls AnimalStatic::speak)
     delete s1; delete s2;
 
-    // --- 동적 바인딩 ---
+    // --- Dynamic binding ---
     AnimalDynamic* d1 = new DogDynamic;
     AnimalDynamic* d2 = new CatDynamic;
-    d1->speak();   // "멍멍!"  (정확! DogDynamic::speak 호출)
-    d2->speak();   // "야옹!"  (정확! CatDynamic::speak 호출)
+    d1->speak();   // "Woof!"  (correct! calls DogDynamic::speak)
+    d2->speak();   // "Meow!"  (correct! calls CatDynamic::speak)
     delete d1; delete d2;
 
     return 0;
@@ -337,7 +337,7 @@ int main() {
 
 출력:
 
-```text
+```text wide-ok
 ...
 ...
 멍멍!
@@ -358,14 +358,14 @@ C++ 컴파일러는 일반적으로 동적 바인딩을 **vtable(가상함수 �
 
 ```text
 ┌────────────────┐         ┌──────────────────────┐
-│  Base 객체      │         │   Base vtable        │
+│  Base object   │         │   Base vtable        │
 │  ┌──────────┐  │         │   func → Base::func  │
 │  │  vptr   ─┼──┼────────▶│                      │
 │  └──────────┘  │         └──────────────────────┘
 └────────────────┘
 
 ┌────────────────┐         ┌───────────────────────────┐
-│ Derived 객체    │         │   Derived vtable          │
+│ Derived object │         │   Derived vtable          │
 │  ┌──────────┐  │         │   func → Derived::func    │
 │  │  vptr   ─┼──┼────────▶│                           │
 │  └──────────┘  │         └───────────────────────────┘
@@ -380,29 +380,29 @@ C++ 컴파일러는 일반적으로 동적 바인딩을 **vtable(가상함수 �
 
 ```text
  Shape* p = new Circle(5.0);
- p->draw();   // C++는 Circle::draw()를 어떻게 찾는가?
+ p->draw();   // How does C++ find Circle::draw()?
 
- 1단계: p를 따라 Circle 객체로 이동
- 2단계: 객체에서 숨겨진 vptr을 읽음
- 3단계: vptr을 따라 Circle의 vtable로 이동
- 4단계: vtable에서 draw()를 조회 → Circle::draw
- 5단계: Circle::draw() 호출
+ Step 1: Follow p to the Circle object
+ Step 2: Read the hidden vptr from the object
+ Step 3: Follow vptr to Circle's vtable
+ Step 4: Look up draw() in the vtable → Circle::draw
+ Step 5: Call Circle::draw()
 
- Circle 객체 (메모리):               Circle의 vtable:
+ Circle object in memory:         Circle's vtable:
  ┌──────────────────┐             ┌──────────────────────────┐
  │  vptr ───────────┼────────────▶│ draw → Circle::draw      │
  │  radius = 5.0    │             │ area → Circle::area      │
  └──────────────────┘             │ ~dtor → Circle::~Circle  │
                                   └──────────────────────────┘
 
- Rectangle 객체 (메모리):            Rectangle의 vtable:
+ Rectangle object in memory:      Rectangle's vtable:
  ┌──────────────────┐             ┌───────────────────────────────┐
  │  vptr ───────────┼────────────▶│ draw → Rectangle::draw        │
  │  width = 3.0     │             │ area → Rectangle::area        │
  │  height = 4.0    │             │ ~dtor → Rectangle::~Rectangle │
  └──────────────────┘             └───────────────────────────────┘
 
- Shape 객체 (메모리):                Shape의 vtable:
+ Shape object in memory:          Shape's vtable:
  ┌──────────────────┐             ┌──────────────────────────┐
  │  vptr ───────────┼────────────▶│ draw → Shape::draw       │
  └──────────────────┘             │ area → Shape::area       │
@@ -428,9 +428,9 @@ public:
 
 class Derived : public Base {
 public:
-    void func(int x) override { }    // OK: Base::func(int)와 일치
-    // void func(double x) override; // 컴파일 오류: 일치하는 기본 함수 없음
-    // void Fun(int x) override;     // 컴파일 오류: 이름 오타
+    void func(int x) override { }    // OK: matches Base::func(int)
+    // void func(double x) override; // compile error: no matching base function
+    // void Fun(int x) override;     // compile error: typo in name
 };
 ```
 
@@ -452,9 +452,9 @@ public:
 
 class Derived : public Base {
 public:
-    virtual int fail();           // 오버라이딩 실패: 반환 타입이 달라 컴파일 오류
-    virtual void success();       // 오버라이딩 성공
-    virtual void g(int, double);  // 매개변수가 달라 새로운 함수: 정상 컴파일
+    virtual int fail();           // overriding fails: different return type, compile error
+    virtual void success();       // overriding succeeds
+    virtual void g(int, double);  // different parameters, a new function: compiles normally
 };
 ```
 
@@ -495,8 +495,8 @@ int main() {
 
     bp = dp = gp = &g;
 
-    bp->f();   // 동적 바인딩
-    dp->f();   // 동적 바인딩
+    bp->f();   // dynamic binding
+    dp->f();   // dynamic binding
     gp->f();
 }
 ```
@@ -528,7 +528,7 @@ public:
 };
 
 class D2 : public B {
-    // who()를 오버라이딩하지 않는다.
+    // who() is not overridden.
 };
 
 int main() {
@@ -538,11 +538,11 @@ int main() {
     D2 D2_obj;
 
     p = &base_obj;
-    p->who();   // B의 who() 호출
+    p->who();   // calls B's who()
     p = &D1_obj;
-    p->who();   // D1의 who() 호출
+    p->who();   // calls D1's who()
     p = &D2_obj;
-    p->who();   // D2에 who()가 없으므로 B의 who() 호출
+    p->who();   // D2 has no who(), so B's who() is called
     return 0;
 }
 ```
@@ -564,7 +564,7 @@ using namespace std;
 class Shape {
 public:
     void paint() {
-        draw();   // this->draw(): 동적 바인딩
+        draw();   // this->draw(): dynamic binding
     }
     virtual void draw() {
         cout << "Shape::draw() called" << endl;
@@ -580,7 +580,7 @@ public:
 
 int main() {
     Circle circle;
-    Shape* pShape = &circle;   // 업캐스팅
+    Shape* pShape = &circle;   // upcasting
     pShape->paint();
 }
 ```
@@ -603,12 +603,12 @@ C++11에서 도입된 `final` 지시어는 두 위치에 쓸 수 있다. `overri
 ```cpp
 class Shape {
 public:
-    virtual void draw() final;   // 더 이상 오버라이딩할 수 없음
+    virtual void draw() final;   // can no longer be overridden
 };
 
 class Rect : public Shape {
 public:
-    void draw();                 // 컴파일 오류: final 함수를 오버라이딩하려 함
+    void draw();                 // compile error: attempts to override a final function
 };
 ```
 
@@ -617,7 +617,7 @@ class Shape final {
     // ...
 };
 
-class Rect : public Shape {      // 컴파일 오류: Shape는 상속할 수 없음
+class Rect : public Shape {      // compile error: Shape cannot be inherited
     // ...
 };
 ```
@@ -627,11 +627,11 @@ class Shape {
     // ...
 };
 
-class Rect final : public Shape {   // Rect는 Shape를 상속할 수 있음
+class Rect final : public Shape {   // Rect can inherit from Shape
     // ...
 };
 
-class RoundRect : public Rect {     // 컴파일 오류: Rect는 상속할 수 없음
+class RoundRect : public Rect {     // compile error: Rect cannot be inherited
     // ...
 };
 ```
@@ -654,7 +654,7 @@ public:
 class Circle : public Shape {
 public:
     virtual void draw() {
-        Shape::draw();   // 기본 클래스의 draw() 호출 (정적 바인딩)
+        Shape::draw();   // calls the base class draw() (static binding)
         cout << "Circle" << endl;
     }
 };
@@ -663,8 +663,8 @@ int main() {
     Circle circle;
     Shape* pShape = &circle;
 
-    pShape->draw();          // 동적 바인딩: Circle::draw() 실행
-    pShape->Shape::draw();   // 정적 바인딩: Shape::draw()만 실행
+    pShape->draw();          // dynamic binding: runs Circle::draw()
+    pShape->Shape::draw();   // static binding: runs only Shape::draw()
 }
 ```
 
@@ -699,16 +699,16 @@ int main() {
 
 마지막 행은 특히 주의해야 한다. 8장 3절에서 본 것처럼 파생 클래스 객체는 기본 클래스 부분부터 생성되고, 기본 클래스의 생성자가 실행되는 동안 파생 클래스의 멤버는 아직 초기화되지 않았다. 이 시점에 파생 클래스의 함수가 실행되면 초기화되지 않은 멤버를 쓰게 되므로, C++은 생성자와 소멸자 안의 가상함수 호출을 그 생성자나 소멸자가 속한 클래스의 함수로 처리한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Base {
 public:
-    Base() { cout << "Base 생성자: "; whoAmI(); }       // 생성 중에는 Base의 함수가 호출된다
+    Base() { cout << "Base 생성자: "; whoAmI(); }       // during construction, Base's function is called
     virtual ~Base() { cout << "Base 소멸자: "; whoAmI(); }
     virtual void whoAmI() { cout << "Base" << endl; }
-    void call() { whoAmI(); }                          // 생성이 끝난 뒤에는 동적 바인딩
+    void call() { whoAmI(); }                          // dynamic binding after construction is finished
 };
 
 class Derived : public Base {
@@ -726,7 +726,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Base 생성자: Base
 Derived 생성자: Derived, *data=7
 call(): Derived, *data=7
@@ -754,18 +754,18 @@ class Base {
 public:
     virtual void f() { cout << "Base::f" << endl; }
     virtual void g() { cout << "Base::g" << endl; }
-    void h() { cout << "Base::h" << endl; }          // 가상함수가 아님
+    void h() { cout << "Base::h" << endl; }          // not a virtual function
     virtual ~Base() { }
 };
 
 class Mid : public Base {
 public:
-    void f() override { cout << "Mid::f" << endl; }   // f만 오버라이딩
+    void f() override { cout << "Mid::f" << endl; }   // overrides only f
 };
 
 class Leaf : public Mid {
 public:
-    void g() override { cout << "Leaf::g" << endl; }  // g만 오버라이딩
+    void g() override { cout << "Leaf::g" << endl; }  // overrides only g
 };
 
 int main() {
@@ -856,19 +856,19 @@ public:
 };
 
 Base* p = new Derived;
-delete p;    // 출력: "~Base"만! ~Derived 호출 안 됨 → 메모리 누수
+delete p;    // Output: "~Base" only! ~Derived never called → memory leak
 ```
 
 ### 3.2 완전한 예제: 메모리 누수
 
 문제와 해결을 나란히 보여주는 완전한 실행 가능 프로그램:
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
 
-// ============ 버그: 비가상 소멸자 ============
+// ============ BUG: Non-virtual destructor ============
 class BadBase {
 public:
     ~BadBase() { cout << "[BadBase] 소멸자" << endl; }
@@ -888,7 +888,7 @@ public:
     }
 };
 
-// ============ 수정: 가상 소멸자 ============
+// ============ FIX: Virtual destructor ============
 class GoodBase {
 public:
     virtual ~GoodBase() { cout << "[GoodBase] 소멸자" << endl; }
@@ -911,12 +911,12 @@ public:
 int main() {
     cout << "--- 가상 소멸자 없음 (버그) ---" << endl;
     BadBase* bp = new BadDerived("leak");
-    delete bp;   // ~BadBase만 실행! "leak"은 해제 안 됨
+    delete bp;   // Only ~BadBase runs! "leak" is never freed.
     cout << endl;
 
     cout << "--- 가상 소멸자 있음 (정상) ---" << endl;
     GoodBase* gp = new GoodDerived("safe");
-    delete gp;   // ~GoodDerived 먼저 실행 후 ~GoodBase 실행
+    delete gp;   // ~GoodDerived runs first, then ~GoodBase.
     cout << endl;
 
     return 0;
@@ -925,7 +925,7 @@ int main() {
 
 출력:
 
-```text
+```text wide-ok
 --- 가상 소멸자 없음 (버그) ---
 [BadDerived] 할당: leak
 [BadBase] 소멸자
@@ -957,7 +957,7 @@ public:
 };
 
 Base* p = new Derived;
-delete p;    // 출력: "~Derived" 후 "~Base", 정상!
+delete p;    // Output: "~Derived" then "~Base", correct!
 ```
 
 > **참고:** **경험 법칙.** 가상함수를 가진 기본 클래스로 사용되는 클래스는 반드시 `virtual` 소멸자를 가져야 한다. 이것은 C++에서 가장 중요한 모범 사례 중 하나이다.
@@ -975,8 +975,8 @@ delete p;    // 출력: "~Derived" 후 "~Base", 정상!
 ```cpp
 class Shape {
 public:
-    virtual double getArea() = 0;   // 순수 가상함수: 본체 없음
-    virtual void draw() = 0;        // 순수 가상함수
+    virtual double getArea() = 0;   // pure virtual: no body
+    virtual void draw() = 0;        // pure virtual
 };
 ```
 
@@ -990,9 +990,9 @@ public:
 - **인터페이스/계약 역할:** 파생 클래스가 구현해야 할 함수의 원형을 보여 준다. 추상 클래스는 객체를 만들기 위한 것이 아니라 상속에서 기본 클래스 역할을 하기 위한 것이다.
 
 ```cpp
-// Shape s;           // 컴파일 오류: Shape은 추상 클래스
-Shape* p;             // OK: 추상 클래스에 대한 포인터
-Shape& r = *p;        // OK: 추상 클래스에 대한 참조
+// Shape s;           // compile error: Shape is abstract
+Shape* p;             // OK: pointer to abstract class
+Shape& r = *p;        // OK: reference to abstract class
 ```
 
 ### 4.3 구체 클래스
@@ -1016,8 +1016,8 @@ public:
     void draw() override { cout << "Drawing Rectangle" << endl; }
 };
 
-Circle c(5.0);        // OK: Circle은 구체 클래스
-Rectangle r(3.0, 4.0); // OK: Rectangle은 구체 클래스
+Circle c(5.0);        // OK: Circle is concrete
+Rectangle r(3.0, 4.0); // OK: Rectangle is concrete
 ```
 
 > **핵심:** 파생 클래스가 모든 순수 가상함수를 오버라이딩하지 않으면 여전히 추상 클래스이며, 인스턴스화할 수 없다.
@@ -1032,9 +1032,9 @@ using namespace std;
 
 class Calculator {
 public:
-    virtual int add(int a, int b) = 0;              // 두 정수의 합 반환
-    virtual int subtract(int a, int b) = 0;         // 두 정수의 차 반환
-    virtual double average(int a[], int size) = 0;  // 배열 a의 평균 반환, size는 배열의 크기
+    virtual int add(int a, int b) = 0;              // returns the sum of two integers
+    virtual int subtract(int a, int b) = 0;         // returns the difference of two integers
+    virtual double average(int a[], int size) = 0;  // returns the average of array a; size is the array size
 };
 
 class GoodCalc : public Calculator {
@@ -1071,7 +1071,7 @@ int main() {
 
 교재 예제 9-7의 `Calculator`는 사용자 입력과 결과 출력을 담당하는 `run()`을 구현하고, 실제 계산만 순수 가상함수 `calc()`로 남겨 둔다. 파생 클래스 `Adder`와 `Subtractor`는 `calc()`만 구현하면 된다. `run()` 안의 `calc(a, b)` 호출은 2.8절의 `paint()`처럼 실제 객체의 `calc()`로 동적 바인딩된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1082,7 +1082,7 @@ class Calculator {
     }
 protected:
     int a, b;
-    virtual int calc(int a, int b) = 0;   // 두 정수의 계산 결과 반환
+    virtual int calc(int a, int b) = 0;   // returns the result of calculating two integers
 public:
     void run() {
         input();
@@ -1092,14 +1092,14 @@ public:
 
 class Adder : public Calculator {
 protected:
-    int calc(int a, int b) {   // 순수 가상함수 구현
+    int calc(int a, int b) {   // implements the pure virtual function
         return a + b;
     }
 };
 
 class Subtractor : public Calculator {
 protected:
-    int calc(int a, int b) {   // 순수 가상함수 구현
+    int calc(int a, int b) {   // implements the pure virtual function
         return a - b;
     }
 };
@@ -1114,7 +1114,7 @@ int main() {
 
 실행 예시(두 번 모두 `5 3`을 입력한 경우):
 
-```text
+```text wide-ok
 정수 2개를 입력하세요>> 5 3
 계산된 값은 8
 정수 2개를 입력하세요>> 5 3
@@ -1130,31 +1130,31 @@ int main() {
 #include <string>
 using namespace std;
 
-class Printable {                                  // 인터페이스: 순수 가상함수만 가진다
+class Printable {                                  // interface: only pure virtual functions
 public:
     virtual void print() const = 0;
     virtual ~Printable() { }
 };
 
-class Comparable {                                 // 인터페이스
+class Comparable {                                 // interface
 public:
     virtual bool lessThan(const Comparable &other) const = 0;
     virtual ~Comparable() { }
 };
 
-class Score : public Printable, public Comparable {   // 두 인터페이스를 구현하는 구체 클래스
+class Score : public Printable, public Comparable {   // concrete class implementing two interfaces
     string name;
     int value;
 public:
     Score(string n, int v) : name(n), value(v) { }
     void print() const override { cout << name << ":" << value << endl; }
     bool lessThan(const Comparable &other) const override {
-        const Score &o = dynamic_cast<const Score &>(other);   // 같은 Score끼리만 비교한다고 가정
+        const Score &o = dynamic_cast<const Score &>(other);   // assumes that only Score objects are compared
         return value < o.value;
     }
 };
 
-void printAll(const Printable *items[], int n) {   // Printable만 알면 출력할 수 있다
+void printAll(const Printable *items[], int n) {   // knowing Printable is enough to print
     for (int i = 0; i < n; i++)
         items[i]->print();
 }
@@ -1207,15 +1207,15 @@ graph TD
 
 `Shape` 계층 구조를 보여주는 완전한 실행 가능 프로그램이다. 가상 `draw()`와 `area()`, 기본 포인터 배열을 통한 다형적 동작, 그리고 올바른 가상 소멸자 사용법을 보여준다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Shape {
 public:
-    virtual void draw() = 0;            // 순수 가상함수
-    virtual double area() = 0;          // 순수 가상함수
-    virtual ~Shape() { }                // 가상 소멸자
+    virtual void draw() = 0;            // pure virtual
+    virtual double area() = 0;          // pure virtual
+    virtual ~Shape() { }                // virtual destructor
 };
 
 class Circle : public Shape {
@@ -1254,8 +1254,8 @@ public:
     }
 };
 
-// 이 함수는 어떤 Shape에도 동작한다: 과거, 현재, 미래의 Shape 모두.
-// Circle, Rectangle, Triangle에 대해 알 필요가 없다.
+// This function works with ANY Shape: past, present, or future.
+// It does not need to know about Circle, Rectangle, or Triangle.
 void printShapeInfo(Shape* s) {
     s->draw();
     cout << "  넓이 = " << s->area() << endl;
@@ -1269,12 +1269,12 @@ int main() {
     canvas[2] = new Triangle(6.0, 3.0);
     canvas[3] = new Circle(2.5);
 
-    // 하나의 반복문으로 모든 도형 타입을 동일하게 처리
+    // One loop handles ALL shape types uniformly
     for (int i = 0; i < N; i++) {
         printShapeInfo(canvas[i]);
     }
 
-    // 정리: 가상 소멸자가 올바른 삭제를 보장
+    // Clean up: virtual destructor ensures proper deletion
     for (int i = 0; i < N; i++) {
         delete canvas[i];
     }
@@ -1285,7 +1285,7 @@ int main() {
 
 출력:
 
-```text
+```text wide-ok
 원 그리기 (반지름=5)
   넓이 = 78.5398
 사각형 그리기 (3x4)
@@ -1304,7 +1304,7 @@ int main() {
 
 추상 클래스와 다형성을 활용한 완전한 실행 가능 단위 변환 시스템이다. 추상 기본 클래스 `Converter`가 인터페이스를 정의하고, 각 구체 파생 클래스가 특정 변환을 구현한다. `Converter*` 포인터 배열로 모든 변환기를 동일하게 처리한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1313,8 +1313,8 @@ protected:
     double before, after;
 public:
     Converter(double val) : before(val), after(0) { }
-    virtual void compute() = 0;    // 순수 가상함수
-    virtual void display() = 0;    // 순수 가상함수
+    virtual void compute() = 0;    // pure virtual
+    virtual void display() = 0;    // pure virtual
     virtual ~Converter() { }
 };
 
@@ -1362,7 +1362,7 @@ int main() {
     conv[2] = new KmToMiles(42.195);
     conv[3] = new KgToPounds(70.0);
 
-    // 하나의 반복문으로 모든 변환기 타입을 처리
+    // One loop processes ALL converter types
     for (int i = 0; i < N; i++) {
         conv[i]->compute();
         conv[i]->display();
@@ -1378,7 +1378,7 @@ int main() {
 
 출력:
 
-```text
+```text wide-ok
 10 리터 = 2.64173 갤런
 섭씨 100도 = 화씨 212도
 42.195 km = 26.2187 마일
@@ -1396,7 +1396,7 @@ int main() {
 using namespace std;
 
 class Shape {
-    Shape *next;                       // 다음 도형을 가리키는 포인터
+    Shape *next;                       // pointer to the next shape
 protected:
     virtual void draw();
 public:
@@ -1407,9 +1407,9 @@ public:
     Shape *getNext() { return next; }
 };
 
-void Shape::paint() { draw(); }        // this->draw(): 실제 객체의 draw()가 실행된다
+void Shape::paint() { draw(); }        // this->draw(): draw() of the actual object runs
 void Shape::draw() { cout << "--Shape--" << endl; }
-Shape *Shape::add(Shape *p) {          // p를 이 도형 뒤에 연결하고 p를 리턴
+Shape *Shape::add(Shape *p) {          // links p after this shape and returns p
     this->next = p;
     return p;
 }
@@ -1430,24 +1430,24 @@ protected:
 int main() {
     Shape *pStart = NULL;
     Shape *pLast;
-    pStart = new Circle();             // 처음에 원 도형을 생성한다
+    pStart = new Circle();             // first create a circle
     pLast = pStart;
-    pLast = pLast->add(new Rect());    // 사각형 객체 생성
-    pLast = pLast->add(new Circle());  // 원 객체 생성
-    pLast = pLast->add(new Line());    // 선 객체 생성
-    pLast = pLast->add(new Rect());    // 사각형 객체 생성
+    pLast = pLast->add(new Rect());    // create a rectangle object
+    pLast = pLast->add(new Circle());  // create a circle object
+    pLast = pLast->add(new Line());    // create a line object
+    pLast = pLast->add(new Rect());    // create a rectangle object
 
-    Shape *p = pStart;                 // 현재 연결된 모든 도형을 화면에 그린다
+    Shape *p = pStart;                 // draw all the shapes currently linked
     while (p != NULL) {
         p->paint();
         p = p->getNext();
     }
 
-    p = pStart;                        // 현재 연결된 모든 도형을 삭제한다
+    p = pStart;                        // delete all the shapes currently linked
     while (p != NULL) {
-        Shape *q = p->getNext();       // 다음 도형 주소 기억
-        delete p;                      // 기본 클래스의 가상 소멸자 호출
-        p = q;                         // 다음 도형 주소를 p에 저장
+        Shape *q = p->getNext();       // remember the address of the next shape
+        delete p;                      // calls the virtual destructor of the base class
+        p = q;                         // store the address of the next shape in p
     }
     return 0;
 }
@@ -1496,7 +1496,7 @@ pStart                                                                pLast
 class Base {
 public:
     virtual void doWork() = 0;
-    ~Base() { }                  // 버그: virtual이 아님!
+    ~Base() { }                  // BUG: not virtual!
 };
 class Derived : public Base {
     int* data;
@@ -1507,7 +1507,7 @@ public:
 };
 
 Base* p = new Derived;
-delete p;   // ~Derived가 호출되지 않음 → 매번 4000바이트 누수
+delete p;   // ~Derived is NEVER called → 4000 bytes leaked every time
 ```
 
 주석의 4000바이트는 `int`가 4바이트인 환경에서 `new int[1000]`이 할당하는 크기이다.
@@ -1524,10 +1524,10 @@ public:
     virtual void draw() = 0;
 };
 
-// Shape s;          // 컴파일 오류: 추상 타입 'Shape'의 변수를 선언할 수 없음
-// new Shape();      // 컴파일 오류: 같은 이유
+// Shape s;          // compile error: cannot declare variable 's' to be of abstract type 'Shape'
+// new Shape();      // compile error: same reason
 
-Shape* p;            // OK: 추상 클래스에 대한 포인터는 가능
+Shape* p;            // OK: pointer to abstract class is fine
 ```
 
 ### 6.3 순수 가상함수 오버라이딩 누락
@@ -1547,11 +1547,11 @@ class IncompleteCircle : public Shape {
 public:
     IncompleteCircle(double r) : radius(r) { }
     void draw() override { /* ... */ }
-    // area()를 오버라이딩하는 것을 잊었다!
+    // Forgot to override area()!
 };
 
-// IncompleteCircle c(5.0);  // 컴파일 오류! IncompleteCircle은 여전히 추상 클래스
-                              // area()가 오버라이딩되지 않았기 때문
+// IncompleteCircle c(5.0);  // compile error! IncompleteCircle is STILL abstract
+                              // because area() is not overridden
 ```
 
 **수정:** 모든 순수 가상함수를 오버라이딩하거나, 의도적으로 추상 클래스로 유지한다(예: 중간 기본 클래스로 사용).
@@ -1560,7 +1560,7 @@ public:
 
 파생 객체를 기본 타입의 매개변수에 **값으로** 전달하면, 파생 부분이 **잘려 나가고** 기본 부분만 복사된다. 매개변수 객체가 실제로 기본 클래스 타입의 객체가 되므로 가상함수가 기대대로 동작하지 않는다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1575,26 +1575,26 @@ public:
     void speak() override { cout << "멍멍!" << endl; }
 };
 
-// 잘못됨: Animal을 값으로 받음, 슬라이싱 발생!
+// WRONG: takes Animal by VALUE, slicing occurs!
 void makeItSpeak_bad(Animal a) {
-    a.speak();      // 항상 Animal::speak() 호출, Dog::speak()는 절대 호출 안 됨
+    a.speak();      // always calls Animal::speak(), never Dog::speak()
 }
 
-// 올바름: Animal을 참조로 받음, 슬라이싱 없음
+// CORRECT: takes Animal by REFERENCE, no slicing
 void makeItSpeak_good(Animal& a) {
-    a.speak();      // 올바른 오버라이딩 호출
+    a.speak();      // calls the correct override
 }
 
-// 역시 올바름: Animal을 포인터로 받음
+// ALSO CORRECT: takes Animal by POINTER
 void makeItSpeak_ptr(Animal* a) {
-    a->speak();     // 올바른 오버라이딩 호출
+    a->speak();     // calls the correct override
 }
 
 int main() {
     Dog d;
-    makeItSpeak_bad(d);    // "...": 슬라이싱됨! Dog 부분 손실
-    makeItSpeak_good(d);   // "멍멍!": 정확
-    makeItSpeak_ptr(&d);   // "멍멍!": 정확
+    makeItSpeak_bad(d);    // "...": SLICED! Dog part is lost
+    makeItSpeak_good(d);   // "Woof!": correct
+    makeItSpeak_ptr(&d);   // "Woof!": correct
     return 0;
 }
 ```
@@ -1623,13 +1623,13 @@ public:
 
 class Derived : public Base {
 public:
-    // 오버라이딩: 같은 이름, 같은 매개변수, 기본이 virtual
+    // OVERRIDING: same name, same params, base is virtual
     void func(int x) override { cout << "Derived::func(int)" << endl; }
 
-    // 하이딩: 같은 이름, 같은 매개변수, 하지만 기본이 virtual이 아님
+    // HIDING: same name, same params, but base is NOT virtual
     void nonVirtual(int x) { cout << "Derived::nonVirtual(int)" << endl; }
 
-    // 중복: 같은 이름, 다른 매개변수 (Derived 스코프 내)
+    // OVERLOADING: same name, DIFFERENT params (within Derived's scope)
     void func(double x) { cout << "Derived::func(double)" << endl; }
 };
 
@@ -1637,12 +1637,12 @@ int main() {
     Derived d;
     Base* bp = &d;
 
-    bp->func(1);          // "Derived::func(int)": 오버라이딩 (동적 바인딩)
-    bp->nonVirtual(1);    // "Base::nonVirtual(int)": 하이딩 (정적 바인딩; 기본 버전 호출)
+    bp->func(1);          // "Derived::func(int)": OVERRIDING (dynamic binding)
+    bp->nonVirtual(1);    // "Base::nonVirtual(int)": HIDING (static binding; base version called)
 
-    d.func(3.14);         // "Derived::func(double)": 중복 (컴파일 시 결정)
-    d.func(1);            // "Derived::func(int)": 오버라이딩
-    d.nonVirtual(1);      // "Derived::nonVirtual(int)": 하이딩 (Derived 객체에서 파생 버전 호출)
+    d.func(3.14);         // "Derived::func(double)": OVERLOADING (resolved at compile time)
+    d.func(1);            // "Derived::func(int)": OVERRIDING
+    d.nonVirtual(1);      // "Derived::nonVirtual(int)": HIDING (derived version called on Derived object)
 }
 ```
 
@@ -1670,17 +1670,17 @@ public:
 
 int main() {
     Circle c;
-    Shape s = c;                 // (1) 복사 초기화: Shape 부분만 복사된다
+    Shape s = c;                 // (1) copy initialization: only the Shape part is copied
     s.draw();
 
-    Shape arr[2] = { c, Circle() };   // (2) 기본 클래스 타입의 배열: 원소마다 슬라이싱
+    Shape arr[2] = { c, Circle() };   // (2) array of the base class type: each element is sliced
     arr[0].draw();
 
-    Shape *ptrs[2] = { &c, &arr[1] }; // (3) 포인터 배열: 슬라이싱 없음
+    Shape *ptrs[2] = { &c, &arr[1] }; // (3) array of pointers: no slicing
     ptrs[0]->draw();
     ptrs[1]->draw();
 
-    const Shape &ref = c;        // (4) 참조: 슬라이싱 없음
+    const Shape &ref = c;        // (4) reference: no slicing
     ref.draw();
     return 0;
 }
@@ -1717,7 +1717,7 @@ public:
 
 class Circle : public Shape {
 public:
-    void draw() { cout << "Circle" << endl; }     // const를 빠뜨림: 오버라이딩이 아니다
+    void draw() { cout << "Circle" << endl; }     // const omitted: not an override
 };
 
 int main() {

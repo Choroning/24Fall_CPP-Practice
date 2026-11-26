@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -51,13 +51,13 @@
 ```text
 Coursework/HW03_Dynamic-Memory/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 동적으로 생성한 Complex 객체
-    ├── Q2.cpp               # 회원 정보를 관리하는 Member 클래스
-    ├── Q3.cpp               # 동적 정수 배열로 구하는 평균
-    └── Q4.cpp               # Circle 객체의 동적 배열
+    ├── Q1.cpp               # dynamically created Complex objects
+    ├── Q2.cpp               # the Member class that manages member information
+    ├── Q3.cpp               # an average computed with a dynamic integer array
+    └── Q4.cpp               # a dynamic array of Circle objects
 ```
 
 *그림 1. HW3 과제의 디렉토리 구성*
@@ -200,7 +200,7 @@ Kim Haha, 2016020, 29
 
 `1 2 4 5 10`을 입력하면 다음과 같이 출력된다.
 
-```text
+```text wide-ok
 정수 5개 입력 >> 1 2 4 5 10
 평균 4.4
 ```
@@ -234,7 +234,7 @@ Kim Haha, 2016020, 29
 
 원의 개수로 5를, 반지름으로 3, 7, 2, 9, 1을 입력하면 다음과 같이 출력된다.
 
-```text
+```text wide-ok
 원의 개수 >> 5
 원 1의 반지름 >> 3
 원 2의 반지름 >> 7

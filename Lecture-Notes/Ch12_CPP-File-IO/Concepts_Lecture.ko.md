@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 텍스트 파일과 바이너리 파일의 차이와 텍스트 모드의 개행 변환을 설명할 수 있다
@@ -152,16 +152,16 @@ macOS에서는 두 파일이 같다. Windows의 텍스트 모드 규칙[1]에 �
 파일을 여는 방법은 두 가지이다.
 
 ```cpp
-ofstream fout("scores.txt");          // 1. 생성자에서 연다
+ofstream fout("scores.txt");          // 1. open in the constructor
 ifstream fin;
-fin.open("scores.txt");               // 2. 빈 스트림을 만든 뒤 open()으로 연다
+fin.open("scores.txt");               // 2. create an empty stream, then open() it
 ```
 
 **열기 검사.** 파일이 없거나, 권한이 없거나, 경로가 틀리면 열기에 실패하고 스트림에 `failbit`가 켜진다[3]. 실패한 스트림에서의 입출력은 아무 일도 하지 않으므로, 열기 직후에 검사하지 않으면 프로그램은 오류 없이 빈 결과를 낸다. 검사는 `if (!fin)`이나 `if (!fin.is_open())`으로 한다. `!fin`은 상태 비트를, `is_open()`은 파일이 연결되어 있는지를 본다.
 
 ```cpp
 ifstream fin("scores.txt");
-if (!fin) {                           // 열기에 실패하면 failbit가 켜진다
+if (!fin) {                           // failbit is set when opening fails
     cerr << "cannot open scores.txt" << endl;
     return 1;
 }
@@ -193,12 +193,12 @@ Windows 경로의 `\`는 C++ 문자열에서 이스케이프 문자이므로 `"C
 errno = 0;
 ifstream fin(p);
 if (fin) {
-    fin.get();                               // 열렸다고 해서 읽을 수 있는 것은 아니다
+    fin.get();                               // opening is not the same as being readable
     cout << p.string() << ": opened, first read "
          << (fin ? "succeeded" : "failed") << " (bad=" << fin.bad() << ")" << endl;
     return;
 }
-int saved = errno;                           // POSIX의 open()은 errno를 설정하지만 ISO C++는 보장하지 않는다
+int saved = errno;                           // POSIX open() sets errno; ISO C++ does not promise it
 cout << p.string() << ": failed";
 if (!fs::exists(p))
     cout << " (does not exist)";
@@ -229,13 +229,13 @@ folder: opened, first read failed (bad=0)
 `ofstream`에 `<<`를 쓰면 `cout`에 출력하는 것과 같은 텍스트가 파일에 기록된다. [Example_ScoreFile.cpp](Example_ScoreFile.cpp)는 학생 세 명의 이름과 점수를 한 줄씩 쓴 뒤 다시 읽는다.
 
 ```cpp
-ofstream fout("scores.txt");                 // 파일을 만들거나, 이미 있으면 내용을 비운다
+ofstream fout("scores.txt");                 // creates the file, or empties an existing one
 if (!fout) {
     cerr << "cannot create scores.txt" << endl;
     return 1;
 }
 fout << "Kim 90\n" << "Lee 85\n" << "Park 77\n";
-fout.close();                                // 버퍼를 플러시하고 파일을 닫는다
+fout.close();                                // flushes the buffer and closes the file
 ```
 
 텍스트로 쓴 값은 `>>`로 다시 읽을 수 있도록 공백이나 개행으로 구분해야 한다. `fout << 90 << 85`처럼 구분 없이 쓰면 파일에 `9085`가 기록되어 정수 하나로 읽힌다. 마찬가지로 `Kim Minsu`처럼 공백이 든 이름을 `<<`로 쓰면 `>>`로는 두 단어로 읽히므로, 그런 값은 줄 단위로 저장하고 `getline()`으로 읽는다(5.2절).
@@ -250,7 +250,7 @@ if (!fin.is_open()) {
 }
 string name;
 int score, total = 0, count = 0;
-while (fin >> name >> score) {               // 읽기가 실패하면 반복이 끝난다
+while (fin >> name >> score) {               // the loop ends when a read fails
     cout << name << " -> " << score << endl;
     total += score;
     count++;
@@ -285,11 +285,11 @@ eof=1, fail=1
 11장 6절의 삽입 연산자와 추출 연산자는 매개변수가 `ostream&`과 `istream&`이므로, 같은 함수가 파일 스트림에도 그대로 쓰인다. [Example_PointFile.cpp](Example_PointFile.cpp)는 점의 목록을 파일에 저장하고 다시 읽는다.
 
 ```cpp
-ostream& operator<<(ostream& out, const Point& p) {     // cout에도 ofstream에도 쓰인다
+ostream& operator<<(ostream& out, const Point& p) {     // works for cout and for ofstream
     return out << p.x << ' ' << p.y;
 }
 
-istream& operator>>(istream& in, Point& p) {            // cin에도 ifstream에도 쓰인다
+istream& operator>>(istream& in, Point& p) {            // works for cin and for ifstream
     Point t;
     if (in >> t.x >> t.y)
         p = t;
@@ -297,7 +297,7 @@ istream& operator>>(istream& in, Point& p) {            // cin에도 ifstream에
 }
 
 ofstream fout("shape.txt");
-fout << shape.size() << '\n';                // 개수를 먼저 쓰고, 점을 한 줄에 하나씩 쓴다
+fout << shape.size() << '\n';                // a count first, then one point per line
 for (const Point& p : shape)
     fout << p << '\n';
 ```
@@ -365,13 +365,13 @@ for (const Point& p : shape)
 [Example_OpenModes.cpp](Example_OpenModes.cpp)는 같은 파일 `mode.txt`를 모드를 바꿔 가며 열고, 매번 파일의 줄을 `/`로 이어 출력한다.
 
 ```cpp
-{ ofstream f("mode.txt"); f << "one\ntwo\n"; }             // out: 지우고 쓴다
+{ ofstream f("mode.txt"); f << "one\ntwo\n"; }             // out: truncates, then writes
 show("out        ");
-{ ofstream f("mode.txt", ios::app); f << "three\n"; }      // app: 모든 쓰기가 끝에 붙는다
+{ ofstream f("mode.txt", ios::app); f << "three\n"; }      // app: every write goes to the end
 show("app        ");
-{ fstream f("mode.txt", ios::in | ios::out); f << "ONE"; } // in | out: 내용을 유지한다
+{ fstream f("mode.txt", ios::in | ios::out); f << "ONE"; } // in | out: keeps the contents
 show("in | out   ");
-{ ofstream f("mode.txt", ios::out | ios::ate); f << "X\n"; } // out | ate: 그래도 지운다
+{ ofstream f("mode.txt", ios::out | ios::ate); f << "X\n"; } // out | ate: still truncates
 show("out | ate  ");
 { fstream f("missing.txt", ios::in | ios::out);
   cout << "in | out on a missing file opens: " << f.is_open() << endl; }
@@ -407,7 +407,7 @@ if (!fin || !fout) {
     return 1;
 }
 int ch, chars = 0;
-while ((ch = fin.get()) != EOF) {            // get()은 EOF를 구별하기 위해 int를 리턴한다
+while ((ch = fin.get()) != EOF) {            // get() returns int so that EOF stays distinct
     fout.put(static_cast<char>(ch));
     chars++;
 }
@@ -424,7 +424,7 @@ ifstream again("copy.txt");
 string line;
 int number = 0;
 size_t longest = 0;
-while (getline(again, line)) {               // 마지막 줄은 '\n'이 없어도 센다
+while (getline(again, line)) {               // the last line counts even without '\n'
     number++;
     if (line.size() > longest)
         longest = line.size();
@@ -454,8 +454,8 @@ copied 31 characters
 ```cpp
 while (getline(fin, line)) {
     if (!line.empty() && line.back() == '\r')
-        line.pop_back();                     // Windows에서 만든 파일의 CR을 지운다
-    // ... line을 처리한다
+        line.pop_back();                     // removes the CR of a file made on Windows
+    // ... process line
 }
 ```
 
@@ -468,11 +468,11 @@ long lines = 0, words = 0, chars = 0;
 string line, longest;
 while (getline(fin, line)) {
     lines++;
-    chars += line.size() + 1;                // getline()이 버린 '\n'을 위해 1을 더한다
+    chars += line.size() + 1;                // + 1 for the '\n' that getline() discarded
     istringstream in(line);
     string w;
     int inLine = 0;
-    while (in >> w) {                        // >>가 공백 문자에서 줄을 나눈다
+    while (in >> w) {                        // >> splits the line at whitespace
         inLine++;
         if (w.size() > longest.size())
             longest = w;
@@ -480,7 +480,7 @@ while (getline(fin, line)) {
     words += inLine;
     cout << "line " << lines << ": " << inLine << " words" << endl;
 }
-if (fin.eof() && !line.empty())              // 마지막 줄에 '\n'이 없었다
+if (fin.eof() && !line.empty())              // the last line had no '\n'
     chars--;
 ```
 
@@ -527,7 +527,7 @@ ostream& write(const char* s, streamsize n);
 
 ```cpp
 int value = 1000;
-fout.write(reinterpret_cast<const char*>(&value), sizeof(value));   // 4바이트 E8 03 00 00
+fout.write(reinterpret_cast<const char*>(&value), sizeof(value));   // 4 bytes E8 03 00 00
 int back;
 fin.read(reinterpret_cast<char*>(&back), sizeof(back));
 ```
@@ -542,7 +542,7 @@ fin.read(reinterpret_cast<char*>(&back), sizeof(back));
 ifstream fin("big.bin", ios::binary);
 ofstream fout("big2.bin", ios::binary);
 char buf[4096];
-while (fin.read(buf, sizeof buf) || fin.gcount() > 0)   // 마지막 조각도 처리한다
+while (fin.read(buf, sizeof buf) || fin.gcount() > 0)   // also handles the last piece
     fout.write(buf, fin.gcount());
 ```
 
@@ -573,11 +573,11 @@ sizeof(Record) = 24, offsets: id 0, name 4, score 16
 첫 레코드 `{101, "Kim", 93.5}`가 파일에 저장된 바이트는 다음과 같다.
 
 ```text
-오프셋   내용                                바이트 (16진수, 낮은 주소부터)
- 0~3     id = 101                            65 00 00 00
- 4~13    name = "Kim"과 널 문자 7개          4B 69 6D 00 00 00 00 00 00 00
-14~15    패딩 (값은 정해지지 않음)           00 00
-16~23    score = 93.5 (IEEE 754 배정밀도)    00 00 00 00 00 60 57 40
+Offset   Contents                            Bytes (hexadecimal, from the low address)
+ 0-3     id = 101                            65 00 00 00
+ 4-13    name = "Kim" and 7 null characters  4B 69 6D 00 00 00 00 00 00 00
+14-15    padding (unspecified value)         00 00
+16-23    score = 93.5 (IEEE 754 double)      00 00 00 00 00 60 57 40
 ```
 
 *그림 1. `Record {101, "Kim", 93.5}`의 24바이트 배치*
@@ -623,7 +623,7 @@ sizeof(Record) = 24, offsets: id 0, name 4, score 16
 `while (!fin.eof())`는 "파일의 끝이 아닌 동안 읽는다"로 읽혀 자연스러워 보이지만, `eof()`는 읽기가 끝에 **도달한 뒤에야** 참이 되므로 마지막 값을 두 번 처리한다. [Example_EofLoop.cpp](Example_EofLoop.cpp)는 `10\n20\n30\n`이 든 파일로 이 오류를 보인다.
 
 ```cpp
-while (!bad.eof()) {                         // 잘못됨: 읽기가 끝에 닿기 전에는 eof()가 거짓이다
+while (!bad.eof()) {                         // wrong: eof() is false until a read hits the end
     bad >> value;
     sum += value;
     cout << "read " << value << " (eof=" << bad.eof() << ", fail=" << bad.fail() << ")" << endl;
@@ -652,7 +652,7 @@ stopped at the end of the file
 세 번째 반복이 끝났을 때 마지막 `'\n'`이 아직 남아 있으므로 `eof()`는 거짓이다. 네 번째 반복에서 `>>`가 그 `'\n'`을 건너뛰다가 끝에 도달해 실패하는데, 숫자를 찾기 전에 끝났으므로 `value`는 30 그대로이고(11장 4.2절), 실패를 검사하지 않은 본문이 30을 한 번 더 더한다. 파일의 마지막 줄에 개행이 없으면 세 번째 읽기에서 `eofbit`가 켜져 결과가 맞게 나오므로, 이 오류는 파일에 따라 나타나기도 하고 숨기도 한다. 올바른 반복은 읽기 연산 자체를 조건으로 쓴다.
 
 ```cpp
-while (good >> value)                        // 올바름: 읽기의 결과를 검사한다
+while (good >> value)                        // right: test the result of the read itself
     sum += value;
 ```
 
@@ -679,9 +679,9 @@ else
 
 ```cpp
 ifstream fin;
-fin.exceptions(ios::failbit | ios::badbit);  // 이 비트가 켜지면 예외를 던진다
+fin.exceptions(ios::failbit | ios::badbit);  // these bits now raise an exception
 try {
-    fin.open("no_such_file.txt");            // 열기 실패로 failbit가 켜지므로 예외가 발생한다
+    fin.open("no_such_file.txt");            // open failure sets failbit, so it throws
     cout << "opened" << endl;
 } catch (const ios_base::failure& e) {
     cout << "caught ios_base::failure" << endl;
@@ -740,12 +740,12 @@ cout << "file size = " << file.tellg() << " bytes" << endl;   // 72
 레코드의 크기가 일정하면 인덱스 `i`인 레코드는 바이트 `i × sizeof(Record)`에서 시작한다. 6.3절의 `Record`는 24바이트이므로 레코드 0, 1, 2는 각각 바이트 0, 24, 48에서 시작하고 파일 크기는 3 × 24 = 72바이트이다. [Example_BinaryRecords.cpp](Example_BinaryRecords.cpp)는 레코드 2만 읽고, 그 점수를 고친 뒤 제자리에 다시 쓴다.
 
 ```cpp
-fstream file("records.bin", ios::in | ios::out | ios::binary);   // 내용을 유지하고 읽고 쓴다
+fstream file("records.bin", ios::in | ios::out | ios::binary);   // keeps the contents, reads and writes
 Record r;
-file.seekg(2 * sizeof(Record), ios::beg);    // 인덱스 2인 레코드로 이동한다
+file.seekg(2 * sizeof(Record), ios::beg);    // jumps to record index 2
 file.read(reinterpret_cast<char*>(&r), sizeof(r));
 
-r.score = 88.0;                              // 레코드 2의 점수를 고친다
+r.score = 88.0;                              // changes the score of record 2
 file.seekp(2 * sizeof(Record), ios::beg);
 file.write(reinterpret_cast<const char*>(&r), sizeof(r));
 file.flush();
@@ -826,8 +826,8 @@ p.extension();                               // .log
 
 ```cpp
 fs::path dir = "fs_demo";
-fs::create_directories(dir / "logs");        // 두 단계를 모두 만든다
-{ ofstream(dir / "a.txt") << "alpha\n"; }    // 임시 ofstream은 문장 끝에서 닫힌다
+fs::create_directories(dir / "logs");        // creates both levels if missing
+{ ofstream(dir / "a.txt") << "alpha\n"; }    // a temporary ofstream closes at the ';'
 { ofstream(dir / "logs" / "b.log") << "beta beta\n"; }
 
 for (const auto& entry : fs::recursive_directory_iterator(dir)) {
@@ -838,7 +838,7 @@ for (const auto& entry : fs::recursive_directory_iterator(dir)) {
 }
 
 error_code ec;
-auto size = fs::file_size(dir / "none.txt", ec);   // error_code를 받는 형태는 예외를 던지지 않는다
+auto size = fs::file_size(dir / "none.txt", ec);   // the error_code version does not throw
 cout << "missing file: " << ec.message() << " (" << (size == static_cast<uintmax_t>(-1)) << ")" << endl;
 
 cout << "removed " << fs::remove_all(dir) << " entries" << endl;

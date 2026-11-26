@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -47,13 +47,13 @@
 
 **예시 코드**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
-   Tower myTower;          // 1미터
-   Tower seoulTower(100);  // 100미터
+   Tower myTower;          // 1 meter
+   Tower seoulTower(100);  // 100 meters
    cout << "높이는 " << myTower.getHeight() << "미터" << endl;
    cout << "높이는 " << seoulTower.getHeight() << "미터" << endl;
 
@@ -63,7 +63,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 높이는 1미터
 높이는 100미터
 
@@ -96,7 +96,7 @@ Program ended with exit code: 0
 using namespace std;
 
 int main() {
-   CoffeeMachine java(5, 8, 2);  // 커피 5, 물 8, 설탕 2로 초기화
+   CoffeeMachine java(5, 8, 2);  // initialize with coffee 5, water 8, sugar 2
 
    java.drinkAmericano();
    java.show();
@@ -123,7 +123,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 커피머신 상태: 커피 = 4   물 = 6   설탕 = 2
 커피머신 상태: 커피 = 3   물 = 4   설탕 = 1
 커피머신 상태: 커피 = 2   물 = 3   설탕 = 1
@@ -326,22 +326,22 @@ int main() {
 **문제:** `inline` 선언은 강제 사항이 아니다. 다음 함수 중에서 컴파일러가 인라인으로 처리하기에 가장 바람직한 것은?
 
 ```cpp
-// ①
+// (1)
 inline int big(int a, int b) {
     return a > b ? a : b;
 }
-// ②
+// (2)
 inline int sum(int a, int b) {
     if (a >= b) return a;
     else return a + sum(a + 1, b);
 }
-// ③
+// (3)
 inline void add(int a, int b) {
     int sum = 0;
     for (int n = a; n < b; n++)
         sum += n;
 }
-// ④
+// (4)
 inline int add(int a) {
     static int x = 0;
     x += a;

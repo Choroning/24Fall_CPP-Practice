@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -69,25 +69,25 @@
 
 함수가 인자의 **복사본**을 전달받는다. 함수가 호출되면 매개변수가 스택에 생성되고, 호출하는 코드에서 넘어온 값이 매개변수에 복사된다. 함수 내부에서 매개변수를 수정해도 원본 변수에는 **영향을 주지 않는다**. C 언어와 동일한 방식이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 void addOne(int x) {
-    x = x + 1;   // 지역 복사본만 수정
+    x = x + 1;   // modifies local copy only
     cout << "함수 내부: x = " << x << endl;
 }
 
 int main() {
     int a = 10;
     addOne(a);
-    cout << "함수 외부: a = " << a << endl;   // a는 여전히 10
+    cout << "함수 외부: a = " << a << endl;   // a is still 10
     return 0;
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 함수 내부: x = 11
 함수 외부: a = 10
 ```
@@ -108,13 +108,13 @@ flowchart TD
 using namespace std;
 
 void addOne(int *p) {
-    *p = *p + 1;   // 포인터를 통해 원본 수정
+    *p = *p + 1;   // modifies original via pointer
 }
 
 int main() {
     int a = 10;
-    addOne(&a);     // a의 주소를 전달
-    cout << "a = " << a << endl;   // a는 이제 11
+    addOne(&a);     // pass address of a
+    cout << "a = " << a << endl;   // a is now 11
     return 0;
 }
 ```
@@ -134,14 +134,14 @@ flowchart TD
 #include <iostream>
 using namespace std;
 
-void addOne(int &x) {   // x는 원본에 대한 참조
-    x = x + 1;          // 원본을 직접 수정
+void addOne(int &x) {   // x is a reference to the original
+    x = x + 1;          // modifies original directly
 }
 
 int main() {
     int a = 10;
-    addOne(a);           // 호출 시 &가 필요 없음
-    cout << "a = " << a << endl;   // a는 이제 11
+    addOne(a);           // no & needed at call site
+    cout << "a = " << a << endl;   // a is now 11
     return 0;
 }
 ```
@@ -156,14 +156,14 @@ flowchart TD
 **참조와 포인터로 쓴 swap 예제:**
 
 ```cpp
-// 참조 버전 (C++ 스타일): 깔끔
+// Reference version (C++ style): cleaner
 void swapRef(int &a, int &b) {
     int temp = a;
     a = b;
     b = temp;
 }
 
-// 포인터 버전 (C 스타일): 동작하지만 장황함
+// Pointer version (C style): works but verbose
 void swapPtr(int *a, int *b) {
     int temp = *a;
     *a = *b;
@@ -172,8 +172,8 @@ void swapPtr(int *a, int *b) {
 
 int main() {
     int x = 10, y = 20;
-    swapRef(x, y);     // 깔끔한 호출
-    swapPtr(&x, &y);   // 주소를 전달해야 함
+    swapRef(x, y);     // clean call
+    swapPtr(&x, &y);   // must pass addresses
     return 0;
 }
 ```
@@ -185,20 +185,20 @@ C 언어에서는 호출자의 변수를 수정하려면 **포인터를 사용�
 **같은 swap 함수를 C(포인터)와 C++(참조)로 나란히 비교:**
 
 ```cpp
-/* ===== C 버전 (포인터) ===== */              /* ===== C++ 버전 (참조) ===== */
+/* ===== C version (pointers) ===== */       /* ===== C++ version (references) ===== */
 
 #include <stdio.h>                            #include <iostream>
                                               using namespace std;
 
 void swap(int *a, int *b) {                   void swap(int &a, int &b) {
-    int temp = *a;    // 역참조                int temp = a;     // 직접 접근
-    *a = *b;          // 역참조                a = b;            // 직접 접근
-    *b = temp;        // 역참조                b = temp;         // 직접 접근
+    int temp = *a;    // dereference           int temp = a;     // direct access
+    *a = *b;          // dereference           a = b;            // direct access
+    *b = temp;        // dereference           b = temp;         // direct access
 }                                             }
 
 int main() {                                  int main() {
     int x = 10, y = 20;                          int x = 10, y = 20;
-    swap(&x, &y);    // 주소 전달                 swap(x, y);      // 변수만 전달
+    swap(&x, &y);    // pass addresses            swap(x, y);      // just pass variables
     printf("%d %d\n", x, y);                      cout << x << " " << y << endl;
     return 0;                                     return 0;
 }                                             }
@@ -252,11 +252,11 @@ int main() {                                  int main() {
 
 다음은 세 가지 매개변수 전달 방식을 모두 비교하는 완전한 실행 가능 프로그램이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-// 방법 1: 값에 의한 호출, 원본을 교환하지 않음
+// Method 1: Call by Value, does NOT swap the originals
 void swapByValue(int a, int b) {
     int temp = a;
     a = b;
@@ -264,7 +264,7 @@ void swapByValue(int a, int b) {
     cout << "  swapByValue 내부: a=" << a << ", b=" << b << endl;
 }
 
-// 방법 2: 포인터에 의한 호출, 역참조를 통해 교환
+// Method 2: Call by Pointer, swaps via dereferencing
 void swapByPointer(int *a, int *b) {
     int temp = *a;
     *a = *b;
@@ -272,7 +272,7 @@ void swapByPointer(int *a, int *b) {
     cout << "  swapByPointer 내부: *a=" << *a << ", *b=" << *b << endl;
 }
 
-// 방법 3: 참조에 의한 호출, 직접 교환
+// Method 3: Call by Reference, swaps directly
 void swapByReference(int &a, int &b) {
     int temp = a;
     a = b;
@@ -283,21 +283,21 @@ void swapByReference(int &a, int &b) {
 int main() {
     int x, y;
 
-    // 테스트 1: 값에 의한 호출
+    // Test 1: Call by Value
     x = 10; y = 20;
     cout << "swapByValue 호출 전:     x=" << x << ", y=" << y << endl;
     swapByValue(x, y);
     cout << "swapByValue 호출 후:     x=" << x << ", y=" << y << endl;
     cout << endl;
 
-    // 테스트 2: 포인터에 의한 호출
+    // Test 2: Call by Pointer
     x = 10; y = 20;
     cout << "swapByPointer 호출 전:   x=" << x << ", y=" << y << endl;
     swapByPointer(&x, &y);
     cout << "swapByPointer 호출 후:   x=" << x << ", y=" << y << endl;
     cout << endl;
 
-    // 테스트 3: 참조에 의한 호출
+    // Test 3: Call by Reference
     x = 10; y = 20;
     cout << "swapByReference 호출 전: x=" << x << ", y=" << y << endl;
     swapByReference(x, y);
@@ -307,8 +307,8 @@ int main() {
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 swapByValue 호출 전:     x=10, y=20
   swapByValue 내부: a=20, b=10
 swapByValue 호출 후:     x=10, y=20        ← 교환되지 않음! (복사본이 변경됨)
@@ -348,7 +348,7 @@ swapByReference 호출 후: x=20, y=10        ← 참조를 통해 교환됨 (�
 
 이때 매개변수 객체의 보통 생성자(`Circle()`, `Circle(int)`)는 실행되지 않는다. 호출되는 순간의 실인자 객체 상태를 매개변수 객체에 그대로 전달해야 하기 때문이다. 반면 함수가 끝나면 매개변수 객체가 소멸하면서 소멸자는 실행된다. 이처럼 매개변수 객체의 생성자와 소멸자는 비대칭으로 실행된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -377,9 +377,9 @@ Circle::~Circle() {
     cout << "소멸자 실행 radius = " << radius << endl;
 }
 
-void increase(Circle c) {      // 값에 의한 호출: c는 waffle의 복사본
+void increase(Circle c) {      // call by value: c is a copy of waffle
     int r = c.getRadius();
-    c.setRadius(r + 1);        // 복사본만 31이 된다
+    c.setRadius(r + 1);        // only the copy becomes 31
 }
 
 int main() {
@@ -389,8 +389,8 @@ int main() {
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 생성자 실행 radius = 30
 소멸자 실행 radius = 31
 30
@@ -400,13 +400,13 @@ int main() {
 첫 줄은 `waffle`의 생성, 둘째 줄은 `increase()`가 끝날 때 매개변수 `c`의 소멸, 마지막 줄은 `main()`이 끝날 때 `waffle`의 소멸이다. 반지름이 31로 바뀐 것은 복사본 `c`뿐이므로 `waffle`의 반지름은 30 그대로이다.
 
 ```text
- main() 스택                 increase() 스택
+ main() stack                increase() stack
 ┌──────────────┐            ┌──────────────────┐
-│ waffle       │    복사    │ c                │
+│ waffle       │    copy    │ c                │
 │ radius = 30  ├───────────►│ radius = 30 → 31 │
 └──────────────┘            └──────────────────┘
- waffle: 생성자 Circle(30) 실행, main() 끝에서 소멸자 실행
- c: 보통 생성자 실행 안 됨, increase() 끝에서 소멸자 실행
+ waffle: constructor Circle(30) runs, destructor runs at the end of main()
+ c: no ordinary constructor runs, destructor runs at the end of increase()
 ```
 
 *그림 4. 값에 의한 호출로 객체를 전달할 때 매개변수 객체의 생성과 소멸*
@@ -417,7 +417,7 @@ int main() {
 
 주소에 의한 호출에서는 객체의 주소만 전달되고, 매개변수는 객체에 대한 포인터 변수로 선언한다. 매개변수 객체가 새로 만들어지지 않으므로 생성자와 소멸자가 모두 실행되지 않으며, 함수 안에서 포인터로 바꾼 내용은 원본 객체에 반영된다. 참조에 의한 호출도 매개변수가 원본 객체의 별명이 될 뿐 새 객체가 생기지 않으므로 같은 성질을 가진다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -430,11 +430,11 @@ public:
     void setRadius(int radius) { this->radius = radius; }
 };
 
-void increaseByPointer(Circle *p) {   // 주소에 의한 호출
+void increaseByPointer(Circle *p) {   // call by address
     p->setRadius(p->getRadius() + 1);
 }
 
-void increaseCircle(Circle &c) {      // 참조에 의한 호출
+void increaseCircle(Circle &c) {      // call by reference
     c.setRadius(c.getRadius() + 1);
 }
 
@@ -446,8 +446,8 @@ int main() {
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 생성자 실행 radius = 30
 32
 소멸자 실행 radius = 32
@@ -472,8 +472,8 @@ int main() {
 ```cpp
 Circle c1(5);
 Circle c2(30);
-c1 = c2;            // c2의 멤버가 c1에 복사된다. c1의 반지름은 30이 된다
-c2.setRadius(10);   // c2만 바뀌고 c1은 그대로 30이다
+c1 = c2;            // the members of c2 are copied into c1. The radius of c1 becomes 30
+c2.setRadius(10);   // only c2 changes; c1 stays 30
 cout << c1.getArea() << " " << c2.getArea() << endl;   // 2826 314
 ```
 
@@ -498,27 +498,27 @@ public:
 
 Circle getCircle() {
     Circle tmp(30);
-    return tmp;            // tmp 객체를 리턴한다
+    return tmp;            // return the tmp object
 }
 
 int main() {
-    Circle c;              // radius = 1로 초기화된다
+    Circle c;              // initialized with radius = 1
     cout << c.getArea() << endl;
-    c = getCircle();       // 리턴된 객체가 c에 치환된다. c의 반지름은 30이 된다
+    c = getCircle();       // the returned object is assigned to c. The radius of c becomes 30
     cout << c.getArea() << endl;
 }
 ```
 
 ```text
-출력:
+Output:
 3.14
 2826
 ```
 
 생성자와 소멸자가 메시지를 출력하는 2.1절의 `Circle` 클래스로 같은 `main()`을 실행하면(Apple clang, C++17) 다음과 같이 출력된다.
 
-```text
-출력:
+```text wide-ok
+Output:
 생성자 실행 radius = 1
 3.14
 생성자 실행 radius = 30
@@ -543,7 +543,7 @@ int main() {
 
 ```cpp
 int original = 10;
-int &ref = original;   // ref는 original의 별명
+int &ref = original;   // ref is an alias for original
 ```
 
 **규칙:**
@@ -566,13 +566,13 @@ int main() {
     int &ref = a;
 
     cout << "a = " << a << ", ref = " << ref << endl;       // 10, 10
-    cout << "&a = " << &a << ", &ref = " << &ref << endl;   // 같은 주소
+    cout << "&a = " << &a << ", &ref = " << &ref << endl;   // same address
 
     ref = 20;
-    cout << "a = " << a << endl;   // 20 (ref를 통해 a가 변경됨)
+    cout << "a = " << a << endl;   // 20 (a changed through ref)
 
     a = 30;
-    cout << "ref = " << ref << endl;   // 30 (a의 변경이 ref에 반영됨)
+    cout << "ref = " << ref << endl;   // 30 (ref reflects a's change)
 
     return 0;
 }
@@ -582,9 +582,9 @@ int main() {
 
 ```cpp
 int a = 10, b = 50;
-int &ref = a;   // ref는 a에 바인딩됨
-ref = b;        // ref를 b에 재바인딩하는 것이 아님; b의 값을 a에 복사
-// a는 이제 50, ref는 여전히 a를 참조
+int &ref = a;   // ref is bound to a
+ref = b;        // this does NOT rebind ref to b; it copies b's value into a
+// a is now 50, ref still refers to a
 ```
 
 **참조에 대한 포인터:** 참조 변수에 `&`를 적용하면 원본 변수의 주소가 나온다. 다음 예제는 참조를 통한 증가, 값 대입, 포인터를 통한 수정이 모두 원본 `n`에 반영됨을 보여 준다.
@@ -597,23 +597,23 @@ int main() {
     cout << "i" << '\t' << "n" << '\t' << "refn" << endl;
     int i = 1;
     int n = 2;
-    int &refn = n;     // refn은 n의 별명 (새 공간이 생기지 않음)
+    int &refn = n;     // refn is an alias of n (no new storage is created)
     n = 4;
     refn++;            // refn = 5, n = 5
     cout << i << '\t' << n << '\t' << refn << endl;
 
-    refn = i;          // refn = 1, n = 1 (재바인딩이 아니라 값 대입)
+    refn = i;          // refn = 1, n = 1 (value assignment, not rebinding)
     refn++;            // refn = 2, n = 2
     cout << i << '\t' << n << '\t' << refn << endl;
 
-    int *p = &refn;    // p는 n의 주소를 가진다
+    int *p = &refn;    // p holds the address of n
     *p = 20;           // refn = 20, n = 20
     cout << i << '\t' << n << '\t' << refn << endl;
 }
 ```
 
 ```text
-출력:
+Output:
 i	n	refn
 1	5	5
 1	2	2
@@ -624,8 +624,8 @@ i	n	refn
 
 ```cpp
 Circle circle;
-Circle &refc = circle;     // refc는 circle 객체의 별명
-refc.setRadius(10);        // 점(.)으로 멤버에 접근한다
+Circle &refc = circle;     // refc is an alias of the circle object
+refc.setRadius(10);        // access members with the dot (.)
 cout << refc.getArea() << " " << circle.getArea() << endl;   // 314 314
 ```
 
@@ -657,7 +657,7 @@ int main() {
 
 ```cpp
 int average(int a[], int size) {
-    if (size <= 0) return 0;     // 오류
+    if (size <= 0) return 0;     // error
     int sum = 0;
     for (int i = 0; i < size; i++) sum += a[i];
     return sum / size;
@@ -666,18 +666,18 @@ int average(int a[], int size) {
 
 이 함수가 0을 리턴하면 평균이 0인지 오류인지 구분할 수 없다. 평균은 참조 매개변수로 돌려주고 리턴값으로는 성공 여부만 알리면 이 문제가 해결된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 bool average(int a[], int size, int &avg) {
     if (size <= 0)
-        return false;          // 실패: avg는 바꾸지 않는다
+        return false;          // failure: avg is left unchanged
     int sum = 0;
     for (int i = 0; i < size; i++)
         sum += a[i];
-    avg = sum / size;          // 참조 매개변수로 평균을 돌려준다
-    return true;               // 성공
+    avg = sum / size;          // return the average through a reference parameter
+    return true;               // success
 }
 
 int main() {
@@ -691,8 +691,8 @@ int main() {
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 평균은 2
 매개 변수 오류
 ```
@@ -701,7 +701,7 @@ int main() {
 
 **객체를 참조 매개변수로 받기:** 키보드에서 읽은 반지름을 `Circle` 객체에 설정하는 `readRadius()`는 객체를 참조로 받아야 호출한 쪽의 객체가 바뀐다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -717,8 +717,8 @@ public:
 void readRadius(Circle &c) {
     int r;
     cout << "정수 값으로 반지름을 입력하세요>>";
-    cin >> r;                  // 반지름 값 입력
-    c.setRadius(r);            // 객체 c(= donut)에 반지름 설정
+    cin >> r;                  // read the radius value
+    c.setRadius(r);            // set the radius of the object c (= donut)
 }
 
 int main() {
@@ -728,8 +728,8 @@ int main() {
 }
 ```
 
-```text
-출력 (입력 3):
+```text wide-ok
+Output (input 3):
 정수 값으로 반지름을 입력하세요>>3
 donut의 면적 = 28.26
 ```
@@ -744,21 +744,21 @@ using namespace std;
 
 char c = 'a';
 
-char get() {              // 문자 값을 리턴
+char get() {              // return the character value
     return c;
 }
 
-char& find() {            // c에 대한 참조를 리턴
+char& find() {            // return a reference to c
     return c;
 }
 
 int main() {
     char a = get();       // a = 'a'
-    // get() = 'b';       // 컴파일 오류: 리턴된 값에는 대입할 수 없다
-    char b = find();      // b = 'a' (참조가 가리키는 값이 복사된다)
-    char &ref = find();   // ref는 c에 대한 참조
+    // get() = 'b';       // compile error: cannot assign to a returned value
+    char b = find();      // b = 'a' (the value the reference refers to is copied)
+    char &ref = find();   // ref is a reference to c
     ref = 'M';            // c = 'M'
-    find() = 'b';         // find()가 리턴한 공간에 'b' 저장, c = 'b'
+    find() = 'b';         // store 'b' in the space returned by find(), c = 'b'
     cout << a << ' ' << b << ' ' << c << endl;   // a a b
 }
 ```
@@ -770,14 +770,14 @@ int main() {
 using namespace std;
 
 char& charAt(char str[], int index) {
-    return str[index];   // 요소에 대한 참조를 반환
+    return str[index];   // returns reference to the element
 }
 
 int main() {
     char name[] = "Mike";
     cout << name << endl;          // Mike
 
-    charAt(name, 0) = 'L';        // 반환값에 대입!
+    charAt(name, 0) = 'L';        // assign to return value!
     cout << name << endl;          // Like
 
     char &ref = charAt(name, 2);
@@ -793,11 +793,11 @@ int main() {
 ```cpp
 int& bad() {
     int local = 10;
-    return local;      // 위험: local은 반환 후 소멸됨
+    return local;      // DANGER: local is destroyed after return
 }
 
 int main() {
-    int &ref = bad();  // ref는 댕글링 참조: 정의되지 않은 동작
+    int &ref = bad();  // ref is a dangling reference: undefined behavior
     return 0;
 }
 ```
@@ -806,13 +806,13 @@ int main() {
 
 참조 리턴을 보여주는 완전한 실행 가능 프로그램이다. 함수가 배열 요소에 대한 참조를 리턴하고, 호출자가 리턴된 참조를 통해 원본 배열을 수정한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-int scores[] = {90, 85, 78, 92, 88};  // 5개 점수의 전역 배열
+int scores[] = {90, 85, 78, 92, 88};  // global array of 5 scores
 
-// 주어진 인덱스의 요소에 대한 참조를 반환
+// Returns a reference to the element at the given index
 int& getScore(int index) {
     return scores[index];
 }
@@ -827,29 +827,29 @@ void printScores() {
 }
 
 int main() {
-    printScores();                 // 점수: 90, 85, 78, 92, 88
+    printScores();                 // Scores: 90, 85, 78, 92, 88
 
-    // 반환값을 lvalue로 사용: 반환된 참조를 통해 배열 수정
-    getScore(1) = 100;            // scores[1]이 85에서 100으로 변경
-    printScores();                 // 점수: 90, 100, 78, 92, 88
+    // Use return value as lvalue: modify array through returned reference
+    getScore(1) = 100;            // scores[1] changes from 85 to 100
+    printScores();                 // Scores: 90, 100, 78, 92, 88
 
-    // 반환된 참조를 참조 변수에 저장
-    int &ref = getScore(3);       // ref는 scores[3]의 별명
+    // Store the returned reference in a reference variable
+    int &ref = getScore(3);       // ref is an alias for scores[3]
     cout << "ref = " << ref << endl;   // ref = 92
 
-    ref = 50;                     // ref를 수정하면 scores[3]이 수정됨
-    printScores();                 // 점수: 90, 100, 78, 50, 88
+    ref = 50;                     // modifying ref modifies scores[3]
+    printScores();                 // Scores: 90, 100, 78, 50, 88
 
-    // 증가 연산자와 함께 사용
-    getScore(0) += 5;             // scores[0]이 90에서 95로 변경
-    printScores();                 // 점수: 95, 100, 78, 50, 88
+    // Use with increment operator
+    getScore(0) += 5;             // scores[0] changes from 90 to 95
+    printScores();                 // Scores: 95, 100, 78, 50, 88
 
     return 0;
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 점수: 90, 85, 78, 92, 88
 점수: 90, 100, 78, 92, 88
 ref = 92
@@ -872,19 +872,19 @@ ref = 92
 #include <string>
 using namespace std;
 
-void show(const string &s) { cout << "[" << s << "]" << endl; }   // const 참조
-void append(string &s) { s += "!"; }                             // 비const 참조
+void show(const string &s) { cout << "[" << s << "]" << endl; }   // const reference
+void append(string &s) { s += "!"; }                             // non-const reference
 
 int main() {
     string word = "hello";
-    show(word);          // 변수: 그대로 바인딩
-    show("literal");     // 문자열 리터럴: 임시 string 객체를 만들어 바인딩
-    show(word + "?");    // 식의 결과(임시 객체)도 바인딩
-    append(word);        // 변수만 넘길 수 있다
-    // append("literal"); // 컴파일 오류: 임시 객체를 비const 참조에 바인딩할 수 없음
+    show(word);          // variable: bound directly
+    show("literal");     // string literal: a temporary string object is created and bound
+    show(word + "?");    // the result of an expression (a temporary) is bound as well
+    append(word);        // only a variable can be passed
+    // append("literal"); // compile error: a temporary cannot bind to a non-const reference
     show(word);
 
-    const int &r = 10;   // 리터럴을 담은 임시 int가 r과 수명을 같이한다
+    const int &r = 10;   // the temporary int holding the literal lives as long as r
     cout << r + 1 << endl;
     return 0;
 }
@@ -947,7 +947,7 @@ ClassName(const ClassName &other);
 
 - 매개변수는 자기 클래스에 대한 **참조**여야 하며, 원본을 바꾸지 않으므로 보통 `const` 참조로 쓴다. 교재처럼 `Circle(Circle &c)`로 `const` 없이 써도 복사 생성자이다. 값으로 받는 `ClassName(ClassName other)`는 인자를 복사하려고 자기 자신을 다시 호출해야 하므로 무한 재귀가 되며, 그래서 C++은 이런 선언을 컴파일 오류로 거부한다(5.3절).
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -963,10 +963,10 @@ public:
 
 int main() {
     Circle a(10);
-    Circle b(a);       // 복사 생성자 호출됨
-    Circle c = a;      // 복사 생성자 호출됨 (Circle c(a)와 동일)
-    b.show();          // 반지름: 10
-    c.show();          // 반지름: 10
+    Circle b(a);       // Copy constructor called
+    Circle c = a;      // Copy constructor called (same as Circle c(a))
+    b.show();          // Radius: 10
+    c.show();          // Radius: 10
     return 0;
 }
 ```
@@ -982,13 +982,13 @@ class Point {
     int x, y;
 public:
     Point(int x, int y) : x(x), y(y) {}
-    // 복사 생성자를 정의하지 않음: 컴파일러가 제공
+    // No copy constructor defined: compiler provides one
     void show() { cout << "(" << x << ", " << y << ")" << endl; }
 };
 
 int main() {
     Point a(3, 4);
-    Point b = a;   // 디폴트 복사 생성자: b.x = a.x, b.y = a.y
+    Point b = a;   // default copy constructor: b.x = a.x, b.y = a.y
     b.show();      // (3, 4)
     return 0;
 }
@@ -997,7 +997,7 @@ int main() {
 컴파일러가 삽입하는 디폴트 복사 생성자는 원본 객체의 각 멤버를 사본(`this`)에 그대로 복사하는 다음 코드와 같은 일을 한다. 포인터 멤버가 있으면 포인터 값(주소)도 그대로 복사된다.
 
 ```cpp
-Point(const Point &p) {   // 컴파일러가 삽입하는 디폴트 복사 생성자와 같은 동작
+Point(const Point &p) {   // same behavior as the default copy constructor the compiler inserts
     this->x = p.x;
     this->y = p.y;
 }
@@ -1020,28 +1020,28 @@ public:
         price = p;
     }
     ~Book() {
-        delete[] title;   // 동적 메모리 해제
+        delete[] title;   // free dynamic memory
     }
 };
 ```
 
 ```text
-얕은 복사 (디폴트 복사 생성자):
+Shallow Copy (default copy constructor):
 
-Book cpp("C++", 10000);      Book java = cpp;
+Book cpp("C++", 10000);     Book java = cpp;
 
- cpp                          java
-┌─────────────┐              ┌─────────────┐
-│ title ──────┼─────┐        │ title ──────┼──────┐
-│ price=10000 │     │        │ price=10000 │      │
-└─────────────┘     │        └─────────────┘      │
-                    ▼                             ▼
-              ┌──────────┐  <──────────────── 같은 메모리!
-              │  "C++"   │
-              └──────────┘
+  cpp                         java
+┌─────────────┐               ┌─────────────┐
+│ title ──────┼──────┐        │ title ──────┼──────┐
+│ price=10000 │      │        │ price=10000 │      │
+└─────────────┘      │        └─────────────┘      │
+                     ▼                             ▼
+                ┌──────────┐  <────────────── SAME memory!
+                │  "C++"   │
+                └──────────┘
 
-java 소멸 → delete[] title → 메모리 해제
-cpp  소멸 → delete[] title → 이중 해제! (크래시)
+When java is destroyed → delete[] title → memory freed
+When cpp  is destroyed → delete[] title → DOUBLE FREE! (crash)
 ```
 
 *그림 5. 얕은 복사로 두 Book 객체가 같은 문자열 메모리를 가리키는 상태*
@@ -1065,14 +1065,14 @@ cpp  소멸 → delete[] title → 이중 해제! (크래시)
 **1단계: 복사 전, 원본 객체가 존재**
 
 ```text
-  스택 (STACK)                     힙 (HEAP)
+  STACK                            HEAP
 ┌─────────────────┐
 │  original       │
 │ ┌─────────────┐ │         ┌─────────────────┐
-│ │ name ───────┼─┼────────>│ "Alice"         │
-│ │ age = 25    │ │         │ (6 바이트)        │
+│ │ name ───────┼─┼────────>│     "Alice"     │
+│ │ age = 25    │ │         │    (6 bytes)    │
 │ └─────────────┘ │         └─────────────────┘
-└─────────────────┘              주소: 0x1000
+└─────────────────┘             addr: 0x1000
 ```
 
 *그림 6. 복사 전 원본 객체의 스택과 힙 배치*
@@ -1080,14 +1080,14 @@ cpp  소멸 → delete[] title → 이중 해제! (크래시)
 **2a단계: 얕은 복사 후 (디폴트 복사 생성자), 위험**
 
 ```text
-  스택 (STACK)                     힙 (HEAP)
+  STACK                            HEAP
 ┌─────────────────┐
 │  original       │
 │ ┌─────────────┐ │         ┌─────────────────┐
-│ │ name ───────┼─┼────┐    │ "Alice"         │
-│ │ age = 25    │ │    ├───>│ (6 바이트)        │  ← 공유! 둘 다 여기를 가리킴!
+│ │ name ───────┼─┼────┐    │     "Alice"     │
+│ │ age = 25    │ │    ├───>│    (6 bytes)    │  ← SHARED! Both point here!
 │ └─────────────┘ │    │    └─────────────────┘
-└─────────────────┘    │         주소: 0x1000
+└─────────────────┘    │        addr: 0x1000
                        │
 ┌─────────────────┐    │
 │  copy           │    │
@@ -1097,9 +1097,9 @@ cpp  소멸 → delete[] title → 이중 해제! (크래시)
 │ └─────────────┘ │
 └─────────────────┘
 
-문제 1: copy.name[0] = 'B';  →  original도 "Blice"로 변경!
-문제 2: ~copy()가 delete[] 0x1000 실행
-         ~original()이 delete[] 0x1000 다시 실행  →  크래시 (이중 해제)
+Problem 1: copy.name[0] = 'B';  →  original also becomes "Blice"!
+Problem 2: ~copy() does delete[] 0x1000
+           ~original() does delete[] 0x1000 again  →  CRASH (double free)
 ```
 
 *그림 7. 얕은 복사 후 두 객체가 힙 메모리를 공유하는 상태*
@@ -1107,26 +1107,26 @@ cpp  소멸 → delete[] title → 이중 해제! (크래시)
 **2b단계: 깊은 복사 후 (사용자 정의 복사 생성자), 안전**
 
 ```text
-  스택 (STACK)                     힙 (HEAP)
+  STACK                            HEAP
 ┌─────────────────┐
 │  original       │
 │ ┌─────────────┐ │         ┌─────────────────┐
-│ │ name ───────┼─┼────────>│ "Alice"         │
-│ │ age = 25    │ │         │ (6 바이트)        │
+│ │ name ───────┼─┼────────>│     "Alice"     │
+│ │ age = 25    │ │         │    (6 bytes)    │
 │ └─────────────┘ │         └─────────────────┘
-└─────────────────┘              주소: 0x1000
+└─────────────────┘             addr: 0x1000
 
 ┌─────────────────┐
 │  copy           │
 │ ┌─────────────┐ │         ┌─────────────────┐
-│ │ name ───────┼─┼────────>│ "Alice"         │  ← 별도 할당
-│ │ age = 25    │ │         │ (6 바이트)        │
+│ │ name ───────┼─┼────────>│     "Alice"     │  ← SEPARATE allocation
+│ │ age = 25    │ │         │    (6 bytes)    │
 │ └─────────────┘ │         └─────────────────┘
-└─────────────────┘              주소: 0x2000
+└─────────────────┘             addr: 0x2000
 
-copy.name[0] = 'B';  →  copy는 "Blice", original은 여전히 "Alice"
-~copy()가 delete[] 0x2000 실행     ← 안전
-~original()이 delete[] 0x1000 실행 ← 안전, 다른 메모리
+copy.name[0] = 'B';  →  copy is "Blice", original is still "Alice"
+~copy() does delete[] 0x2000     ← safe
+~original() does delete[] 0x1000 ← safe, different memory
 ```
 
 *그림 8. 깊은 복사 후 두 객체가 각자의 힙 메모리를 가진 상태*
@@ -1135,7 +1135,7 @@ copy.name[0] = 'B';  →  copy는 "Blice", original은 여전히 "Alice"
 
 얕은 복사 문제를 해결하려면 원본이 가진 메모리 크기만큼 **새로운 메모리를 할당**하고 원본의 **내용을 복사**하는 **사용자 정의 복사 생성자**를 작성해야 한다. 이렇게 하면 사본과 원본이 메모리를 공유하지 않는 완전한 복사, 즉 **깊은 복사(deep copy)** 가 된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1150,10 +1150,10 @@ public:
         price = p;
     }
 
-    // 깊은 복사 생성자
+    // Deep copy constructor
     Book(const Book &other) {
-        title = new char[strlen(other.title) + 1];   // 새로운 메모리 할당
-        strcpy(title, other.title);                   // 내용 복사
+        title = new char[strlen(other.title) + 1];   // allocate NEW memory
+        strcpy(title, other.title);                   // copy CONTENTS
         price = other.price;
     }
 
@@ -1168,29 +1168,29 @@ public:
 
 int main() {
     Book cpp("C++ 가이드", 10000);
-    Book java = cpp;   // 깊은 복사 생성자 호출
-    cpp.show();        // C++ 가이드 10000원
-    java.show();       // C++ 가이드 10000원: 독립적인 복사본
-    return 0;          // 두 소멸자 모두 안전하게 실행
+    Book java = cpp;   // deep copy constructor called
+    cpp.show();        // C++ Guide 10000won
+    java.show();       // C++ Guide 10000won: independent copy
+    return 0;          // both destructors run safely
 }
 ```
 
 ```text
-깊은 복사 (사용자 정의 복사 생성자):
+Deep Copy (custom copy constructor):
 
-Book cpp("C++", 10000);       Book java = cpp;
+Book cpp("C++", 10000);     Book java = cpp;
 
- cpp                           java
+  cpp                         java
 ┌─────────────┐               ┌─────────────┐
 │ title ──────┼──┐            │ title ──────┼──┐
 │ price=10000 │  │            │ price=10000 │  │
 └─────────────┘  │            └─────────────┘  │
                  ▼                             ▼
             ┌──────────┐                  ┌──────────┐
-            │  "C++"   │                  │  "C++"   │ ← 별도의 메모리
+            │  "C++"   │                  │  "C++"   │  ← SEPARATE memory
             └──────────┘                  └──────────┘
 
-각 소멸자가 자신의 메모리를 해제: 충돌 없음.
+Each destructor frees its own memory: no conflict.
 ```
 
 *그림 9. 깊은 복사로 각자 문자열 메모리를 가진 두 Book 객체*
@@ -1206,7 +1206,7 @@ Book cpp("C++", 10000);       Book java = cpp;
 
 동적으로 할당된 `name` (`char*`)을 가진 `Person` 클래스의 완전한 실행 가능 프로그램이다. 얕은 복사에서 무엇이 잘못되는지, 깊은 복사가 어떻게 해결하는지를 출력 추적과 함께 보여준다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1215,7 +1215,7 @@ class Person {
     char *name;
     int age;
 public:
-    // 생성자
+    // Constructor
     Person(const char *n, int a) {
         name = new char[strlen(n) + 1];
         strcpy(name, n);
@@ -1224,24 +1224,24 @@ public:
         cout << "    name 할당 주소: " << (void*)name << endl;
     }
 
-    // 깊은 복사 생성자
+    // Deep copy constructor
     Person(const Person &other) {
-        name = new char[strlen(other.name) + 1];  // 새로운 메모리 할당
-        strcpy(name, other.name);                   // 내용 복사
+        name = new char[strlen(other.name) + 1];  // allocate NEW memory
+        strcpy(name, other.name);                   // copy CONTENTS
         age = other.age;
         cout << "  [복사 생성자] 복사: " << name << " (나이 " << age << ")" << endl;
         cout << "    원본 name 주소: " << (void*)other.name << endl;
         cout << "    복사본 name 주소: " << (void*)name << endl;
     }
 
-    // 소멸자
+    // Destructor
     ~Person() {
         cout << "  [소멸자] 삭제: " << name
              << " 주소 " << (void*)name << endl;
         delete[] name;
     }
 
-    // 이름 수정: 독립성 확인용
+    // Modify name to verify independence
     void setName(const char *n) {
         delete[] name;
         name = new char[strlen(n) + 1];
@@ -1258,24 +1258,24 @@ int main() {
     Person alice("Alice", 25);
 
     cout << endl << "=== alice를 복사하여 bob 생성 ===" << endl;
-    Person bob = alice;   // 깊은 복사 생성자 호출
+    Person bob = alice;   // Deep copy constructor called
 
     cout << endl << "=== 복사 후 ===" << endl;
-    alice.show();         // Alice (나이 25)
-    bob.show();           // Alice (나이 25)
+    alice.show();         // Alice (age 25)
+    bob.show();           // Alice (age 25)
 
     cout << endl << "=== bob의 이름을 Bob으로 변경 ===" << endl;
     bob.setName("Bob");
-    alice.show();         // Alice (나이 25): 변경 없음! (깊은 복사 성공)
-    bob.show();           // Bob (나이 25)
+    alice.show();         // Alice (age 25): unchanged! (deep copy worked)
+    bob.show();           // Bob (age 25)
 
     cout << endl << "=== 소멸자 실행 ===" << endl;
     return 0;
 }
 ```
 
-```text
-출력:
+```text wide-ok
+Output:
 === alice 생성 ===
   [생성자] 생성: Alice (나이 25)
     name 할당 주소: 0x1000          (주소는 실행 시마다 다름)
@@ -1306,7 +1306,7 @@ int main() {
 
 복사 생성자는 코드에서 직접 호출하지 않아도 표 8의 세 경우에 컴파일러가 자동으로 호출한다. 다음 예제는 세 경우를 모두 포함한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1320,7 +1320,7 @@ public:
         this->name = new char[strlen(name) + 1];
         strcpy(this->name, name);
     }
-    Person(const Person &person) {          // 깊은 복사 생성자
+    Person(const Person &person) {          // deep-copy constructor
         id = person.id;
         name = new char[strlen(person.name) + 1];
         strcpy(name, person.name);
@@ -1333,25 +1333,25 @@ public:
     }
 };
 
-void f(Person person) {        // (2) 값에 의한 호출: person이 복사 생성된다
+void f(Person person) {        // (2) call by value: person is copy-constructed
     person.changeName("dummy");
 }
 
 Person g() {
     Person mother(2, "Jane");
-    return mother;             // (3) 리턴: mother의 복사본이 생성될 수 있다
+    return mother;             // (3) return: a copy of mother may be created
 }
 
 int main() {
     Person father(1, "Kitae");
-    Person son = father;       // (1) 객체로 초기화: son이 복사 생성된다
+    Person son = father;       // (1) initialization from an object: son is copy-constructed
     f(father);
     g();
 }
 ```
 
-```text
-출력 (Apple clang, C++17):
+```text wide-ok
+Output (Apple clang, C++17):
 복사 생성자 실행. 원본 객체의 이름 Kitae
 복사 생성자 실행. 원본 객체의 이름 Kitae
 ```
@@ -1380,10 +1380,10 @@ int main() {
 디폴트 복사 대입 연산자는 디폴트 복사 생성자와 같이 멤버 단위로 복사한다. 4.3절의 `Book`이라면 `this->title = other.title; this->price = other.price;`와 같은 일을 한다. 포인터 멤버가 있으면 이 동작은 얕은 복사의 두 문제(메모리 공유, 이중 해제)에 더해 세 번째 문제를 만든다. 왼쪽 객체가 대입 전에 가리키던 메모리의 주소를 덮어써 버리므로, 그 메모리를 가리키는 포인터가 하나도 남지 않아 해제할 방법이 사라진다.
 
 ```text
-대입 전                               java = cpp; 실행 뒤 (디폴트 복사 대입)
+Before the assignment                 After java = cpp; (default copy assignment)
 
  cpp   title ──▶ "C++"                 cpp   title ──▶ "C++" ◀── title  java
- java  title ──▶ "Java"                               "Java"   ← 가리키는 포인터 없음 (누수)
+ java  title ──▶ "Java"                               "Java"   ← no pointer left (leak)
 ```
 
 *그림 10. 디폴트 복사 대입 연산자가 포인터 멤버를 대입한 결과*
@@ -1404,20 +1404,20 @@ public:
         strcpy(title, t);
         price = p;
     }
-    Book(const Book &other) {                       // 깊은 복사 생성자
+    Book(const Book &other) {                       // deep copy constructor
         title = new char[strlen(other.title) + 1];
         strcpy(title, other.title);
         price = other.price;
     }
-    Book &operator=(const Book &other) {            // 깊은 복사 대입 연산자
-        if (this == &other)                         // (1) 자기 대입이면 아무것도 하지 않음
+    Book &operator=(const Book &other) {            // deep copy assignment operator
+        if (this == &other)                         // (1) do nothing on self-assignment
             return *this;
-        char *fresh = new char[strlen(other.title) + 1];   // (2) 새 메모리 할당
-        strcpy(fresh, other.title);                 // (3) 내용 복사
-        delete[] title;                             // (4) 이전 메모리 해제
-        title = fresh;                              // (5) 새 메모리로 교체
+        char *fresh = new char[strlen(other.title) + 1];   // (2) allocate new memory
+        strcpy(fresh, other.title);                 // (3) copy the contents
+        delete[] title;                             // (4) release the old memory
+        title = fresh;                              // (5) switch to the new memory
         price = other.price;
-        return *this;                               // (6) 왼쪽 객체의 참조 리턴
+        return *this;                               // (6) return a reference to the left object
     }
     ~Book() { delete[] title; }
     void setTitle(const char *t) {
@@ -1432,13 +1432,13 @@ public:
 int main() {
     Book cpp("C++", 10000), java("Java", 12000), py("Python", 9000);
     java = cpp;               // java.operator=(cpp)
-    java.setTitle("Java 2");  // java만 바뀐다
+    java.setTitle("Java 2");  // only java changes
     cpp.show();
     java.show();
     py = java = cpp;          // py.operator=(java.operator=(cpp))
     py.show();
-    Book &same = py;          // py의 다른 이름
-    py = same;                // 자기 대입: 그대로 유지
+    Book &same = py;          // another name for py
+    py = same;                // self-assignment: py stays the same
     py.show();
     return 0;
 }
@@ -1486,7 +1486,7 @@ C++ 10000
 
 다음 `MyString`은 세 함수를 모두 작성하고, 각 함수가 실행될 때 메시지를 출력하여 어떤 문장에서 어떤 함수가 불리는지 보여 준다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1494,17 +1494,17 @@ using namespace std;
 class MyString {
     char *s;
 public:
-    MyString(const char *str = "") {                   // 생성자
+    MyString(const char *str = "") {                   // constructor
         s = new char[strlen(str) + 1];
         strcpy(s, str);
         cout << "  생성자(" << s << ")" << endl;
     }
-    MyString(const MyString &other) {                  // 복사 생성자
+    MyString(const MyString &other) {                  // copy constructor
         s = new char[strlen(other.s) + 1];
         strcpy(s, other.s);
         cout << "  복사 생성자(" << s << ")" << endl;
     }
-    MyString &operator=(const MyString &other) {       // 복사 대입 연산자
+    MyString &operator=(const MyString &other) {       // copy assignment operator
         cout << "  대입 연산자(" << s << " <- " << other.s << ")" << endl;
         if (this != &other) {
             char *fresh = new char[strlen(other.s) + 1];
@@ -1514,14 +1514,14 @@ public:
         }
         return *this;
     }
-    ~MyString() {                                      // 소멸자
+    ~MyString() {                                      // destructor
         cout << "  소멸자(" << s << ")" << endl;
         delete[] s;
     }
 };
 
-void byValue(MyString) { }            // 값에 의한 호출
-void byRef(const MyString &) { }      // 참조에 의한 호출
+void byValue(MyString) { }            // call by value
+void byRef(const MyString &) { }      // call by reference
 
 int main() {
     cout << "[1] MyString a(\"apple\");" << endl;
@@ -1542,7 +1542,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [1] MyString a("apple");
   생성자(apple)
 [2] MyString b = a;
@@ -1589,15 +1589,15 @@ int main() {
 함수가 지역 변수에 대한 참조를 리턴하면, 변수는 함수 종료 시 소멸된다. 호출자는 **댕글링 참조**를 받게 되며, 이를 사용하면 **정의되지 않은 동작(undefined behavior)** 이 발생한다.
 
 ```cpp
-// 버그: 댕글링 참조
+// BUG: dangling reference
 int& createValue() {
     int x = 42;
-    return x;       // x는 여기서 소멸됨!
+    return x;       // x is destroyed here!
 }
 
 int main() {
     int &ref = createValue();
-    cout << ref << endl;   // 정의되지 않은 동작! 42, 쓰레기값, 또는 크래시.
+    cout << ref << endl;   // Undefined behavior! May print 42, garbage, or crash.
     return 0;
 }
 ```
@@ -1605,16 +1605,16 @@ int main() {
 **해결:** 값으로 리턴하거나, 함수보다 오래 사는 것(클래스 멤버, 전역 변수, static 변수, 힙 할당 데이터)에 대한 참조를 리턴한다.
 
 ```cpp
-// OK: static 변수에 대한 참조 반환
+// OK: return reference to static variable
 int& createValue() {
-    static int x = 42;   // static: 프로그램 종료까지 존재
+    static int x = 42;   // static: lives for the entire program
     return x;
 }
 
-// OK: 값으로 반환 (단순 타입에는 이것으로 충분)
+// OK: return by value (for simple types, this is fine)
 int createValueByVal() {
     int x = 42;
-    return x;   // 복사본을 반환: 안전
+    return x;   // returns a COPY: safe
 }
 ```
 
@@ -1631,15 +1631,15 @@ public:
         data = new int[size];
     }
     ~Buffer() {
-        delete[] data;   // 두 객체가 같은 메모리를 삭제하려 함!
+        delete[] data;   // both objects will try to delete the same memory!
     }
-    // 버그: 복사 생성자 미정의 → 디폴트 얕은 복사
+    // BUG: no copy constructor defined → default shallow copy
 };
 
 int main() {
     Buffer a(10);
-    Buffer b = a;    // 얕은 복사: b.data == a.data (같은 포인터!)
-    return 0;        // ~b()가 data 삭제, ~a()가 같은 data 삭제 → 크래시
+    Buffer b = a;    // shallow copy: b.data == a.data (same pointer!)
+    return 0;        // ~b() deletes data, then ~a() deletes SAME data → CRASH
 }
 ```
 
@@ -1655,17 +1655,17 @@ class Bad {
 public:
     Bad(int v) : x(v) {}
 
-    // 잘못됨: 매개변수를 값으로 전달
-    Bad(Bad other) {     // ← 이것을 호출하려면 컴파일러가 'other'를 복사해야 하는데...
-        x = other.x;     //    그러면 이 복사 생성자를 다시 호출하고...
-    }                     //    또 복사가 필요하고... → 무한 재귀
+    // WRONG: parameter by value
+    Bad(Bad other) {     // ← To call this, compiler needs to copy 'other'...
+        x = other.x;     //    which calls this copy constructor again...
+    }                     //    which needs to copy again... → INFINITE RECURSION
 };
 ```
 
 이런 선언을 허용하면 호출할 때마다 복사가 끝없이 이어지므로, 컴파일러는 `Bad(Bad other)`를 오류로 거부한다(Apple clang의 메시지는 "copy constructor must pass its first argument by reference"이다). 매개변수는 다음처럼 참조로 받는다.
 
 ```cpp
-Bad(const Bad &other) {   // const 참조: 호출 시 복사 불필요
+Bad(const Bad &other) {   // const reference: no copy needed to call this
     x = other.x;
 }
 ```
@@ -1683,11 +1683,11 @@ Bad(const Bad &other) {   // const 참조: 호출 시 복사 불필요
 ```cpp
 int a = 10;
 
-// 문맥 1: 선언, &는 "~에 대한 참조"
-int &ref = a;      // ref는 a에 대한 참조(별명)
+// Context 1: DECLARATION, & means "reference to"
+int &ref = a;      // ref is a reference (alias) for a
 
-// 문맥 2: 표현식, &는 "~의 주소"
-int *ptr = &a;     // ptr은 a의 주소를 저장
+// Context 2: EXPRESSION, & means "address of"
+int *ptr = &a;     // ptr stores the address of a
 ```
 
 **구분하는 방법:**
@@ -1705,14 +1705,14 @@ int *ptr = &a;     // ptr은 a의 주소를 저장
 
 ```cpp
 int a = 10;
-int &ref = a;       // 참조 선언: ref는 a 그 자체
-int *ptr = &a;      // 주소 연산: ptr은 a의 주소를 가짐
+int &ref = a;       // reference declaration: ref IS a
+int *ptr = &a;      // address-of: ptr HOLDS a's address
 
-// 비슷해 보이지만 근본적으로 다르다:
-ref = 20;           // a를 20으로 변경 (ref는 별명)
-*ptr = 30;          // a를 30으로 변경 (ptr을 역참조)
-cout << &ref;       // a의 주소 출력 (별명의 주소 = a의 주소)
-cout << ptr;        // a의 주소 출력 (ptr이 주소를 가짐)
+// They look similar but are fundamentally different:
+ref = 20;           // changes a to 20 (ref is an alias)
+*ptr = 30;          // changes a to 30 (ptr is dereferenced)
+cout << &ref;       // prints a's address (address-of the alias = address of a)
+cout << ptr;        // prints a's address (ptr holds the address)
 ```
 
 ### 5.5 자기 대입을 검사하지 않는 대입 연산자
@@ -1729,9 +1729,9 @@ class Book {
 public:
     Book(const char *t) { title = new char[strlen(t) + 1]; strcpy(title, t); }
     ~Book() { delete[] title; }
-    Book &operator=(const Book &other) {   // 자기 대입 검사가 없는 잘못된 구현
-        delete[] title;                    // other가 자신이면 other.title도 해제된다
-        title = new char[strlen(other.title) + 1];   // 해제된 메모리를 읽는다
+    Book &operator=(const Book &other) {   // wrong implementation without a self-assignment check
+        delete[] title;                    // if other is this object, other.title is released too
+        title = new char[strlen(other.title) + 1];   // reads released memory
         strcpy(title, other.title);
         return *this;
     }

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -45,11 +45,11 @@
 
 **코드:** [Lab_Q1.cpp](../../Coursework/Lab05_Functions-and-Copy-Control/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C05Q1.cpp
- * @brief   Q1. 다양한 함수 호출법
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Various ways to call functions
+ * @author  Cheolwon Park
  * @date    2024-10-17
  */
 
@@ -90,23 +90,23 @@ void increaseBy(Circle& a, Circle& b) {
 }
 
 int main() {
-    Circle x(10), y(5);  // 각각 반지름이 10, 5인 원 객체 생성
+    Circle x(10), y(5);  // create circle objects with radii 10 and 5
     
-    mySwap(x, y);        // 참조 버전의 mySwap() 호출
+    mySwap(x, y);        // call the reference version of mySwap()
     cout << "x 객체: "; 
     x.show();
     cout << "y 객체: "; 
     y.show();
     cout << endl;
     
-    mySwap(&x, &y);      // 포인터 버전의 mySwap() 호출
+    mySwap(&x, &y);      // call the pointer version of mySwap()
     cout << "x 객체: "; 
     x.show();
     cout << "y 객체: "; 
     y.show();
     cout << endl;
     
-    increaseBy(x, y);    // x 객체를 y 객체만큼 증가
+    increaseBy(x, y);    // increase the x object by the y object
     cout << "x 객체: "; 
     x.show();
     cout << "y 객체: "; 
@@ -142,11 +142,11 @@ int main() {
 
 **코드:** [Lab_Q2.cpp](../../Coursework/Lab05_Functions-and-Copy-Control/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C05Q2.cpp
- * @brief   Q2. 참조에 의한 호출과 참조 반환
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Call by reference and returning a reference
+ * @author  Cheolwon Park
  * @date    2024-10-17
  */
 
@@ -175,7 +175,7 @@ int main() {
        cout << "k를 발견할 수 없음" << endl;
        return 0;
     }
-    loc1 = 'm';          // 'k' 위치에 'm' 기록
+    loc1 = 'm';          // write 'm' at position 'k'
     cout << s << endl;
 
     char& loc2 = find(s, 'k', b);
@@ -183,7 +183,7 @@ int main() {
        cout << "k를 발견할 수 없음" << endl;
        return 0;
     }
-    loc2 = 't';          // 'k' 위치에 't' 기록
+    loc2 = 't';          // write 't' at position 'k'
     cout << s << endl;
 
     return 0;
@@ -215,11 +215,11 @@ int main() {
 
 **코드:** [Lab_Q3.cpp](../../Coursework/Lab05_Functions-and-Copy-Control/Lab_Q3.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C05Q3.cpp
- * @brief   Q3. 복사 생성자
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. Copy constructor
+ * @author  Cheolwon Park
  * @date    2024-10-17
  */
 
@@ -228,8 +228,8 @@ int main() {
 using namespace std;
 
 class Book {
-    char* title;    // 도서 제목 문자열
-    int price;      // 도서 가격
+    char* title;    // book title string
+    int price;      // book price
 public:
     Book(const char* title, int price);
     Book(Book& src);
@@ -264,7 +264,7 @@ void Book::set(char* title, int price) {
 int main()
 {
     Book cpp("C++가이드", 10000);
-    Book java = cpp;  // 복사 생성자 호출
+    Book java = cpp;  // call the copy constructor
     java.set("Java완전정복", 12000);
     cpp.show();
     java.show();
@@ -455,7 +455,7 @@ int main()
 **정답:**
 
 ```cpp
-Student(const Student& s) {   // 교재의 표기로는 Student(Student& s)
+Student(const Student& s) {   // in the textbook's notation, Student(Student& s)
     this->pName = s.pName;
     this->pId = s.pId;
     this->grade = s.grade;

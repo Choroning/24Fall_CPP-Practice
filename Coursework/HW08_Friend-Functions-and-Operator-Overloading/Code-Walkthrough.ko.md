@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -48,11 +48,11 @@
 
 ## 2. Q1.cpp: 정수와 Circle의 덧셈
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A8Q1.cpp
- * @brief   Q1. 프렌드 함수로 중복한 정수 + Circle 연산 (13주차 실습 1)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The integer + Circle operation overloaded as a friend function (Week 13, Lab 1)
+ * @author  Cheolwon Park
  * @date    2024-11-28
  */
 
@@ -106,11 +106,11 @@ int main() {
 
 ## 3. Q2.cpp: 전위와 후위 ++
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A8Q2.cpp
- * @brief   Q2. 프렌드 함수로 중복한 전위, 후위 ++ 연산자 (13주차 실습 2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The prefix and postfix ++ operators overloaded as friend functions (Week 13, Lab 2)
+ * @author  Cheolwon Park
  * @date    2024-11-28
  */
 
@@ -142,8 +142,8 @@ Circle operator++(Circle& op, int notUsed) {
 
 int main() {
     Circle a(5), b(4);
-    ++a;        // 반지름을 1 증가시킴
-    b = a++;    // 반지름을 1 증가시킴
+    ++a;        // increase the radius by 1
+    b = a++;    // increase the radius by 1
     a.show();
     b.show();
 }
@@ -179,8 +179,8 @@ int main() {
 ```cpp
 /**
  * @file    A8Q3.cpp
- * @brief   Q3. Matrix 클래스의 <<, >> 연산자 (13주차 실습 3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. The << and >> operators of the Matrix class (Week 13, Lab 3)
+ * @author  Cheolwon Park
  * @date    2024-11-28
  */
 
@@ -203,7 +203,7 @@ public:
         cout << "}" << endl;
     }
     
-    // (1) <<, >>를 Matrix의 멤버 함수로 구현
+    // (1) implement << and >> as member functions of Matrix
     int* operator >> (int op[]) {
         for (int i = 0; i < 4; i++) {
             op[i] = ar[i];
@@ -217,7 +217,7 @@ public:
         return *this;
     }
     
-    /* (2) <<, >>를 Matrix의 프렌드 함수로 구현
+    /* (2) implement << and >> as friend functions of Matrix
     friend int* operator>>(Matrix& op1, int op2[]) {
         for (int i = 0; i < 4; i++)
             op2[i] = op1.ar[i];
@@ -233,12 +233,12 @@ public:
 
 int main() {
     Matrix a(4, 3, 2, 1), b;
-    int x[4], y[4] = { 1, 2, 3, 4 };    // 2차원 행렬의 4개의 원소 값
-    a >> x;     // a의 각 원소를 배열 x에 복사. x[]는 { 4, 3, 2, 1 }
-    b << y;     // 배열 y의 원소 값을 b의 각 원소에 설정
+    int x[4], y[4] = { 1, 2, 3, 4 };    // the 4 element values of the 2D matrix
+    a >> x;     // copy each element of a into the array x. x[] is { 4, 3, 2, 1 }
+    b << y;     // set each element of b from the elements of the array y
     
     for (int i = 0; i < 4; i++)
-        cout << x[i] << ' ';    // x[] 출력
+        cout << x[i] << ' ';    // print x[]
     cout << endl;
     b.show();
 }

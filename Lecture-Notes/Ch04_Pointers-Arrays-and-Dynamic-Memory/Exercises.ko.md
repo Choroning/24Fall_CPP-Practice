@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -46,7 +46,7 @@
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -54,14 +54,14 @@ class Sample {
    int *p = nullptr;
    int size;
 public:
-   Sample(int n) {     // 생성자
+   Sample(int n) {     // constructor
       size = n;
       p = new int [size];
    }
-   void read();        // 동적 할당한 정수 배열 p에 사용자로부터 정수 입력
-   void write();       // 정수 배열의 내용 출력
-   int big();          // 정수 배열에서 가장 큰 수를 반환
-   ~Sample();          // 소멸자
+   void read();        // read integers from the user into the dynamically allocated integer array p
+   void write();       // print the contents of the integer array
+   int big();          // return the largest number in the integer array
+   ~Sample();          // destructor
 };
 
 int main() {
@@ -69,9 +69,9 @@ int main() {
     
    cout << "생성할 정수 배열 사이즈를 입력하세요: ";
    cin >> input;
-   Sample s(input);     // 크기 input의 정수 배열을 가진 Sample 객체 생성
-   s.read();            // 사용자로부터 정수 배열을 입력받아 저장
-   s.write();           // 정수 배열의 내용 출력
+   Sample s(input);     // create a Sample object holding an integer array of size input
+   s.read();            // read an integer array from the user and store it
+   s.write();           // print the contents of the integer array
    cout << "가장 큰 수는 " << s.big() << endl;
     
    return 0;
@@ -80,7 +80,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 생성할 정수 배열 사이즈를 입력하세요: 10
 100 4 -2 9 55 300 44 38 99 -500
 가장 큰 수는 300
@@ -88,7 +88,7 @@ int main() {
 Program ended with exit code: 0
 ```
 
-```text
+```text wide-ok
 생성할 정수 배열 사이즈를 입력하세요: 0
 [오류] 사이즈가 너무 작습니다!
 
@@ -122,28 +122,28 @@ Program ended with exit code: 0
 using namespace std;
 
 class Circle {
-   int radius;    // 원의 반지름
-   string name;   // 원의 이름
+   int radius;    // radius of the circle
+   string name;   // name of the circle
 public:
-   void setCircle(string name, int radius);  // 이름과 반지름 설정
+   void setCircle(string name, int radius);  // set the name and radius
    double getArea();
    string getName();
 };
 
 class CircleManager {
-   Circle *p;     // Circle 배열에 대한 포인터
-   int size;      // 배열의 크기
+   Circle *p;     // pointer to the Circle array
+   int size;      // size of the array
 public:
-   CircleManager(int size);   // 사용자로부터 입력받은 size 값 크기의 배열을 동적 생성
+   CircleManager(int size);   // dynamically create an array of the size read from the user
    ~CircleManager();
-   void searchByName(); // 사용자로부터 원의 이름을 입력받아 면적 출력
-   void searchByArea(); // 사용자로부터 면적을 입력받아 면적보다 큰 원의 이름 출력
+   void searchByName(); // read a circle name from the user and print its area
+   void searchByArea(); // read an area from the user and print the names of circles larger than it
 };
 ```
 
 **실행 예시:**
 
-```text
+```text wide-ok
 원의 개수 >> 4
 원 1의 이름과 반지름 >> 빈대떡 10
 원 2의 이름과 반지름 >> 도넛 2
@@ -158,7 +158,7 @@ public:
 Program ended with exit code: 0
 ```
 
-```text
+```text wide-ok
 원의 개수 >> -1
 [오류] 사이즈가 너무 작습니다!
 
@@ -197,7 +197,7 @@ int Rect::getArea() {
 int main() {
     Rect *q;
     int w, h;
-    cin >> w >> h;   // 사각형의 폭과 높이를 w, h에 입력받는다
+    cin >> w >> h;   // read the width and height of the rectangle into w and h
     // (1)
     // (2)
     // (3)
@@ -260,7 +260,7 @@ Cube *p = &c;
 
 **문제:** 다음 프로그램이 실행될 때 출력되는 결과는 무엇인가?
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;

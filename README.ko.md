@@ -63,13 +63,13 @@ C++의 기초와 객체 지향 프로그래밍(캡슐화, 상속, 다형성)을 
 
 ```plaintext
 24Fall_CPP-Practice
-├── Lecture-Notes               장별 강의 노트, 실습 노트, 연습 문제, 풀이
-├── Coursework                  과제와 장별 C++ 실습 코드
-├── images                      연습 문제의 그림
-├── Course-Information.ko.md    수업 운영 정보
+├── Lecture-Notes               Lecture notes, lab notes, exercises, and solutions by chapter
+├── Coursework                  Assignments and C++ lab code by chapter
+├── images                      Figures in the exercises
+├── Course-Information.ko.md    Course operations
 ├── Course-Information.md
-├── LICENSE                     문서 라이선스 (CC BY-NC-SA 4.0)
-├── LICENSE-CODE                코드 라이선스 (PolyForm Noncommercial 1.0.0)
+├── LICENSE                     Documentation license (CC BY-NC-SA 4.0)
+├── LICENSE-CODE                Code license (PolyForm Noncommercial 1.0.0)
 ├── README.ko.md
 └── README.md
 ```

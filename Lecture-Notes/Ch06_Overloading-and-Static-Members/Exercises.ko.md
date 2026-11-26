@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -45,16 +45,16 @@
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
-#define MAX_NO 5        // 게시물의 최대 개수
+#define MAX_NO 5        // maximum number of posts
 using namespace std;
 
 class Board {
-   static int no;       // 현재 게시물의 개수
+   static int no;       // current number of posts
    static string board[MAX_NO];
-   Board() {}           // private 접근 제어로 외부에서 객체 생성 방지
+   Board() {}           // private access control prevents creating objects from outside
 public:
    static void add(string t);
    static void del(int i);
@@ -73,18 +73,18 @@ int main() {
    Board::add("수업시간에 확인받지 못한 경우에만 업로드하면 됩니다.");
    Board::print();
 
-   // add() 오류 사례 - 게시물 최대 개수 초과
+   // add() error case - maximum number of posts exceeded
    Board::add("소스코드는 압축 없이 개별 파일로 업로드하세요.");
    Board::modify(3, "(수정) 6장 실습과제는 이번주 금요일까지 온라인 제출하세요.");
    Board::print();
 
-   Board::del(5);       // del() 오류 사례 - 존재하지 않는 게시물 삭제 요청
+   Board::del(5);       // del() error case - request to delete a post that does not exist
    Board::del(2);
    Board::print();
    Board::del(0);
    Board::print();
 
-   // modify() 오류 사례 - 존재하지 않는 게시물
+   // modify() error case - post that does not exist
    Board::modify(4, "프로그램 제출기한 엄수바랍니다.");
    Board::add("실습과제 수행 시 PL센터의 도움을 받을 수 있습니다.");
    Board::print();
@@ -97,7 +97,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 ********** [컴퓨터언어II 게시판] **********
 0: PL센터 이용확인증 미제출자는 이번주까지 최소 1회 방문하시기 바랍니다.
 1: PL센터 이용확인증은 다음주까지 제출하세요.
@@ -167,8 +167,8 @@ Program ended with exit code: 0
 using namespace std;
 
 int main() {
-   print99(3);    // 3단 출력
-   print99();     // 1 - 9단(전체) 출력
+   print99(3);    // print the 3 times table
+   print99();     // print the 1 - 9 times tables (all)
 
    return 0;
 }
@@ -176,7 +176,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 3단
 3 * 1 = 3
 3 * 2 = 6
@@ -358,10 +358,10 @@ public:
 StaticTest s;
 StaticTest *p = &s;
 
-StaticTest::getA();   // ①
-s.getA();             // ②
-s::getA();            // ③
-p->getA();            // ④
+StaticTest::getA();   // (1)
+s.getA();             // (2)
+s::getA();            // (3)
+p->getA();            // (4)
 ```
 
 **[풀이](Solutions.ko.md#연습-문제-10-static-멤버-함수의-호출)**

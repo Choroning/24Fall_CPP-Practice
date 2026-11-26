@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -47,12 +47,12 @@
 ```text
 Coursework/HW08_Friend-Functions-and-Operator-Overloading/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 1 + a를 계산하는 프렌드 함수 + 연산자
-    ├── Q2.cpp               # 프렌드 함수로 중복한 전위, 후위 ++ 연산자
-    └── Q3.cpp               # 멤버 함수로 구현한 >>, << 연산자와 주석으로 둔 프렌드 함수 버전
+    ├── Q1.cpp               # a friend + operator that computes 1 + a
+    ├── Q2.cpp               # prefix and postfix ++ operators overloaded as friend functions
+    └── Q3.cpp               # >> and << operators as member functions, with a friend version in a comment
 ```
 
 *그림 1. HW8 과제의 디렉토리 구성*
@@ -104,7 +104,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 2.3 실행 결과와 검토
 
-```text
+```text wide-ok
 radius = 5 인 원
 radius = 6 인 원
 ```
@@ -149,7 +149,7 @@ radius = 6 인 원
 
 ### 3.3 실행 결과와 검토
 
-```text
+```text wide-ok
 radius = 7 인 원
 radius = 6 인 원
 ```

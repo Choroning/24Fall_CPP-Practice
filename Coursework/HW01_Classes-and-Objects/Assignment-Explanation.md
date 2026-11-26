@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -107,7 +107,7 @@ Three points can be considered to make the code more robust.
 
 ### 2.3 Output and Review
 
-```text
+```text wide-ok
 kitae의 잔액은 55000
 kitae의 잔액은 35000
 ```
@@ -143,7 +143,7 @@ The following two points are properties of this design.
 
 One example of the output on macOS is as follows.
 
-```text
+```text wide-ok
 -- 0에서 2147483647까지의 랜덤 정수 10개 --
 324124383 1539976289 908575579 1821026083 48439937 233718946 366735059 438069723 1063892545 893158893 
 

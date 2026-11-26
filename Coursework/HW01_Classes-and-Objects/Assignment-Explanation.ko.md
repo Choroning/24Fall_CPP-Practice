@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -47,12 +47,12 @@
 ```text
 Coursework/HW01_Classes-and-Objects/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 은행 계좌 Account 클래스
-    ├── Q2.cpp               # 랜덤 정수를 발생시키는 Random 클래스
-    └── Q3.cpp               # private 좌표와 get/set 함수를 갖춘 Point 클래스
+    ├── Q1.cpp               # the bank account class Account
+    ├── Q2.cpp               # the Random class that generates random integers
+    └── Q3.cpp               # the Point class with private coordinates and get/set functions
 ```
 
 *그림 1. HW1 과제의 디렉토리 구성*
@@ -107,7 +107,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 2.3 실행 결과와 검토
 
-```text
+```text wide-ok
 kitae의 잔액은 55000
 kitae의 잔액은 35000
 ```
@@ -143,7 +143,7 @@ kitae의 잔액은 35000
 
 macOS에서 실행한 결과의 한 예는 다음과 같다.
 
-```text
+```text wide-ok
 -- 0에서 2147483647까지의 랜덤 정수 10개 --
 324124383 1539976289 908575579 1821026083 48439937 233718946 366735059 438069723 1063892545 893158893 
 

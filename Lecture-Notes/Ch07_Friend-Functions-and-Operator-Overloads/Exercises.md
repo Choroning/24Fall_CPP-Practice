@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-10-27
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -46,7 +46,7 @@ Exercises 1-3 are lab problems, and Exercises 4-11 are the even-numbered theory 
 
 **Example Code**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -61,11 +61,11 @@ public:
         return stream;
     }
     // operator function declarations
-    [ 빈칸 ]
+    [ blank ]
 };
 
 // operator function definitions
-[ 빈칸 ]
+[ blank ]
 
 int main() {
     Fraction f1(3, 4), f2(2, 5), f3, f4(7, 15), f5(6, 15);
@@ -105,7 +105,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 3/4 + 2/5 = 23/20
 
 2/5 == 6/15
@@ -147,7 +147,7 @@ Program ended with exit code: 0
 
 **Example Code**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -158,7 +158,7 @@ public:
     Complex(int r = 0, int i = 0) { real = r; imaginary = i; }
     friend ostream& operator<<(ostream& stream, Complex op2);
     // operator function declarations
-    [ 빈칸 ]
+    [ blank ]
 };
 ostream& operator<<(ostream& stream, Complex op2) {
     stream << op2.real;
@@ -169,7 +169,7 @@ ostream& operator<<(ostream& stream, Complex op2) {
     return stream;
 }
 // operator function definitions
-[ 빈칸 ]
+[ blank ]
 
 int main() {
     Complex a(-5, 7), b(2, -3), c;
@@ -209,7 +209,7 @@ The `if` statement in `operator<<` of the example code prints `+` when the imagi
 
 **Sample Run**
 
-```text
+```text wide-ok
 [c = 10 + b 실행 후]
 10 + b = 10 + (2-3i) = 12-3i
 
@@ -254,7 +254,7 @@ Program ended with exit code: 0
 
 **Example Code**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -266,14 +266,14 @@ class Time {
 public:
     Time(int h = 0, int m = 0, int s = 0);
     // operator function declarations
-    [ 빈칸 ]
+    [ blank ]
 };
 Time::Time(int h, int m, int s) {
     hour = h; min = m; sec = s;
     normalize();
 }
 // definitions of normalize() and the operator functions
-[ 빈칸 ]
+[ blank ]
 
 int main() {
     Time t1(20, 75, 63), t2(2, 50, 59), t3;
@@ -315,7 +315,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 t1 = (21:16:3)
 t2 = (2:50:59)
 
@@ -439,7 +439,7 @@ class Sample {
 public:
     int x;
     Sample(int x) { this->x = x; }
-    friend bool isZero(Sample &a);   // 이곳에 주목
+    friend bool isZero(Sample &a);   // note this part
 };
 bool isZero(Sample& a) {
     if (a.x == 0) return true;
@@ -459,7 +459,7 @@ bool isZero(Sample& a) {
 
 **Problem:** Give just one other example that matches the polymorphism shown below.
 
-```text
+```text wide-ok
 2 + 3 = 5
 빨강 + 파랑 = 보라
 남자 + 여자 = 결혼
@@ -478,7 +478,7 @@ bool isZero(Sample& a) {
 **Problem:** For objects `a` and `b` of the `Power` class, in which case can the `+` operator function not be written as a member function?
 
 ```cpp
-Power a, b;   // Power 클래스에 대해
+Power a, b;   // for the Power class
 ```
 
 - ① `a = a + b`

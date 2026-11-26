@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -524,13 +524,13 @@ double area = c.getArea();
 
 > **Caution:** You cannot access `private` members directly from outside the class:
 > ```cpp
-> c.radius = 5;  // ❌ compile error: radius is private
+> c.radius = 5;  // [X] compile error: radius is private
 > ```
 > Use a public setter or pass the value through a constructor.
 
 The following program creates the `Circle` objects `donut` and `pizza` and accesses each object's member variable and member function with the dot operator. `radius` is made `public` only to show how objects are used; in practice it should be `private`, as in Section 1.1.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -557,7 +557,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Area of donut is 3.14
 Area of pizza is 2826
 ```
@@ -652,7 +652,7 @@ Point p3(3, 7);   // (3, 7)
 
 When the same initialization code is repeated in several constructors, the code can be simplified by having one **target constructor** take charge of object initialization and having the other constructors call it. A constructor that calls the target constructor and entrusts it with object initialization is called a **delegating constructor** (C++11). A delegating constructor calls the target constructor after the colon (`:`) at the head of the constructor.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -686,7 +686,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Circle with radius 1 created
 Area of donut is 3.14
 Circle with radius 30 created
@@ -771,8 +771,8 @@ public:
     Box(int s) { size = s; }   // only parameterized constructor
 };
 
-Box a;       // ❌ compile error: no default constructor!
-Box b(10);   // ✅ OK
+Box a;       // [X] compile error: no default constructor!
+Box b(10);   // [O] OK
 ```
 
 > **Key Point:** If you define `Box(int s)` but also need `Box()`, you must write both.
@@ -831,7 +831,7 @@ Objects are classified as local or global by where they are declared.
 - **Global objects:** Objects declared outside functions. They are constructed in the order declared in the program before `main()` starts, and when the program ends they are destroyed in the reverse order of construction. This order is guaranteed within one source file; the construction order of global objects across multiple source files is unspecified.
 - **Dynamic objects:** An object created with `new` is constructed the moment `new` executes and destroyed when `delete` executes (Chapter 4).
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -863,7 +863,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Circle with radius 1000 created
 Circle with radius 2000 created
 Circle with radius 1 created
@@ -925,7 +925,7 @@ Changing the declaration order to `int side; int area;` initializes `side` to 4 
 
 Adding static local objects inside functions and dynamic objects created with `new` to the local and global objects of Section 4.7, all in one program, allows the moments of creation and destruction to be compared at a glance. `Tracer` prints its name in its constructor and destructor.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -958,7 +958,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
   created global
 main starts
   created static local
@@ -1011,7 +1011,7 @@ Which constructor is called is decided by the arguments of the statement that cr
 
 The practical effect of encapsulation (Section 1.1) is that it can guarantee that an object is always in a valid state. A condition that must always hold while an object is alive is called an **invariant**. The condition of `Circle` that its radius must be at least 1 can be maintained by keeping the member variable `private` and applying the same check in every path that changes the value (the constructor and `setRadius()`).
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1037,7 +1037,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
   invalid radius -3, changed to 1
   invalid radius 0, changed to 1
 1 1
@@ -1128,7 +1128,7 @@ struct Point {
 };
 
 Point p;
-p.x = 3;            // ✅ OK: public by default
+p.x = 3;            // [O] OK: public by default
 ```
 
 > **Note:** **Convention.** Use `struct` for simple data holders with mostly public members. Use `class` when encapsulation and access control are important.
@@ -1137,7 +1137,7 @@ C++ adopted structs for compatibility with the C language. It accepts C structs 
 
 The following example rewrites the `Circle` class as a C++ struct.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1159,7 +1159,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 The area is 28.26
 ```
 
@@ -1259,7 +1259,7 @@ public:
 #endif
 ```
 
-```cpp
+```cpp wide-ok
 // ===== Adder.cpp =====
 #include "Adder.h"
 
@@ -1295,7 +1295,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter two numbers>>5 -20
 -15
 ```

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -43,11 +43,11 @@
 ```text
 Coursework/HW05_Reference-Return-and-Copy-Constructors/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 자기 참조를 리턴하는 Accumulator 클래스
-    └── Q2.cpp               # 깊은 복사 생성자를 갖춘 Book 클래스
+    ├── Q1.cpp               # the Accumulator class that returns a reference to itself
+    └── Q2.cpp               # the Book class with a deep copy constructor
 ```
 
 *그림 1. HW5 과제의 디렉토리 구성*
@@ -148,7 +148,7 @@ Book::Book(Book& b) {
 
 ### 3.3 실행 결과와 검토
 
-```text
+```text wide-ok
 명품c++ 10000원
 명품자바 12000원
 ```

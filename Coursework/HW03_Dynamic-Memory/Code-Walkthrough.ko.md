@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -53,8 +53,8 @@
 ```cpp
 /**
  * @file    A3Q1.cpp
- * @brief   Q1. 동적으로 생성한 Complex 객체 (6주차 문제 6-1)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Dynamically created Complex objects (Week 6, Problem 6-1)
+ * @author  Cheolwon Park
  * @date    2024-10-11
  */
 
@@ -136,8 +136,8 @@ int main()
 ```cpp
 /**
  * @file    A3Q2.cpp
- * @brief   Q2. 회원 정보를 관리하는 Member 클래스 (6주차 문제 6-2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The Member class that manages member information (Week 6, Problem 6-2)
+ * @author  Cheolwon Park
  * @date    2024-10-11
  */
 
@@ -225,11 +225,11 @@ int main()
 
 ## 4. Q3.cpp: 동적 정수 배열의 평균
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A3Q3.cpp
- * @brief   Q3. 동적 정수 배열로 구하는 평균 (6주차 문제 6-4)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. An average computed with a dynamic integer array (Week 6, Problem 6-4)
+ * @author  Cheolwon Park
  * @date    2024-10-11
  */
 
@@ -283,11 +283,11 @@ int main()
 
 ## 5. Q4.cpp: Circle 객체의 동적 배열
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A3Q4.cpp
- * @brief   Q4. Circle 객체의 동적 배열 (6주차 문제 6-5)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q4. A dynamic array of Circle objects (Week 6, Problem 6-5)
+ * @author  Cheolwon Park
  * @date    2024-10-11
  */
 
