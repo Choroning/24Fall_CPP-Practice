@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -47,13 +47,13 @@ Exercises 1 and 2 are lab problems, and Exercises 3-12 are the even-numbered the
 
 **Example Code**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
-   Tower myTower;          // 1미터
-   Tower seoulTower(100);  // 100미터
+   Tower myTower;          // 1 meter
+   Tower seoulTower(100);  // 100 meters
    cout << "높이는 " << myTower.getHeight() << "미터" << endl;
    cout << "높이는 " << seoulTower.getHeight() << "미터" << endl;
 
@@ -63,7 +63,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 높이는 1미터
 높이는 100미터
 
@@ -96,7 +96,7 @@ Program ended with exit code: 0
 using namespace std;
 
 int main() {
-   CoffeeMachine java(5, 8, 2);  // 커피 5, 물 8, 설탕 2로 초기화
+   CoffeeMachine java(5, 8, 2);  // initialize with coffee 5, water 8, sugar 2
 
    java.drinkAmericano();
    java.show();
@@ -123,7 +123,7 @@ int main() {
 
 **Sample Run**
 
-```text
+```text wide-ok
 커피머신 상태: 커피 = 4   물 = 6   설탕 = 2
 커피머신 상태: 커피 = 3   물 = 4   설탕 = 1
 커피머신 상태: 커피 = 2   물 = 3   설탕 = 1
@@ -326,22 +326,22 @@ int main() {
 **Problem:** An `inline` declaration is not binding. Which of the following functions is most suitable for the compiler to handle inline?
 
 ```cpp
-// ①
+// (1)
 inline int big(int a, int b) {
     return a > b ? a : b;
 }
-// ②
+// (2)
 inline int sum(int a, int b) {
     if (a >= b) return a;
     else return a + sum(a + 1, b);
 }
-// ③
+// (3)
 inline void add(int a, int b) {
     int sum = 0;
     for (int n = a; n < b; n++)
         sum += n;
 }
-// ④
+// (4)
 inline int add(int a) {
     static int x = 0;
     x += a;

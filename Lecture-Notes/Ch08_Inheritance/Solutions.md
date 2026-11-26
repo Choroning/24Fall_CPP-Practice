@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -51,11 +51,11 @@
 
 The code is as follows ([`Lab_Q1.cpp`](../../Coursework/Lab08_Inheritance/Lab_Q1.cpp)).
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C08Q1.cpp
- * @brief   Q1. 점의 색상과 위치 정보
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Color and position of a point
+ * @author  Cheolwon Park
  * @date    2024-11-20
  */
 
@@ -90,19 +90,19 @@ public:
 };
 
 int main() {
-   ColorPoint cp1(5, 5, "RED");  // 색상 "RED", 위치 (5, 5)로 초기화
+   ColorPoint cp1(5, 5, "RED");  // initialize with color "RED", position (5, 5)
    cp1.show();
-   cp1.setPoint(10, 20);         // 위치 (10, 20)으로 설정
-   cp1.setColor("BLUE");         // 색상 "BLUE"로 설정
+   cp1.setPoint(10, 20);         // set the position to (10, 20)
+   cp1.setColor("BLUE");         // set the color to "BLUE"
    cp1.show();
 
-   ColorPoint cp2(5, 5);         // 색상 "BLACK", 위치 (5, 5)로 초기화
+   ColorPoint cp2(5, 5);         // initialize with color "BLACK", position (5, 5)
    cp2.show();
-   cp2.setPoint(3, 7);           // 위치 (3, 7)로 설정
-   cp2.setColor("GREEN");        // 색상 "GREEN"으로 설정
+   cp2.setPoint(3, 7);           // set the position to (3, 7)
+   cp2.setColor("GREEN");        // set the color to "GREEN"
    cp2.show();
 
-   ColorPoint zeroPoint;         // 색상 "BLACK", 위치 (0, 0)로 초기화
+   ColorPoint zeroPoint;         // initialize with color "BLACK", position (0, 0)
    zeroPoint.show();
 
    return 0;
@@ -111,7 +111,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 RED색으로 (5, 5)에 위치한 점입니다.
 BLUE색으로 (10, 20)에 위치한 점입니다.
 BLACK색으로 (5, 5)에 위치한 점입니다.
@@ -147,11 +147,11 @@ Each derived class adds the scores of its own grade as private members and calls
 
 The code is as follows ([`Lab_Q2.cpp`](../../Coursework/Lab08_Inheritance/Lab_Q2.cpp)).
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C08Q2.cpp
- * @brief   Q2. 학생 성적 관리
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Student grade management
+ * @author  Cheolwon Park
  * @date    2024-11-20
  */
 
@@ -237,13 +237,13 @@ public:
 };
 
 int main() {
-    // 이름, 국어, 정보, 수학 점수 초기화
+    // initialize name and the Korean, informatics, and math scores
     FirstGrade f("홍길동", 90, 81, 88);
 
-    // 이름, 국어, 정보, 과학, 도덕 점수 초기화
+    // initialize name and the Korean, informatics, science, and ethics scores
     SecondGrade s("장영실", 73, 91, 99, 68);
 
-    // 이름, 국어, 정보, 영어, 한국사 점수 초기화
+    // initialize name and the Korean, informatics, English, and Korean history scores
     ThirdGrade t("정도전", 81, 53, 80, 96);
     
     f.display();
@@ -256,7 +256,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 이름: 홍길동
 국어: 90
 정보: 81
@@ -329,10 +329,10 @@ The last line of the sample run, `Program ended with exit code: 0`, is a message
 
 **Answer:** ①, ②, ④
 
-- **① `a.x = 3;`:** `x` is a `private` member of `A`, so it cannot be accessed outside the class.
-- **② `b.y = 3;`:** `y` is a `private` member of `B`.
-- **③ `a.setX(5);`:** `setX()` is a `public` member of `A`, so this is correct.
-- **④ `b.setX(5);`:** `B` inherits `A` as `protected`, so `setX()` became `protected` in `B` and cannot be called outside the class. Inside the member function `setXY()` of `B`, `setX(x)` can be called.
+- **(1) `a.x = 3;`:** `x` is a `private` member of `A`, so it cannot be accessed outside the class.
+- **(2) `b.y = 3;`:** `y` is a `private` member of `B`.
+- **(3) `a.setX(5);`:** `setX()` is a `public` member of `A`, so this is correct.
+- **(4) `b.setX(5);`:** `B` inherits `A` as `protected`, so `setX()` became `protected` in `B` and cannot be called outside the class. Inside the member function `setXY()` of `B`, `setX(x)` can be called.
 
 ---
 
@@ -373,7 +373,7 @@ A downcast, which assigns a base class pointer to a derived class pointer, needs
 
 (2) and (3) specify the base class constructor to call and its argument with a member initializer list.
 
-```cpp
+```cpp wide-ok
 B() : A(20) { cout << "생성자 B" << endl; }
 B(int x) : A(x + 20) { cout << "생성자 B " << x << endl; }
 ```

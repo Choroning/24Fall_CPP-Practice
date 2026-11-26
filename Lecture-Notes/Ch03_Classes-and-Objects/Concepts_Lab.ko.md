@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 절차식 방법과 객체 지향 방법을 비교하고 is-a 관계와 has-a 관계를 구분할 수 있다
@@ -159,7 +159,7 @@ int main() {
     Lee.name = "Lee haha";
     Lee.kor = 91;
     Lee.eng = 90;
-    Lee.getSum();                 // Lee 객체의 sum 멤버 변수 갱신
+    Lee.getSum();                 // Update the sum member variable of Lee
     cout << Lee.name << endl;
     cout << Lee.kor << ", " << Lee.eng << endl;
     cout << Lee.sum << ", " << Lee.getAve() << endl;
@@ -193,7 +193,7 @@ class Grade {
 public:
     string name;
     int kor, eng, sum;
-    Grade() {                     // 기본 생성자: 선언과 동시에 정의
+    Grade() {                     // Default constructor: declared and defined together
         name = "Noname";
         kor = eng = 0;
     }
@@ -212,7 +212,7 @@ Grade::Grade(string n, int k, int e) {
 void Grade::getSum() { sum = kor + eng; }
 double Grade::getAve() { return sum / 2.0; }
 
-void Grade::showG() {             // 객체 정보를 출력하는 전용 함수
+void Grade::showG() {             // Dedicated function that prints the object's information
     cout << name << endl;
     cout << kor << ", " << eng << endl;
     cout << sum << ", " << getAve() << endl;
@@ -266,7 +266,7 @@ using namespace std;
 
 class Point {
 public:
-    int x, y;                     // 접근 지정이 없으면 public으로 둠
+    int x, y;                     // public when no access is specified
 };
 
 int main() {
@@ -306,8 +306,8 @@ using namespace std;
 class Point {
 public:
     int x, y;
-    Point() { x = 0; y = 0; }     // 기본 생성자: 선언과 동시에 정의
-    Point(int x, int y);          // 인자 2개 생성자: 선언과 정의를 구분
+    Point() { x = 0; y = 0; }     // Default constructor: declared and defined together
+    Point(int x, int y);          // Two-argument constructor: declaration and definition separated
     void showP();
 };
 
@@ -354,7 +354,7 @@ x: 3, y: 4
 using namespace std;
 
 class Access {
-private:                          // 클래스의 기본 접근 지정은 private
+private:                          // The default access of a class is private
     int test;
 };
 

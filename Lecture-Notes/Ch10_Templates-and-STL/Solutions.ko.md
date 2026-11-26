@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 **문항 출처:** 임영희 교수, 컴퓨터언어Ⅱ (DCCS102-04)
 
@@ -45,15 +45,15 @@
 ```cpp
 /**
  * @file    A10204-1_C10Q1.cpp
- * @brief   Q1. 제네릭 함수
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Generic functions
+ * @author  Cheolwon Park
  * @date    2024-12-04
  */
 
 #include <iostream>
 using namespace std;
 
-// reverseArray() 정의
+// definition of reverseArray()
 template <typename T>
 void reverseArray(T arr [], int size) {
     T tmp;
@@ -77,7 +77,7 @@ void reverseArray(char arr []) {
     }
 }
 
-// display() 정의
+// definition of display()
 template <typename T>
 void display(const T arr [], int size) {
     for (int i = 0; i < size; i++) {
@@ -99,7 +99,7 @@ int main() {
    display(y, 6);
 
    char str[20] = "C++ is powerful";
-   // str을 뒤집는 reverseArray() 호출문
+   // call to reverseArray() that reverses str
    reverseArray(str);
    cout << "str = " << str << endl;
 
@@ -139,11 +139,11 @@ str = lufrewop si ++C
 
 **코드:** [`Lab_Q2.cpp`](../../Coursework/Lab10_Templates-and-STL/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C10Q2.cpp
- * @brief   Q2. 제네릭 클래스와 구체화 디버깅
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Generic classes and debugging instantiation
+ * @author  Cheolwon Park
  * @date    2024-12-10
  */
 
@@ -159,9 +159,9 @@ public:
     T getArea();
     
     /*
-     * [방법1] 연산자 중복을 통한 해결
-     * 이때, 제네릭 함수는 되도록 멤버함수로 중복하는 것이 더 좋은 방법이다.
-     * (불가능한 케이스 제외)
+     * [Method 1] Solve it by overloading the operator
+     * Here, it is better to overload the generic function as a member function if possible.
+     * (except for cases where that is impossible)
      */
     bool operator > (Rectangle op2) {       
         if (getArea() > op2.getArea())
@@ -171,7 +171,7 @@ public:
     }
 };
 
-// 멤버함수 getArea() 정의
+// definition of the member function getArea()
 template <typename T>
 T Rectangle<T>::getArea() {
     return width * height;
@@ -184,7 +184,7 @@ T bigger(T a, T b) {
 }
 
 /*
- * [방법2] 제네릭 함수 bigger() 정의
+ * [Method 2] Define the generic function bigger()
  */
 template <typename T>
 Rectangle<T> bigger(Rectangle<T> a, Rectangle<T> b) {
@@ -197,8 +197,8 @@ int main() {
     c = bigger(a, b);
     cout << "20과 50 중 더 큰 값은 " << c << endl;
     
-    // double형 Rectangle 객체 rect1, rect2, rect3 선언
-    // 단, rect1의 width와 height은 각각 10.2와 23.5, rect2는 20.4와 13.7로 초기화
+    // declare double-type Rectangle objects rect1, rect2, rect3
+    // where the width and height of rect1 are initialized to 10.2 and 23.5, and those of rect2 to 20.4 and 13.7
     Rectangle<double> rect1(10.2, 23.5), rect2(20.4, 13.7), rect3;
     
     rect3 = bigger(rect1, rect2);
@@ -210,7 +210,7 @@ int main() {
 
 **실행 결과:** 실행하면 다음과 같이 출력된다. 연습 문제 1과 같이 마지막 줄 `Program ended with exit code: 0`은 개발 환경(Xcode)이 표시하는 메시지이다.
 
-```text
+```text wide-ok
 20과 50 중 더 큰 값은 50
 rect1과 rect2 중 더 큰 것의 면적은 279.48
 ```
@@ -289,20 +289,20 @@ using namespace std;
 
 template <class T>
 class MyQueue {
-    T data[4];                          // 원소를 담는 원형 배열
-    int front = 0;                      // 다음에 꺼낼 원소의 위치
-    int rear = 0;                       // 다음에 넣을 위치
-    int count = 0;                      // 현재 원소 수
+    T data[4];                          // circular array that holds the elements
+    int front = 0;                      // position of the next element to remove
+    int rear = 0;                       // position where the next element goes
+    int count = 0;                      // current number of elements
 public:
     bool push(T x) {
-        if (count == 4) return false;   // 가득 참
+        if (count == 4) return false;   // full
         data[rear] = x;
-        rear = (rear + 1) % 4;          // 끝에 닿으면 0으로 돌아간다
+        rear = (rear + 1) % 4;          // wraps to 0 at the end
         count++;
         return true;
     }
-    bool pop(T &x) {                    // 꺼낸 원소를 참조 매개변수로 돌려준다
-        if (count == 0) return false;   // 비어 있음
+    bool pop(T &x) {                    // hands back the removed element through a reference parameter
+        if (count == 0) return false;   // empty
         x = data[front];
         front = (front + 1) % 4;
         count--;
@@ -405,9 +405,9 @@ int main() {
     vector<int> v = {1, 2, 3, 4, 5, 6};
     for (auto it = v.begin(); it != v.end(); ) {
         if (*it % 2 == 0)
-            it = v.erase(it);         // 지운 원소의 다음 위치를 받는다
+            it = v.erase(it);         // receive the position after the erased element
         else
-            ++it;                     // 지우지 않았을 때만 전진
+            ++it;                     // advance only when nothing was erased
     }
     for (int x : v) cout << x << ' ';
     cout << endl;
@@ -447,13 +447,13 @@ int main() {
     string words[] = {"cat", "dog", "cat", "bird", "dog", "cat", "ant"};
     map<string, int> freq;
     for (const string &w : words)
-        freq[w]++;                                    // 없는 단어는 0으로 만든 뒤 1 증가
+        freq[w]++;                                    // a missing word is created as 0 and then incremented
 
     vector<pair<string, int>> items(freq.begin(), freq.end());
     sort(items.begin(), items.end(),
          [](const pair<string, int> &a, const pair<string, int> &b) {
-             if (a.second != b.second) return a.second > b.second;   // 빈도 내림차순
-             return a.first < b.first;                               // 같으면 사전순
+             if (a.second != b.second) return a.second > b.second;   // descending frequency
+             return a.first < b.first;                               // dictionary order on ties
          });
     for (const auto &p : items)
         cout << p.first << ' ' << p.second << endl;

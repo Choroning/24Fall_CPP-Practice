@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-10-27
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -148,7 +148,7 @@ int main() {
 
 **문제:** 다음 프로그램이 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 int main() {
    char name[20];
@@ -161,13 +161,13 @@ int main() {
 
 (1) 프로그램을 실행하고 다음과 같이 키보드로 Kitae를 입력한 결과는 무엇인가?
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae
 ```
 
 (2) 프로그램을 실행하고 다음과 같이 키보드로 Kitae Hwang을 입력한 결과는 무엇인가?
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae Hwang
 ```
 

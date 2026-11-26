@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -78,9 +78,9 @@ int sum(int a, int b, int c) {
 }
 
 int main() {
-    cout << sum(1, 2) << endl;        // int sum(int, int) 호출 → 3
-    cout << sum(1.5, 2.5) << endl;    // double sum(double, double) 호출 → 4
-    cout << sum(1, 2, 3) << endl;     // int sum(int, int, int) 호출 → 6
+    cout << sum(1, 2) << endl;        // calls int sum(int, int) → 3
+    cout << sum(1.5, 2.5) << endl;    // calls double sum(double, double) → 4
+    cout << sum(1, 2, 3) << endl;     // calls int sum(int, int, int) → 6
     return 0;
 }
 ```
@@ -91,7 +91,7 @@ int main() {
 
 ```cpp
 int    compute(int x);    // OK
-double compute(int x);    // 오류: 위와 매개변수 리스트가 동일
+double compute(int x);    // ERROR: same parameter list as above
 ```
 
 **중복된 함수를 구분하는 요소와 구분하지 못하는 요소:**
@@ -123,10 +123,10 @@ void print(int x)    { cout << "int: " << x << endl; }
 void print(double x) { cout << "double: " << x << endl; }
 void print(char x)   { cout << "char: " << x << endl; }
 
-print(10);       // 정확한 일치 → print(int)
-print(3.14);     // 정확한 일치 → print(double)
-print('A');      // 정확한 일치 → print(char)
-print(3.14f);    // 형 승격: float → double → print(double)
+print(10);       // exact match → print(int)
+print(3.14);     // exact match → print(double)
+print('A');      // exact match → print(char)
+print(3.14f);    // promotion: float → double → print(double)
 ```
 
 **모호성 예제:**
@@ -135,8 +135,8 @@ print(3.14f);    // 형 승격: float → double → print(double)
 void f(float x)  { cout << "float" << endl; }
 void f(double x) { cout << "double" << endl; }
 
-f(10);   // 오류: int → float과 int → double 모두 표준 형 변환
-         // 모호함: 컴파일러가 선택 불가
+f(10);   // ERROR: int → float and int → double are both standard conversions
+         // ambiguous: compiler cannot choose
 ```
 
 반면 `f(10.0)`처럼 `double` 값을 넘기면 `f(double)`이 정확한 일치이므로 모호하지 않다.
@@ -148,8 +148,8 @@ int add(int a, int b)  { return a + b; }
 int add(int a, int &b) { b = b + a; return b; }
 
 int s = 10, t = 20;
-add(s, t);     // 오류: 값으로 복사하는 것과 참조로 바인딩하는 것이 모두 정확한 일치
-add(10, 20);   // OK: 리터럴 20은 int&에 바인딩할 수 없어 add(int, int)만 후보
+add(s, t);     // ERROR: copying by value and binding by reference are both exact matches
+add(10, 20);   // OK: the literal 20 cannot bind to int&, so only add(int, int) is a candidate
 ```
 
 변수 `t`를 넘기면 `int b`로 복사하는 것과 `int &b`로 바인딩하는 것이 모두 정확한 일치이므로 컴파일러가 고를 수 없다. 따라서 매개변수가 값과 참조라는 점만 다른 두 함수는 사실상 함께 중복할 수 없다. 함수 중복의 모호성은 이처럼 형 변환, 참조 매개변수, 디폴트 매개변수(2.3절) 때문에 생긴다.
@@ -168,8 +168,8 @@ double abs(double x) {
 }
 
 int main() {
-    cout << abs(-5) << endl;      // 5 (int 버전)
-    cout << abs(-3.14) << endl;   // 3.14 (double 버전)
+    cout << abs(-5) << endl;      // 5 (int version)
+    cout << abs(-3.14) << endl;   // 3.14 (double version)
     return 0;
 }
 ```
@@ -182,12 +182,12 @@ int main() {
 #include <iostream>
 using namespace std;
 
-int big(int a, int b) {             // a와 b 중 큰 수 반환
+int big(int a, int b) {             // return the larger of a and b
     if (a > b) return a;
     else return b;
 }
 
-int big(int a[], int size) {        // 배열 a에서 가장 큰 수 반환
+int big(int a[], int size) {        // return the largest number in array a
     int res = a[0];
     for (int i = 1; i < size; i++)
         if (res < a[i]) res = a[i];
@@ -231,12 +231,12 @@ int main() {
 class Circle {
     int radius;
 public:
-    Circle() { radius = 1; }          // 매개변수 없는 생성자
-    Circle(int r) { radius = r; }     // 반지름을 받는 생성자
+    Circle() { radius = 1; }          // constructor without parameters
+    Circle(int r) { radius = r; }     // constructor that takes a radius
 };
 
-Circle donut;        // Circle() 호출
-Circle pizza(30);    // Circle(int r) 호출
+Circle donut;        // calls Circle()
+Circle pizza(30);    // calls Circle(int r)
 ```
 
 표준 라이브러리의 `string` 클래스도 `string()`, `string(const string&)`, `string(const char*)`처럼 생성자를 중복하여 `string str;`, `string copyAddress(address);`, `string address("서울시 성북구 삼선동 389");` 형태의 생성을 모두 지원한다.
@@ -256,11 +256,11 @@ void f(double d) { cout << "f(double) " << d << endl; }
 void f(const char *s) { cout << "f(const char*) " << s << endl; }
 
 int main() {
-    f('A');        // char -> int: 형 승격
-    f(3.5f);       // float -> double: 형 승격
-    f(7);          // int: 정확한 일치
-    f("hi");       // const char[3] -> const char*: 정확한 일치(배열에서 포인터로의 변환)
-    // f(10L);     // long -> int, long -> double 모두 표준 형 변환: 모호
+    f('A');        // char -> int: promotion
+    f(3.5f);       // float -> double: promotion
+    f(7);          // int: exact match
+    f("hi");       // const char[3] -> const char*: exact match (array-to-pointer conversion)
+    // f(10L);     // long -> int and long -> double are both standard conversions: ambiguous
     return 0;
 }
 ```
@@ -315,11 +315,11 @@ $ nm mangle.o | c++filt
 ```cpp
 typedef int Int;
 void f(int n) { }
-void f(Int n) { }               // (1) typedef 이름은 새 타입이 아니다
+void f(Int n) { }               // (1) a typedef name is not a new type
 void g(int n) { }
-void g(const int n) { }         // (2) 값 매개변수의 const는 시그니처에 들어가지 않는다
+void g(const int n) { }         // (2) const on a value parameter is not part of the signature
 void h(int a[]) { }
-void h(int *a) { }              // (3) 배열 매개변수는 포인터 매개변수이다
+void h(int *a) { }              // (3) an array parameter is a pointer parameter
 int main() { }
 ```
 
@@ -372,10 +372,10 @@ int main() {
 *표 4. 디폴트 매개변수의 선언과 호출 규칙*
 
 ```cpp
-// 오류: 디폴트가 가장 오른쪽에 있지 않음
-void bad(int a = 1, int b, int c = 3);  // b에 디폴트 없음, 하지만 a에 있음
+// ERROR: default not at rightmost position
+void bad(int a = 1, int b, int c = 3);  // b has no default, but a does
 
-// 올바름: 디폴트가 오른쪽부터 연속
+// OK: defaults are contiguous from the right
 void ok(int a, int b = 2, int c = 3);
 ```
 
@@ -395,12 +395,12 @@ void ok(int a, int b = 2, int c = 3);
 디폴트가 없는 매개변수에는 반드시 인자를 넘겨야 한다.
 
 ```cpp
-void msg(int id, string text = "Hello");   // text의 디폴트 값은 "Hello"
+void msg(int id, string text = "Hello");   // the default value of text is "Hello"
 
-msg(10);                  // msg(10, "Hello")와 같음
-msg(20, "Good Morning");  // id에 20, text에 "Good Morning" 전달
-msg();                    // 컴파일 오류: 첫 번째 매개변수 id에 값이 없음
-msg("Hello");             // 컴파일 오류: 문자열을 int 매개변수 id에 넘길 수 없음
+msg(10);                  // same as msg(10, "Hello")
+msg(20, "Good Morning");  // passes 20 to id and "Good Morning" to text
+msg();                    // compilation error: no value for the first parameter id
+msg("Hello");             // compilation error: a string cannot be passed to the int parameter id
 ```
 
 ### 2.2 선언과 정의의 분리
@@ -408,7 +408,7 @@ msg("Hello");             // 컴파일 오류: 문자열을 int 매개변수 id�
 함수 선언(원형)과 정의가 **별도**일 때, 디폴트 값은 **선언에만** 지정하고 정의에는 쓰지 않는다. 같은 매개변수의 디폴트 값은 한 번만 지정할 수 있고, 호출하는 쪽이 보는 원형에 디폴트가 있어야 인자를 생략할 수 있기 때문이다. 원형 없이 정의만 있으면 `void star(int a = 5) { ... }`처럼 정의에 디폴트를 쓴다.
 
 ```cpp
-// 헤더 또는 main 이전: 디폴트가 포함된 선언
+// In header or before main: declaration with defaults
 void display(int x, int y = 0, int z = 0);
 
 int main() {
@@ -418,7 +418,7 @@ int main() {
     return 0;
 }
 
-// 정의: 여기에는 디폴트를 쓰지 않음
+// Definition: NO defaults here
 void display(int x, int y, int z) {
     cout << x << " " << y << " " << z << endl;
 }
@@ -430,7 +430,7 @@ void display(int x, int y, int z) {
 
 디폴트 매개변수는 중복된 함수와 **모호성**을 일으킬 수 있다.
 
-```cpp
+```cpp wide-ok
 void func(int a) {
     cout << "매개변수 1개: " << a << endl;
 }
@@ -440,11 +440,11 @@ void func(int a, int b = 10) {
 }
 
 int main() {
-    func(5);       // 오류: 모호!
-    // func(int)일 수도 있고 func(int, int)에서 b가 10으로 기본값일 수도 있음
-    // 컴파일러가 결정 불가 → 컴파일 오류
+    func(5);       // ERROR: ambiguous!
+    // Could be func(int) or func(int, int) with b defaulting to 10
+    // Compiler cannot decide → compilation error
 
-    func(5, 20);   // OK: func(int, int)만 일치
+    func(5, 20);   // OK: only func(int, int) matches
     return 0;
 }
 ```
@@ -456,7 +456,7 @@ int main() {
 디폴트 매개변수를 쓰면 여러 중복 함수를 하나로 합칠 수 있다. 다음 두 생성자는 디폴트 매개변수를 가진 생성자 하나로 바꿀 수 있다.
 
 ```cpp
-// 중복한 두 생성자
+// Two overloaded constructors
 class Circle {
     int radius;
 public:
@@ -464,7 +464,7 @@ public:
     Circle(int r) { radius = r; }
 };
 
-// 디폴트 매개변수를 가진 생성자 하나
+// One constructor with a default parameter
 class Circle {
     int radius;
 public:
@@ -478,7 +478,7 @@ public:
 #include <iostream>
 using namespace std;
 
-void fillLine(int n = 25, char c = '*') {   // n개의 c 문자를 한 줄에 출력
+void fillLine(int n = 25, char c = '*') {   // print n copies of character c on one line
     for (int i = 0; i < n; i++) cout << c;
     cout << endl;
 }
@@ -499,15 +499,15 @@ class MyVector {
     int *p;
     int size;
 public:
-    MyVector(int n = 100) {          // MyVector()와 MyVector(int n)을 하나로 합침
+    MyVector(int n = 100) {          // merges MyVector() and MyVector(int n)
         p = new int[n];
         size = n;
     }
     ~MyVector() { delete [] p; }
 };
 
-MyVector *v1 = new MyVector();       // 정수 100개 배열 할당
-MyVector *v2 = new MyVector(1024);   // 정수 1024개 배열 할당
+MyVector *v1 = new MyVector();       // allocates an array of 100 ints
+MyVector *v2 = new MyVector(1024);   // allocates an array of 1024 ints
 ```
 
 생성자를 합치는 다른 방법으로 C++11의 **위임 생성자(delegating constructor)** 가 있다. `MyVector() : MyVector(100) { }`처럼 쓰면 매개변수 없는 생성자가 초기화를 `MyVector(int n)`에 맡긴다.
@@ -520,17 +520,17 @@ MyVector *v2 = new MyVector(1024);   // 정수 1024개 배열 할당
 #include <iostream>
 using namespace std;
 
-int width = 10;                        // 전역 변수
+int width = 10;                        // global variable
 
-void box(int w = width) {              // 디폴트 인자는 호출할 때마다 평가된다
+void box(int w = width) {              // the default argument is evaluated on every call
     cout << "w=" << w << endl;
 }
 
 int main() {
-    box();          // box(width): 이때의 width는 10
+    box();          // box(width): width is 10 at this point
     width = 30;
-    box();          // box(width): 이때의 width는 30
-    box(5);         // 인자를 주면 디폴트 인자는 평가되지 않는다
+    box();          // box(width): width is 30 at this point
+    box(5);         // when an argument is given, the default argument is not evaluated
     return 0;
 }
 ```
@@ -551,10 +551,10 @@ w=5
 #include <iostream>
 using namespace std;
 
-void star(int a, int b = 1);       // 첫 선언: b의 디폴트는 1
-void star(int a = 5, int b);       // 다시 선언하면서 앞의 a에 디폴트를 더한다
+void star(int a, int b = 1);       // first declaration: the default of b is 1
+void star(int a = 5, int b);       // a redeclaration adds a default to the earlier a
 
-void star(int a, int b) {          // 정의: 디폴트를 다시 쓰지 않는다
+void star(int a, int b) {          // definition: the defaults are not written again
     for (int i = 0; i < a * b; i++) cout << '*';
     cout << endl;
 }
@@ -598,14 +598,14 @@ int main() {
 
 **선언과 정의:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Circle {
     int radius;
 public:
-    static int count;   // 클래스 내부에서 선언
+    static int count;   // declaration inside class
 
     Circle(int r) : radius(r) {
         count++;
@@ -615,7 +615,7 @@ public:
     }
 };
 
-// 클래스 외부에서 반드시 정의 및 초기화
+// MUST define and initialize outside the class
 int Circle::count = 0;
 
 int main() {
@@ -623,20 +623,20 @@ int main() {
     Circle b(20);
     Circle c(30);
     cout << "원의 개수: " << Circle::count << endl;   // 3
-    cout << "객체로 접근: " << a.count << endl;         // 3 (같은 값)
+    cout << "객체로 접근: " << a.count << endl;         // 3 (same value)
     return 0;
 }
 ```
 
 ```text
-메모리 구조:
+Memory layout:
 
-static 멤버 (1개만 존재):
+Static member (ONE copy):
 ┌───────────────────┐
-│ Circle::count = 3 │  ← 모든 객체가 공유
+│ Circle::count = 3 │  ← shared by all objects
 └───────────────────┘
 
-객체 (각각 별도 복사본):
+Objects (separate copies):
 ┌───────────┐  ┌───────────┐  ┌───────────┐
 │ a         │  │ b         │  │ c         │
 │ radius=10 │  │ radius=20 │  │ radius=30 │
@@ -673,13 +673,13 @@ static 멤버 (1개만 존재):
 C++11부터 `constexpr`은 **컴파일 시점**에 반드시 평가되는 값을 선언한다. `const`는 초기화 후 수정할 수 없다는 뜻일 뿐 런타임에 초기화될 수도 있으므로, `constexpr`이 `const`보다 더 엄격하다.
 
 ```cpp
-const int maxSize = 100;            // const: 초기화 시 값 설정, 런타임일 수 있음
-constexpr int maxSize = 100;        // constexpr: 반드시 컴파일 시점에 알려져야 함
+const int maxSize = 100;            // const: value set at initialization, maybe at runtime
+constexpr int maxSize = 100;        // constexpr: MUST be known at compile time
 
-const int x = someFunction();       // OK: const는 런타임 초기화 허용
-// constexpr int y = someFunction(); // 오류 (someFunction이 constexpr이 아닌 한)
+const int x = someFunction();       // OK: const allows runtime initialization
+// constexpr int y = someFunction(); // ERROR (unless someFunction is constexpr)
 
-constexpr double pi = 3.14159265;   // OK: 리터럴 값은 컴파일 시점에 알려짐
+constexpr double pi = 3.14159265;   // OK: literal value known at compile time
 ```
 
 | 키워드 | 컴파일 타임 보장 | 런타임 값으로 초기화 가능 여부 | 도입 시점 |
@@ -693,10 +693,10 @@ constexpr double pi = 3.14159265;   // OK: 리터럴 값은 컴파일 시점에 
 
 ```cpp
 constexpr int arraySize = 10;
-int arr[arraySize];                  // OK: constexpr은 배열 크기로 사용 가능
+int arr[arraySize];                  // OK: constexpr works as array size
 
 const int n = getValue();
-// int arr2[n];                      // 표준 C++에서 오류: n은 constexpr이 아님
+// int arr2[n];                      // ERROR in standard C++: n is not constexpr
 ```
 
 #### 헤더에서 static 멤버 변수 초기화: inline 변수 (C++17)
@@ -704,19 +704,19 @@ const int n = getValue();
 전통적으로 static 멤버 변수는 정확히 하나의 `.cpp` 파일에서 클래스 외부에 정의(및 초기화)해야 한다. C++17에서는 **`inline` 변수**가 도입되어, 헤더 파일의 **클래스 내부에서 직접** static 멤버 변수를 정의하고 초기화할 수 있게 되었다. 다중 정의로 인한 링크 오류가 발생하지 않는다.
 
 ```cpp
-// 전통적 방식 (C++17 이전): 별도의 .cpp 파일에 정의 필요
+// Traditional approach (pre-C++17): requires separate definition in .cpp file
 class Circle {
 public:
-    static int count;   // 선언만
+    static int count;   // declaration only
 };
-int Circle::count = 0;  // 정확히 하나의 .cpp 파일에서 정의
+int Circle::count = 0;  // definition in exactly one .cpp file
 
-// C++17 방식: inline static 변수, 헤더에서 바로 정의
+// C++17 approach: inline static variable, define right in the header
 class Circle {
 public:
-    inline static int count = 0;   // 헤더에서 선언 + 정의
+    inline static int count = 0;   // declaration + definition in the header
 };
-// 별도의 .cpp 정의 불필요!
+// No separate .cpp definition needed!
 ```
 
 이는 헤더 전용(header-only) 라이브러리를 간소화하고, 흔한 링크 오류의 원인을 제거한다.
@@ -741,36 +741,36 @@ using namespace std;
 
 class Person {
 public:
-    double money;                 // 개인 소유의 돈
+    double money;                 // personal money
     void addMoney(int money) {
         this->money += money;
     }
 
-    static int sharedMoney;       // 공금
+    static int sharedMoney;       // shared fund
     static void addShared(int n) {
         sharedMoney += n;
     }
 };
 
-int Person::sharedMoney = 10;     // static 멤버 변수 정의, 10으로 초기화
+int Person::sharedMoney = 10;     // static member variable definition, initialized to 10
 
 int main() {
-    Person::addShared(50);                    // 객체가 없어도 호출 가능, 공금 = 60
+    Person::addShared(50);                    // callable without objects, shared fund = 60
     cout << Person::sharedMoney << endl;      // 60
 
     Person han;
-    han.money = 100;                          // han의 개인 돈 = 100
-    han.sharedMoney = 200;                    // 객체 이름으로 접근, 공금 = 200
+    han.money = 100;                          // han's personal money = 100
+    han.sharedMoney = 200;                    // access via object name, shared fund = 200
 
     Person lee;
-    lee.money = 150;                          // lee의 개인 돈 = 150
-    lee.addMoney(200);                        // lee의 개인 돈 = 350
+    lee.money = 150;                          // lee's personal money = 150
+    lee.addMoney(200);                        // lee's personal money = 350
     Person *p = &lee;
-    p->addShared(200);                        // 객체 포인터로 접근, 공금 = 400
+    p->addShared(200);                        // access via object pointer, shared fund = 400
 
     cout << han.money << ' ' << lee.money << endl;              // 100 350
     cout << han.sharedMoney << ' ' << Person::sharedMoney << endl;  // 400 400
-    // Person::money = 100;                   // 오류: non-static 멤버는 클래스 이름으로 접근 불가
+    // Person::money = 100;                   // ERROR: non-static member not accessible via class name
     return 0;
 }
 ```
@@ -805,7 +805,7 @@ public:
 };
 
 int main() {
-    // 클래스 이름으로 호출: 객체 불필요
+    // Called via class name: no object needed
     cout << Math::abs(-5) << endl;    // 5
     cout << Math::max(3, 7) << endl;  // 7
     return 0;
@@ -816,18 +816,18 @@ int main() {
 
 ```cpp
 class Example {
-    int data;              // 비static 멤버
-    static int shared;     // static 멤버
+    int data;              // non-static member
+    static int shared;     // static member
 public:
     static void staticFunc() {
-        // shared = 10;    // OK: static 멤버 접근 가능
-        // data = 20;      // 오류: 비static 멤버 접근 불가
-        // this->data;     // 오류: this 포인터 없음
+        // shared = 10;    // OK: can access static member
+        // data = 20;      // ERROR: cannot access non-static member
+        // this->data;     // ERROR: no 'this' pointer
     }
 
     void normalFunc() {
-        shared = 10;       // OK: 비static에서 static 접근 가능
-        data = 20;         // OK: 비static에서 비static 접근 가능
+        shared = 10;       // OK: non-static can access static
+        data = 20;         // OK: non-static can access non-static
     }
 };
 
@@ -840,12 +840,12 @@ static 멤버 함수가 접근할 수 있는 것은 static 멤버 변수, 다른
 class PersonError {
     int money;
 public:
-    static int getMoney() { return money; }   // 컴파일 오류: non-static 멤버 접근
+    static int getMoney() { return money; }   // compilation error: accesses a non-static member
     void setMoney(int money) { this->money = money; }
 };
 
 int main() {
-    int n = PersonError::getMoney();   // 이 시점에는 PersonError 객체가 없음
+    int n = PersonError::getMoney();   // no PersonError object exists at this point
     PersonError errorKim;
     errorKim.setMoney(100);
 }
@@ -889,7 +889,7 @@ int main() {
     {
         Student c("Carol");
         cout << Student::getCount() << endl;   // 3
-    }   // c가 여기서 소멸
+    }   // c destroyed here
     cout << Student::getCount() << endl;   // 2
     return 0;
 }
@@ -899,16 +899,16 @@ int main() {
 
 **static 배열을 활용한 게시판:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 #define MAX_NO 5
 using namespace std;
 
 class Board {
-    static int no;                  // 현재 게시물 수
-    static string board[MAX_NO];   // 게시물의 static 배열
-    Board() {}                     // private 생성자: 객체 생성 방지
+    static int no;                  // current number of posts
+    static string board[MAX_NO];   // static array of posts
+    Board() {}                     // private constructor: prevent object creation
 public:
     static void add(string text) {
         if (no >= MAX_NO) {
@@ -939,11 +939,11 @@ int main() {
     Board::add("과제 제출 기한은 금요일입니다.");
     Board::add("실습 장소가 301호로 변경되었습니다.");
     Board::print();
-    // 0: 과제 제출 기한은 금요일입니다.
-    // 1: 실습 장소가 301호로 변경되었습니다.
+    // 0: Assignment due Friday.
+    // 1: Lab session moved to Room 301.
     Board::clear();
     Board::print();
-    // <등록된 게시물이 없습니다.>
+    // <No posts registered.>
     return 0;
 }
 ```
@@ -977,13 +977,13 @@ int main() {
 using namespace std;
 
 int nextId() {
-    static int id = 0;           // static 지역 변수: 처음 호출할 때 한 번만 초기화된다
+    static int id = 0;           // static local variable: initialized only once, on the first call
     id++;
     return id;
 }
 
 int counter() {
-    int n = 0;                   // 보통 지역 변수: 호출할 때마다 새로 만들어진다
+    int n = 0;                   // ordinary local variable: created anew on every call
     n++;
     return n;
 }
@@ -1007,7 +1007,7 @@ nextId()=3, counter()=1
 
 3.1절에서 static 멤버 변수는 프로그램이 시작할 때 생겨 끝날 때 소멸한다고 했다. 클래스 타입의 static 멤버 변수를 두고 생성자와 소멸자에서 메시지를 출력하면, 이 시점이 `main()`의 앞과 뒤라는 사실을 확인할 수 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1019,13 +1019,13 @@ public:
 
 class App {
 public:
-    static Logger log;              // 클래스 타입의 static 멤버 변수: 선언
-    static const int MAX = 3;       // 정수형 const static 멤버는 클래스 안에서 초기화할 수 있다
+    static Logger log;              // static member variable of class type: declaration
+    static const int MAX = 3;       // an integral const static member can be initialized inside the class
     static int count;
 };
 
-Logger App::log;                    // 정의: 이때 생성자가 실행된다
-int App::count = 0;                 // 정의와 초기화
+Logger App::log;                    // definition: the constructor runs here
+int App::count = 0;                 // definition and initialization
 
 int main() {
     cout << "main 시작, MAX=" << App::MAX << ", count=" << App::count << endl;
@@ -1035,7 +1035,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Logger 생성
 main 시작, MAX=3, count=0
 main 끝, count=1
@@ -1053,12 +1053,12 @@ Logger 소멸
 
 3.4절처럼 생성자에서 static 멤버를 늘리고 소멸자에서 줄이면 살아 있는 객체의 수를 셀 수 있다. 그런데 이 방법은 객체가 만들어지는 모든 경로가 그 생성자를 거칠 때만 정확하다. 5장에서 본 것처럼 객체를 값으로 전달하거나 다른 객체로 초기화하면 보통 생성자가 아니라 복사 생성자가 호출된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Circle {
-    static int numOfCircles;       // 살아 있는 Circle 객체의 수
+    static int numOfCircles;       // number of Circle objects alive
     int radius;
 public:
     Circle(int r = 1) : radius(r) { numOfCircles++; }
@@ -1069,7 +1069,7 @@ public:
 
 int Circle::numOfCircles = 0;
 
-void show(Circle c) {              // 값에 의한 호출: 매개변수 c가 복사 생성된다
+void show(Circle c) {              // call by value: the parameter c is copy-constructed
     cout << "show() 안: " << Circle::getNum() << ", r=" << c.getRadius() << endl;
 }
 
@@ -1079,7 +1079,7 @@ int main() {
     show(a);
     cout << "show() 뒤: " << Circle::getNum() << endl;
     {
-        Circle c = a;              // 복사 생성
+        Circle c = a;              // copy construction
         cout << "c 생성 뒤: " << Circle::getNum() << endl;
     }
     cout << "c 소멸 뒤: " << Circle::getNum() << endl;
@@ -1087,7 +1087,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 a, b 생성 뒤: 2
 show() 안: 2, r=1
 show() 뒤: 1
@@ -1108,15 +1108,15 @@ c 소멸 뒤: 0
 복사로 만들어진 객체는 늘리지 않고 줄이기만 하므로 값이 점점 작아져, 객체가 2개 살아 있는데도 0이 된다. 이대로 객체를 더 복사하면 음수가 될 수도 있다. 해결 방법은 복사 생성자를 직접 작성하여 거기서도 개수를 늘리는 것이다.
 
 ```cpp
-Circle(const Circle &other) : radius(other.radius) { numOfCircles++; }   // 복사 생성자도 센다
+Circle(const Circle &other) : radius(other.radius) { numOfCircles++; }   // counts copy construction as well
 ```
 
 ```text
-a, b 생성 뒤: 2
-show() 안: 3, r=1
-show() 뒤: 2
-c 생성 뒤: 3
-c 소멸 뒤: 2
+after a, b: 2
+inside show(): 3, r=1
+after show(): 2
+after c is created: 3
+after c is destroyed: 2
 ```
 
 복사 생성자를 더하면 매개변수가 살아 있는 동안 3, 블록 안의 `c`가 살아 있는 동안 3이 되고, 각각 소멸한 뒤에는 2로 돌아온다. 이 예는 객체의 생성과 소멸을 세는 코드가 생성자와 소멸자만으로는 완성되지 않음을 보여 준다. 소멸자를 직접 작성하여 어떤 일을 하게 했다면, 그 일이 모든 객체에 대해 짝을 이루도록 복사 생성자도 함께 살펴야 하며, 이는 5장 4.9절의 3의 법칙과 같은 원리이다.
@@ -1133,7 +1133,7 @@ c 소멸 뒤: 2
 class Circle {
     static int count;
 public:
-    Circle() : count(0) { }       // 잘못: static 멤버는 객체마다 초기화하는 대상이 아니다
+    Circle() : count(0) { }       // wrong: a static member is not something to initialize per object
 };
 int Circle::count = 0;
 ```
@@ -1147,7 +1147,7 @@ error: member initializer 'count' does not name a non-static data member or base
 ### 4.2 static 멤버 함수를 const로 선언함
 
 ```cpp
-static int get() const { return count; }   // 잘못
+static int get() const { return count; }   // wrong
 ```
 
 ```text
@@ -1168,7 +1168,7 @@ class Counter {
 public:
     static int n;
 };
-int Counter::n = 0;          // 헤더에 둔 정의
+int Counter::n = 0;          // definition placed in the header
 #endif
 ```
 

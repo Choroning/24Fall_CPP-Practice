@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -59,11 +59,11 @@
 
 ### 2.1 전체 코드
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A1Q1.cpp
- * @brief   Q1. 은행 계좌 Account 클래스 (교재 3장 실습 문제 3번)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The bank account class Account (Textbook Ch 3, Programming Exercise 3)
+ * @author  Cheolwon Park
  * @date    2024-09-28
  */
 
@@ -160,11 +160,11 @@ int main()
 
 ### 3.1 전체 코드
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A1Q2.cpp
- * @brief   Q2. 랜덤 정수를 발생시키는 Random 클래스 (교재 3장 실습 문제 5번)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The Random class that generates random integers (Textbook Ch 3, Programming Exercise 5)
+ * @author  Cheolwon Park
  * @date    2024-09-28
  */
 
@@ -243,8 +243,8 @@ int main()
 ```cpp
 /**
  * @file    A1Q3.cpp
- * @brief   Q3. 접근 제어와 get/set 함수를 갖춘 Point 클래스 (4주차 문제 1-3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. The Point class with access control and get/set functions (Week 4, Problem 1-3)
+ * @author  Cheolwon Park
  * @date    2024-09-28
  */
 

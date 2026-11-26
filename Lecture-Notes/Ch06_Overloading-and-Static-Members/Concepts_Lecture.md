@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -430,7 +430,7 @@ void display(int x, int y, int z) {
 
 Default parameters can cause **ambiguity** with overloaded functions.
 
-```cpp
+```cpp wide-ok
 void func(int a) {
     cout << "one param: " << a << endl;
 }
@@ -598,7 +598,7 @@ A **static member variable** is shared across **all objects** of the class. Ther
 
 **Declaration and definition:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -899,7 +899,7 @@ In the same way, for a `Circle` class that increments the count in its construct
 
 **Bulletin board with static array:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 #define MAX_NO 5
@@ -1007,7 +1007,7 @@ The `id` of `nextId()` is initialized to 0 on the first call and does not disapp
 
 Section 3.1 said that a static member variable comes into existence when the program starts and is destroyed when it ends. Giving a class a static member variable of class type whose constructor and destructor print messages shows that these moments are before and after `main()`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1035,7 +1035,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Logger created
 main starts, MAX=3, count=0
 main ends, count=1
@@ -1053,7 +1053,7 @@ Logger destroyed
 
 Increasing a static member in the constructor and decreasing it in the destructor, as in Section 3.4, counts the objects that are alive. However, this method is accurate only if every path that creates an object goes through that constructor. As seen in Chapter 5, passing an object by value or initializing it from another object usually calls not the ordinary constructor but the copy constructor.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1087,7 +1087,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 after a, b: 2
 inside show(): 2, r=1
 after show(): 1

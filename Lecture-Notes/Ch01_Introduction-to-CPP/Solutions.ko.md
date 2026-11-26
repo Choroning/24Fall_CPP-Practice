@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-10-27
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 1
 
@@ -149,8 +149,8 @@
 using namespace std;
 
 int main() {
-    cout << (5 > 3) << endl;                                 // 정수의 크기 비교
-    cout << (string("Apple") > string("Banana")) << endl;    // 문자열의 사전 순 비교
+    cout << (5 > 3) << endl;                                 // compare integers by size
+    cout << (string("Apple") > string("Banana")) << endl;    // compare strings in dictionary order
     return 0;
 }
 ```
@@ -168,31 +168,31 @@ int main() {
 
 (3)의 관계를 C++ 코드로 나타내면 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-class Creature {                   // 생물: 모든 생물이 공통으로 가지는 특성
+class Creature {                   // creature: the traits shared by all creatures
 public:
     void breathe() { cout << "숨을 쉰다" << endl; }
 };
 
-class Grasshopper : public Creature {   // 메뚜기는 생물이다
+class Grasshopper : public Creature {   // a grasshopper is a creature
 public:
     void jump() { cout << "높이 뛴다" << endl; }
 };
 
 int main() {
     Grasshopper g;
-    g.breathe();                   // Creature에서 상속받은 멤버 함수
-    g.jump();                      // Grasshopper에 추가한 멤버 함수
+    g.breathe();                   // member function inherited from Creature
+    g.jump();                      // member function added in Grasshopper
     return 0;
 }
 ```
 
 **실행 결과:**
 
-```text
+```text wide-ok
 숨을 쉰다
 높이 뛴다
 ```

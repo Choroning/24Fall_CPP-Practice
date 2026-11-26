@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -342,7 +342,7 @@ Member and non-member functions also differ in the conversion of operands. In th
 
 In Table 7, `&&`, `||`, and `,` (comma) are operators that can be overloaded, but overloading them loses an important property they have for built-in types. For `bool`, `&&` does not evaluate its right operand when the left operand is false, because the result is already determined to be false. This is called **short-circuit evaluation**. An overloaded `&&` is the operator function call `operator&&(a, b)`, and calling a function requires computing all its arguments first, so short-circuit evaluation does not happen.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -378,7 +378,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [built-in && on bool]
 left evaluated
 result 0
@@ -471,7 +471,7 @@ v *= 2;   // v becomes (6, 8)
 
 Comparison operators return `bool`. They are typically `const` member functions.
 
-```cpp
+```cpp wide-ok
 class Vector2D {
     int x, y;
 public:
@@ -492,7 +492,7 @@ if (v1 == v2)   // true: both components match
 
 With a `Power` class that holds the strength of a kick (`kick`) and a punch (`punch`), four binary operators written as member functions look as follows: `+` that adds two `Power` objects, `+` that adds an integer to a `Power` object, `==` that compares two objects, and `+=` that adds the right object to the left object.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -543,7 +543,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 kick=7,punch=11
 kick=5,punch=7
 different
@@ -689,7 +689,7 @@ Vector2D perp = ~v;   // perp = (-4, 3),  v is unchanged
 
 The logical NOT operator `!` is overloaded the same way. In the following `Power` class, `!a` returns `true` if both `kick` and `punch` are 0 and `false` otherwise.
 
-```cpp
+```cpp wide-ok
 class Power {
     int kick, punch;
 public:
@@ -966,7 +966,7 @@ The output is the same as that of the member function version. The parameter `op
 
 The insertion operator `<<` must be a **friend** (or free function) because the left operand is `ostream`, not your class.
 
-```cpp
+```cpp wide-ok
 class Vector2D {
     int x, y;
 public:
@@ -1146,7 +1146,7 @@ In `a[1] = 25;`, `a` is not `const`, so the version that returns `int&` is calle
 
 A full program in which `operator+`, `operator==`, and `operator<<` work together naturally is as follows.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1191,7 +1191,7 @@ int main() {
 
 **Expected output:**
 
-```text
+```text wide-ok
 (1, 2) + (3, 4) = (4, 6)
 Equal!
 (1,2) + (3,4) + (5,4) = (9, 10)

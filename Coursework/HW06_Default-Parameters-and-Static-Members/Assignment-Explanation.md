@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -207,7 +207,7 @@ Two points can be considered to make the code more robust.
 
 One example of the output on macOS is as follows.
 
-```text
+```text wide-ok
 1에서 100까지 랜덤한 정수 10개를 출력합니다
 87 54 47 27 17 69 51 41 28 6 
 랜덤한 알파벳 10개를 출력합니다

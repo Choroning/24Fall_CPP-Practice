@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 
 **Problem Source:** Prof. Younghee Im, Computer Language Ⅱ (DCCS102-04)
 
@@ -45,15 +45,15 @@ Exercises 1 and 2 are lab problems of the course above, and Exercises 3-9 are se
 ```cpp
 /**
  * @file    A10204-1_C10Q1.cpp
- * @brief   Q1. 제네릭 함수
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Generic functions
+ * @author  Cheolwon Park
  * @date    2024-12-04
  */
 
 #include <iostream>
 using namespace std;
 
-// reverseArray() 정의
+// definition of reverseArray()
 template <typename T>
 void reverseArray(T arr [], int size) {
     T tmp;
@@ -77,7 +77,7 @@ void reverseArray(char arr []) {
     }
 }
 
-// display() 정의
+// definition of display()
 template <typename T>
 void display(const T arr [], int size) {
     for (int i = 0; i < size; i++) {
@@ -99,7 +99,7 @@ int main() {
    display(y, 6);
 
    char str[20] = "C++ is powerful";
-   // str을 뒤집는 reverseArray() 호출문
+   // call to reverseArray() that reverses str
    reverseArray(str);
    cout << "str = " << str << endl;
 
@@ -139,11 +139,11 @@ The solution code contains both methods. In that case `bigger(rect1, rect2)` cal
 
 **Code:** [`Lab_Q2.cpp`](../../Coursework/Lab10_Templates-and-STL/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C10Q2.cpp
- * @brief   Q2. 제네릭 클래스와 구체화 디버깅
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Generic classes and debugging instantiation
+ * @author  Cheolwon Park
  * @date    2024-12-10
  */
 
@@ -159,9 +159,9 @@ public:
     T getArea();
     
     /*
-     * [방법1] 연산자 중복을 통한 해결
-     * 이때, 제네릭 함수는 되도록 멤버함수로 중복하는 것이 더 좋은 방법이다.
-     * (불가능한 케이스 제외)
+     * [Method 1] Solve it by overloading the operator
+     * Here, it is better to overload the generic function as a member function if possible.
+     * (except for cases where that is impossible)
      */
     bool operator > (Rectangle op2) {       
         if (getArea() > op2.getArea())
@@ -171,7 +171,7 @@ public:
     }
 };
 
-// 멤버함수 getArea() 정의
+// definition of the member function getArea()
 template <typename T>
 T Rectangle<T>::getArea() {
     return width * height;
@@ -184,7 +184,7 @@ T bigger(T a, T b) {
 }
 
 /*
- * [방법2] 제네릭 함수 bigger() 정의
+ * [Method 2] Define the generic function bigger()
  */
 template <typename T>
 Rectangle<T> bigger(Rectangle<T> a, Rectangle<T> b) {
@@ -197,8 +197,8 @@ int main() {
     c = bigger(a, b);
     cout << "20과 50 중 더 큰 값은 " << c << endl;
     
-    // double형 Rectangle 객체 rect1, rect2, rect3 선언
-    // 단, rect1의 width와 height은 각각 10.2와 23.5, rect2는 20.4와 13.7로 초기화
+    // declare double-type Rectangle objects rect1, rect2, rect3
+    // where the width and height of rect1 are initialized to 10.2 and 23.5, and those of rect2 to 20.4 and 13.7
     Rectangle<double> rect1(10.2, 23.5), rect2(20.4, 13.7), rect3;
     
     rect3 = bigger(rect1, rect2);
@@ -210,7 +210,7 @@ int main() {
 
 **Output:** Running the program prints the following. As in Exercise 1, the last line `Program ended with exit code: 0` is a message shown by the development environment (Xcode).
 
-```text
+```text wide-ok
 20과 50 중 더 큰 값은 50
 rect1과 rect2 중 더 큰 것의 면적은 279.48
 ```

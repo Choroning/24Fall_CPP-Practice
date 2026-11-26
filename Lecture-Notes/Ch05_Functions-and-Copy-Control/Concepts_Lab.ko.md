@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 객체를 값으로 전달할 때 생성자 메시지는 한 번, 소멸자 메시지는 두 번 출력되는 이유를 복사 생성자로 설명할 수 있다
@@ -61,7 +61,7 @@
 
 다음 `Circle`은 생성자와 소멸자가 실행될 때마다 메시지를 출력한다. `increase()`는 받은 원의 반지름을 1 늘리려 한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -90,7 +90,7 @@ Circle::~Circle() {
     cout << "소멸자 실행 radius = " << radius << endl;
 }
 
-void increase(Circle c) {               // 값에 의한 호출: c는 waffle의 사본
+void increase(Circle c) {               // Call by value: c is a copy of waffle
     int r = c.getRadius();
     c.setRadius(r + 1);
 }
@@ -102,7 +102,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 생성자 실행 radius = 30
 소멸자 실행 radius = 31
 30
@@ -118,7 +118,7 @@ int main() {
 `increase()`가 객체의 주소를 받도록 바꾸면 사본이 만들어지지 않는다. 클래스와 생성자, 소멸자는 2.1절과 같다.
 
 ```cpp
-void increase(Circle* p) {              // 주소에 의한 호출: p는 waffle을 가리킴
+void increase(Circle* p) {              // Call by address: p points to waffle
     int r = p->getRadius();
     p->setRadius(r + 1);
 }
@@ -130,7 +130,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 생성자 실행 radius = 30
 31
 소멸자 실행 radius = 31
@@ -156,18 +156,18 @@ using namespace std;
 
 int main() {
     int test = 3;
-    int* p = &test;                     // 포인터: test의 주소를 저장하는 별도의 변수
-    int& r = test;                      // 참조: test의 다른 이름
+    int* p = &test;                     // Pointer: a separate variable storing the address of test
+    int& r = test;                      // Reference: another name for test
 
     cout << test << ' ' << *p << ' ' << r << endl;
     cout << boolalpha;
     cout << (&test == p) << ' ' << (&r == &test) << ' ' << ((void*)&p == (void*)&test) << endl;
-    r = r + 2;                          // test가 바뀜
+    r = r + 2;                          // test changes
     cout << test << ' ' << r << endl;
 
     int data = 3;
     int& ref = data;
-    int& alias = ref;                   // 참조로 초기화한 참조도 data를 가리킴
+    int& alias = ref;                   // A reference initialized from a reference also refers to data
     alias = 5;
     cout << data << ' ' << ref << ' ' << alias << endl;
     cout << (&alias == &data) << endl;
@@ -193,15 +193,15 @@ true
 using namespace std;
 
 int& refReturn(int& ref) {
-    return ref;                         // 매개변수가 가리키는 변수의 참조를 리턴
+    return ref;                         // Return a reference to the variable the parameter refers to
 }
 
 int main() {
     int data = 3;
     cout << "1. data: " << data << endl;
-    refReturn(data) = 5;                // 리턴된 참조, 곧 data에 5를 대입
+    refReturn(data) = 5;                // Assign 5 to the returned reference, that is, to data
     cout << "2. data: " << data << endl;
-    int tmp = refReturn(data);          // 리턴된 참조가 가리키는 값을 복사
+    int tmp = refReturn(data);          // Copy the value the returned reference refers to
     cout << "3. tmp: " << tmp << endl;
 }
 ```
@@ -231,14 +231,14 @@ int main() {
         cout << a[i] << ", ";
     cout << endl;
 
-    refReturn(a, 2) = 5;                // a[2]에 5를 대입
+    refReturn(a, 2) = 5;                // Assign 5 to a[2]
     for (i = 0; i < SIZE; i++)
         cout << a[i] << ", ";
     cout << endl;
 }
 
 int& refReturn(int* p, int index) {
-    int& r = p[index];                  // r은 a[index]의 별명
+    int& r = p[index];                  // r is an alias for a[index]
     return r;
 }
 ```
@@ -260,18 +260,18 @@ int& refReturn(int* p, int index) {
 
 **문제:** 정수 배열의 평균을 참조 매개변수 `avg`로 돌려주고, 리턴값으로는 계산의 성공 여부를 돌려주는 `average()`를 작성한다. 배열의 크기가 0 이하이면 실패이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 bool average(int a[], int size, int& avg) {
     if (size <= 0)
-        return false;                   // 실패: avg는 바꾸지 않음
+        return false;                   // Failure: avg is left unchanged
     int sum = 0;
     for (int i = 0; i < size; i++)
         sum += a[i];
-    avg = sum / size;                   // 참조 매개변수로 평균 전달
-    return true;                        // 성공 여부는 리턴값으로 전달
+    avg = sum / size;                   // Deliver the average through the reference parameter
+    return true;                        // Deliver success through the return value
 }
 
 int main() {
@@ -289,7 +289,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 평균은 2
 매개 변수 오류
 ```
@@ -305,14 +305,14 @@ int main() {
 
 > **용어 정의:** **복사 생성자(copy constructor)** 는 같은 클래스의 객체로 새 객체를 초기화할 때 호출되는 생성자로, 자기 클래스에 대한 참조를 매개변수로 가진다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Circle {
 public:
     int radius;
-    Circle(Circle& c);                  // 복사 생성자 선언
+    Circle(Circle& c);                  // Copy constructor declaration
     Circle(int radius) {
         this->radius = radius;
         cout << "인자 1개 생성자: " << radius << endl;
@@ -321,14 +321,14 @@ public:
     double getArea() { return 3.14 * radius * radius; }
 };
 
-Circle::Circle(Circle& c) {             // 복사 생성자 정의
+Circle::Circle(Circle& c) {             // Copy constructor definition
     this->radius = c.radius;
     cout << "복사 생성자 실행 radius = " << radius << endl;
 }
 
 int main() {
     Circle src(30);
-    Circle dest(src);                   // Circle dest = src;와 같은 복사 생성
+    Circle dest(src);                   // Copy construction, same as Circle dest = src;
     cout << "원본의 면적 = " << src.getArea() << endl;
     cout << "사본의 면적 = " << dest.getArea() << endl;
     dest.radius = 10;
@@ -336,7 +336,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 인자 1개 생성자: 30
 복사 생성자 실행 radius = 30
 원본의 면적 = 2826

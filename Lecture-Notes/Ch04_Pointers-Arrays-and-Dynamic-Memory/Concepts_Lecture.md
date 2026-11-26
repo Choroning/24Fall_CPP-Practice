@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -76,10 +76,10 @@ p->getArea();      // arrow operator
 
 ```text
 Stack
-┌──────────┐      ┌──────────────┐
+┌───────────┐      ┌──────────────┐
 │  p ───────┼─────►│  Circle c    │
 │ (pointer) │      │  radius = 10 │
-└──────────┘      └──────────────┘
+└───────────┘      └──────────────┘
 ```
 
 *Figure 1. Pointer p pointing to object c*
@@ -316,7 +316,7 @@ Stack                 Heap
 
 `new Circle` without arguments calls the default constructor, and `new Circle(30)` with an argument calls the parameterized constructor. When several objects are created dynamically, they can be deleted in any order, regardless of the order of creation. In the following example, which creates an object inside a loop, uses it, and deletes it right away, omitting `delete p;` leaks memory on every iteration (Section 4.1).
 
-```cpp
+```cpp wide-ok
 int radius;
 while (true) {
     cout << "정수 반지름 입력(음수이면 종료)>> ";
@@ -368,7 +368,7 @@ delete[] b;
 
 Table 3 said that `new` calls the constructor and `malloc()` does not. Comparing the two methods with a class whose constructor and destructor print messages gives the following.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstdlib>
 using namespace std;
@@ -393,7 +393,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [new / delete]
 constructor runs, value=100
 destructor runs
@@ -452,7 +452,7 @@ Because an array name is the address of its first element, the array can be assi
 
 Object arrays can also be two-dimensional. `Circle circles[2][3];` creates six `Circle` objects in 2 rows and 3 columns and calls the default constructor for each element.
 
-```cpp
+```cpp wide-ok
 Circle circles[2][3];          // default constructor called 6 times
 circles[0][0].setRadius(1);
 circles[0][1].setRadius(2);
@@ -502,7 +502,7 @@ The elements of a dynamic array can also be accessed with pointer arithmetic ins
 
 The rules of Sections 3.1 and 3.3, namely that elements are created in subscript order and destroyed in the reverse order, can be checked with a `Circle` whose constructors and destructor print messages.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -526,7 +526,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [static array]
 created 10
 created 20
@@ -549,7 +549,7 @@ destroyed 1
 
 The elements of an object array lie in memory contiguously, without gaps, and each element occupies `sizeof(Circle)` bytes. As seen in Section 2.6 of Chapter 3, an object holds only its member variables, so the elements of a `Circle` with one `int` are 4 bytes apart.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -572,7 +572,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 arr[0]: starts at +0 bytes, radius=10
 arr[1]: starts at +4 bytes, radius=20
 arr[2]: starts at +8 bytes, radius=30
@@ -615,7 +615,7 @@ void leak() {
 
 ```cpp
 int *p = new int(10);
-p = new int(20);        // ❌ original memory (10) is leaked: no pointer to it
+p = new int(20);        // [X] original memory (10) is leaked: no pointer to it
 delete p;               // only frees the second allocation
 ```
 
@@ -630,7 +630,7 @@ A **dangling pointer** points to memory that has already been freed. Using it ca
 ```cpp
 int *p = new int(42);
 delete p;             // memory freed
-cout << *p;           // ❌ undefined behavior: dangling pointer!
+cout << *p;           // [X] undefined behavior: dangling pointer!
 ```
 
 **Prevention:** Set the pointer to `nullptr` after `delete`. Other pointers that pointed to the same memory still dangle, however, so this protects only the pointer that was set to `nullptr`.
@@ -705,7 +705,7 @@ Such tools find only the errors that occur on the paths the program actually exe
 
 C++ provides `try`-`catch` for handling exceptional situations that arise at run time. This is useful for input validation and dynamic allocation failures.
 
-```cpp
+```cpp wide-ok
 try {
     // code that might throw
     int *p = new int[1000000000];   // might fail
@@ -734,7 +734,7 @@ catch (type2 e2) {
 
 **Input validation example:**
 
-```cpp
+```cpp wide-ok
 int divide(int a, int b) {
     if (b == 0)
         throw "Division by zero!";
@@ -908,7 +908,7 @@ str.append("C++.");       // str becomes "I love C++.", 11 characters
 
 *Table 9. Main constructors of the string class*
 
-```cpp
+```cpp wide-ok
 string str;                            // empty string
 string address("서울시 성북구 삼선동 389");  // initialized from a string literal
 string copyAddress(address);           // copy of address
@@ -916,13 +916,13 @@ char text[] = {'L', 'o', 'v', 'e', ' ', 'C', '+', '+', '\0'};  // C-string
 string title(text);                    // "Love C++"
 
 cout << str << endl;                   // empty string, so only an empty line
-cout << address << endl;               // 서울시 성북구 삼선동 389
+cout << address << endl;               // 389 Samseon-dong, Seongbuk-gu, Seoul
 cout << title << endl;                 // Love C++
 ```
 
 A `string` object is printed with `cout <<` and read with `cin >>`. Because `cin >>` stops reading at a whitespace character, entering `Han Hong Jin` stores only `Han`. To read a whole line including spaces, use `getline(cin, name, '\n')` from the `<string>` header. The third argument is the character that ends the input; if omitted, it is `'\n'`.
 
-```cpp
+```cpp wide-ok
 string names[5];
 for (int i = 0; i < 5; i++) {
     cout << "이름 >> ";
@@ -998,7 +998,7 @@ After `len` rotations the string returns to its original form, so the last line 
 
 Combining `find()`, `substr()`, and `stoi()`, which converts a string to an integer, makes it possible to evaluate an addition expression entered as text, such as `66+2+8+55+100`. Each time the program finds a `+`, it cuts out the part just before it, converts it to an integer, and adds it.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1029,7 +1029,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter an addition string such as 7+23+5+100+25.
 66+2+8+55+100
 66
@@ -1060,7 +1060,7 @@ The return type of `find()` is an unsigned integer, and on failure it returns `s
 
 Repeating `find()` and `replace()` replaces every occurrence of a word in a string with another word. The following program reads several lines until `&` is entered, then reads the string to find and the string to replace it with, and replaces them all.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1088,7 +1088,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Enter several lines of text. The input ends with the & character.
 It's now or never, come hold me tight. Kiss me my darling, be mine tonight
 Tomorrow will be too late. It's now or never, my love won't wait&
@@ -1122,7 +1122,7 @@ All `string` operations are written with simple symbols and function names, but 
 
 How `+=` provides space for appending can be seen from the changes of the capacity `capacity()`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1142,7 +1142,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 initially: size=0 capacity=22
 at size=23 -> capacity=47
 at size=48 -> capacity=95

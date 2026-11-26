@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 추상 클래스가 정한 실행 흐름에 맞추어 순수 가상 함수를 재정의하는 파생 클래스를 작성할 수 있다
@@ -50,7 +50,7 @@
 
 **문제:** 단위를 바꾸는 추상 클래스 `Converter`가 다음과 같다. 이를 상속받아 원화를 달러로 환산하는 `WonToDollar` 클래스를 작성한다. 생성자의 인자는 1달러에 해당하는 원화이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -58,9 +58,9 @@ using namespace std;
 class Converter {
 protected:
     double ratio;
-    virtual double convert(double src) = 0;     // src를 다른 단위로 변환
-    virtual string getSourceString() = 0;       // 원래 단위의 명칭
-    virtual string getDestString() = 0;         // 바꿀 단위의 명칭
+    virtual double convert(double src) = 0;     // Convert src to the other unit
+    virtual string getSourceString() = 0;       // Name of the source unit
+    virtual string getDestString() = 0;         // Name of the destination unit
 public:
     Converter(double ratio) { this->ratio = ratio; }
     void run() {
@@ -76,18 +76,18 @@ class WonToDollar : public Converter {
 public:
     WonToDollar(double ratio) : Converter(ratio) { }
 protected:
-    double convert(double src) override { return src / ratio; }   // 원 / (1달러당 원)
+    double convert(double src) override { return src / ratio; }   // won / (won per dollar)
     string getSourceString() override { return "원"; }
     string getDestString() override { return "달러"; }
 };
 
 int main() {
-    WonToDollar wd(1100);               // 1달러에 1100원
+    WonToDollar wd(1100);               // 1100 won per dollar
     wd.run();
 }
 ```
 
-```text
+```text wide-ok
 원을 달러로 바꿉니다. 원을 입력하세요>> 100000
 변환 결과 : 90.9091달러
 ```
@@ -107,13 +107,13 @@ int main() {
 ```cpp
 class Shape {
 protected:
-    string name;                        // 도형의 이름
-    int width, height;                  // 도형이 내접하는 사각형의 너비와 높이
+    string name;                        // Name of the shape
+    int width, height;                  // Width and height of the rectangle the shape is inscribed in
 public:
     Shape(string n = "", int w = 0, int h = 0) {
         name = n; width = w; height = h;
     }
-    virtual double getArea() { return 0; }      // 의미 없는 값 리턴
+    virtual double getArea() { return 0; }      // Returns a meaningless value
     string getName() { return name; }
 };
 ```
@@ -122,20 +122,20 @@ public:
 
 **문제:** `Shape`를 상속받아 타원 `Oval`, 사각형 `Rect`, 삼각형 `Triangular` 클래스를 작성하여 다음 `main()`이 실행 예시처럼 출력하게 한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
 
 class Shape {
 protected:
-    string name;                        // 도형의 이름
-    int width, height;                  // 도형이 내접하는 사각형의 너비와 높이
+    string name;                        // Name of the shape
+    int width, height;                  // Width and height of the rectangle the shape is inscribed in
 public:
     Shape(string n = "", int w = 0, int h = 0) {
         name = n; width = w; height = h;
     }
-    virtual double getArea() { return 0; }      // 의미 없는 값 리턴
+    virtual double getArea() { return 0; }      // Returns a meaningless value
     string getName() { return name; }
     virtual ~Shape() { }
 };
@@ -170,7 +170,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 빈대떡 넓이는 628
 찰떡 넓이는 1200
 토스트 넓이는 600
@@ -188,10 +188,10 @@ int main() {
 `Shape::getArea()`는 "의미 없는 값"을 리턴하는 함수였다. 넓이를 정할 수 없는 일반적인 도형에 억지로 0을 주는 대신, 이를 순수 가상 함수로 바꾸면 `Shape`는 추상 클래스가 된다. 3.1절의 코드에서 한 줄만 바꾼다.
 
 ```cpp
-    virtual double getArea() = 0;               // 순수 가상 함수: Shape는 추상 클래스
+    virtual double getArea() = 0;               // Pure virtual function: Shape is an abstract class
 ```
 
-```text
+```text wide-ok
 빈대떡 넓이는 628
 찰떡 넓이는 1200
 토스트 넓이는 600
@@ -208,22 +208,22 @@ int main() {
 
 **문제:** 다음 추상 클래스 `AbstractStack`을 상속받는 `IntStack`을 작성한다. `IntStack`은 `private` 멤버로 스택의 크기 `capacity`, 저장된 정수의 개수 `tos`(top of stack), 동적으로 할당한 스택 메모리 `int* p`를 가지며, 정수 인자 하나를 받는 생성자, 소멸자, 상속받은 순수 가상 함수의 정의를 가진다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class AbstractStack {
 public:
-    virtual bool push(int n) = 0;       // n을 푸시, 스택이 가득 차면 false 리턴
-    virtual bool pop(int& n) = 0;       // 팝한 정수를 n에 저장, 비어 있으면 false 리턴
-    virtual int size() = 0;             // 현재 저장된 정수의 개수 리턴
+    virtual bool push(int n) = 0;       // Push n; return false if the stack is full
+    virtual bool pop(int& n) = 0;       // Store the popped integer in n; return false if empty
+    virtual int size() = 0;             // Return the number of integers currently stored
     virtual ~AbstractStack() { }
 };
 
 class IntStack : public AbstractStack {
-    int capacity;                       // 스택의 크기
-    int tos;                            // 저장된 정수의 개수 (top of stack)
-    int* p;                             // 동적으로 할당한 스택 메모리
+    int capacity;                       // Size of the stack
+    int tos;                            // Number of stored integers (top of stack)
+    int* p;                             // Dynamically allocated stack memory
 public:
     IntStack(int capacity) {
         this->capacity = capacity;
@@ -234,13 +234,13 @@ public:
     bool push(int n) override {
         if (tos == capacity)
             return false;
-        p[tos++] = n;                   // tos 자리에 넣고 tos 증가
+        p[tos++] = n;                   // Store at position tos and increment tos
         return true;
     }
     bool pop(int& n) override {
         if (tos == 0)
             return false;
-        n = p[--tos];                   // tos를 줄이고 그 자리의 값을 꺼냄
+        n = p[--tos];                   // Decrement tos and take the value at that position
         return true;
     }
     int size() override { return tos; }
@@ -248,7 +248,7 @@ public:
 
 int main() {
     IntStack a(2);
-    for (int i = 0; i < 4; i++) {       // 처음 2개는 push 성공, 다음 2개는 실패
+    for (int i = 0; i < 4; i++) {       // The first 2 pushes succeed, the next 2 fail
         if (a.push(i))
             cout << "push 성공" << endl;
         else
@@ -256,7 +256,7 @@ int main() {
     }
     cout << "===============" << endl;
     int n;
-    for (int i = 0; i < 3; i++) {       // 처음 2개는 pop 성공, 다음 1개는 실패
+    for (int i = 0; i < 3; i++) {       // The first 2 pops succeed, the next 1 fails
         if (a.pop(n))
             cout << "pop 성공 " << n << endl;
         else
@@ -265,7 +265,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 push 성공
 push 성공
 스택 full
@@ -287,12 +287,12 @@ pop 성공 0
 int main() {
     IntStack a(2);
     a.push(7);
-    IntStack b = a;                     // 디폴트 복사 생성자: b.p와 a.p가 같은 메모리를 가리킨다
-    b.push(9);                          // a의 메모리에 9를 쓴다
+    IntStack b = a;                     // default copy constructor: b.p and a.p point to the same memory
+    b.push(9);                          // writes 9 into a's memory
     int n;
     a.pop(n);
     cout << n << endl;
-    return 0;                           // b, a 순으로 소멸하며 같은 메모리를 두 번 delete[]
+    return 0;                           // b and a are destroyed in that order, calling delete[] twice on the same memory
 }
 ```
 

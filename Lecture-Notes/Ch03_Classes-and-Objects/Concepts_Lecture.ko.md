@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -102,7 +102,7 @@ graph TD
 캡슐화가 없으면 누구나 데이터에 **잘못된 값**을 넣을 수 있고, 버그를 막을 방법이 없다.
 
 ```cpp
-// 나쁜 예: radius가 public, 보호 장치 없음
+// BAD: radius is public, no protection
 class Circle {
 public:
     int radius;
@@ -110,30 +110,30 @@ public:
 };
 
 Circle c;
-c.radius = -5;             // 아무도 막지 않는다!
-cout << c.getArea();        // 78.5 출력: "음수" 반지름이 양수 넓이를 만들지만
-                            // 의미 없는 결과. 객체가 잘못된 상태에 놓임.
+c.radius = -5;             // no one stops this!
+cout << c.getArea();        // prints 78.5: a "negative" radius gives a positive
+                            // but meaningless area. The object is in an invalid state.
 ```
 
 캡슐화를 적용하면 클래스가 setter를 통해 **데이터를 검증**하여 잘못된 상태를 방지한다.
 
 ```cpp
-// 좋은 예: radius는 private, setter가 규칙을 강제
+// GOOD: radius is private, setter enforces rules
 class Circle {
     int radius;
 public:
     void setRadius(int r) {
         if (r > 0)
-            radius = r;     // 양수만 허용
+            radius = r;     // only accept positive values
         else
-            radius = 1;     // 안전한 기본값으로 대체
+            radius = 1;     // fallback to a safe default
     }
     double getArea() { return 3.14 * radius * radius; }
 };
 
 Circle c;
-c.setRadius(-5);            // setter가 -5를 거부, radius를 1로 설정
-cout << c.getArea();         // 3.14 출력: 항상 유효한 결과
+c.setRadius(-5);            // setter rejects -5, sets radius to 1
+cout << c.getArea();         // prints 3.14: always a valid result
 ```
 
 #### 실생활 비유: 은행 계좌
@@ -142,19 +142,19 @@ cout << c.getArea();         // 3.14 출력: 항상 유효한 결과
 
 ```cpp
 class BankAccount {
-    int balance;               // private: 직접 접근 불가
+    int balance;               // private: cannot be touched directly
 public:
     BankAccount() { balance = 0; }
     void deposit(int amount) {
-        if (amount > 0)        // 검증: 양수만 입금 가능
+        if (amount > 0)        // validation: only positive deposits
             balance += amount;
     }
     bool withdraw(int amount) {
         if (amount > 0 && amount <= balance) {
             balance -= amount;
-            return true;       // 성공
+            return true;       // success
         }
-        return false;          // 실패: 잘못된 금액 또는 잔액 부족
+        return false;          // failed: invalid amount or insufficient funds
     }
     int getBalance() { return balance; }
 };
@@ -177,12 +177,12 @@ public:
 
 ```cpp
 class Circle {
-    int radius;       // 각 Circle 객체가 자신만의 radius를 가짐
+    int radius;       // each Circle object has its own radius
 public:
     double getArea();
 };
 
-Circle a, b;          // 하나의 클래스로 생성된 두 개의 독립적인 객체
+Circle a, b;          // two independent objects from one class
 ```
 
 ### 1.3 C에서 C++로: struct vs class
@@ -207,19 +207,19 @@ C를 먼저 배웠다면 `struct`를 멤버 함수나 접근 제어 없이 순�
 #include <stdio.h>
 
 struct Circle {
-    int radius;          /* 모든 데이터가 공개: 제한 방법 없음 */
+    int radius;          /* all data is public: no way to restrict */
 };
 
-double getArea(struct Circle c) {    /* 함수가 struct와 분리됨 */
+double getArea(struct Circle c) {    /* function is separate from struct */
     return 3.14 * c.radius * c.radius;
 }
 
 int main() {
     struct Circle c;
-    c.radius = 5;        /* 직접 접근: 검증 불가 */
+    c.radius = 5;        /* direct access: no validation possible */
     printf("Area: %.2f\n", getArea(c));
 
-    c.radius = -3;       /* 아무것도 막지 않는다! */
+    c.radius = -3;       /* nothing prevents this! */
     printf("Area: %.2f\n", getArea(c));
     return 0;
 }
@@ -232,21 +232,21 @@ int main() {
 using namespace std;
 
 class Circle {
-    int radius;                      // 기본적으로 private
+    int radius;                      // private by default
 public:
-    Circle(int r) {                  // 생성자가 객체를 초기화
+    Circle(int r) {                  // constructor initializes the object
         radius = (r > 0) ? r : 1;
     }
-    double getArea() {               // 멤버 함수: 데이터와 함께 묶임
+    double getArea() {               // member function: bundled with data
         return 3.14 * radius * radius;
     }
 };
 
 int main() {
-    Circle c(5);                     // 생성자로 초기화
+    Circle c(5);                     // initialized via constructor
     cout << "Area: " << c.getArea() << endl;
 
-    // c.radius = -3;               // 컴파일 오류! radius는 private
+    // c.radius = -3;               // compile error! radius is private
     return 0;
 }
 ```
@@ -263,13 +263,13 @@ int main() {
 
 ```cpp
 class ClassName {
-private:       // 접근 지정자
-    // private 멤버
+private:       // access specifier
+    // private members
 protected:
-    // protected 멤버
+    // protected members
 public:
-    // public 멤버
-};             // ← 세미콜론 필수!
+    // public members
+};             // ← semicolon required!
 ```
 
 - `class` 키워드로 클래스를 정의한다.
@@ -338,11 +338,11 @@ double Circle::getArea() {
 ```cpp
 class Account {
 private:
-    int balance;          // Account 자신의 메서드만 접근 가능
+    int balance;          // only Account's own methods can access
 protected:
-    int accountNumber;    // Account + 파생 클래스에서 접근 가능
+    int accountNumber;    // Account + derived classes can access
 public:
-    int getBalance() {    // 누구나 호출 가능
+    int getBalance() {    // anyone can call
         return balance;
     }
 };
@@ -368,16 +368,16 @@ public:
 
 PrivateAccessError::PrivateAccessError() { a = 1; b = 1; }
 PrivateAccessError::PrivateAccessError(int x) { a = x; b = x; }
-void PrivateAccessError::f() { a = 5; b = 5; }    // 멤버 함수는 private 멤버에 접근 가능
+void PrivateAccessError::f() { a = 5; b = 5; }    // member functions can access private members
 void PrivateAccessError::g() { a = 6; b = 6; }
 
 int main() {
-    PrivateAccessError objA;         // (1) 오류: PrivateAccessError()는 private
-    PrivateAccessError objB(100);    // (2) 정상
-    objB.a = 10;                     // (3) 오류: a는 private
-    objB.b = 20;                     // (4) 정상
-    objB.f();                        // (5) 오류: f()는 private
-    objB.g();                        // (6) 정상
+    PrivateAccessError objA;         // (1) error: PrivateAccessError() is private
+    PrivateAccessError objB(100);    // (2) OK
+    objB.a = 10;                     // (3) error: a is private
+    objB.b = 20;                     // (4) OK
+    objB.f();                        // (5) error: f() is private
+    objB.g();                        // (6) OK
 }
 ```
 
@@ -395,14 +395,14 @@ class Circle {
     int radius;
 public:
     Circle(int r) { radius = r; }
-    double getArea() const { return 3.14 * radius * radius; }   // const 멤버 함수: 멤버를 바꾸지 않는다
-    void setRadius(int r) { radius = r; }                       // 멤버를 바꾸는 함수
+    double getArea() const { return 3.14 * radius * radius; }   // const member function: does not change members
+    void setRadius(int r) { radius = r; }                       // function that changes a member
 };
 
 int main() {
-    const Circle unit(1);           // const 객체
-    cout << unit.getArea() << endl; // const 멤버 함수는 호출할 수 있다
-    // unit.setRadius(2);           // 오류: const 객체에 비const 멤버 함수를 호출할 수 없다
+    const Circle unit(1);           // const object
+    cout << unit.getArea() << endl; // a const member function can be called
+    // unit.setRadius(2);           // error: a non-const member function cannot be called on a const object
     return 0;
 }
 ```
@@ -432,9 +432,9 @@ public:
 };
 
 struct Box {
-    char tag;        // 1바이트
-    int width;       // 4바이트
-    double height;   // 8바이트
+    char tag;        // 1 byte
+    int width;       // 4 bytes
+    double height;   // 8 bytes
 };
 
 int main() {
@@ -456,13 +456,13 @@ sizeof(Box)=16, offsets: tag=0 width=4 height=8
 `int` 멤버 하나만 가진 `Circle`의 크기는 `int`와 같은 4바이트이다. 생성자와 `getArea()`가 있어도 크기는 늘지 않는다. 배열의 두 원소 `arr[0]`, `arr[1]`의 주소 차이도 4바이트이므로, 객체들이 멤버 변수만큼의 공간을 차지하며 연속으로 놓인다.
 
 ```text
- Circle arr[2]                      코드 영역 (클래스에 하나)
+ Circle arr[2]                      code area (one per class)
 ┌──────────────┐                  ┌──────────────────────┐
 │ arr[0]       │                  │ Circle::Circle(int)  │
-│  radius = 1  │  4바이트          │ Circle::getArea()    │
+│  radius = 1  │  4 bytes         │ Circle::getArea()    │
 ├──────────────┤                  └──────────────────────┘
-│ arr[1]       │                    두 객체가 함께 사용
-│  radius = 1  │  4바이트
+│ arr[1]       │                    shared by both objects
+│  radius = 1  │  4 bytes
 └──────────────┘
 ```
 
@@ -483,14 +483,14 @@ class Circle {
 public:
     Circle(int r) : radius(r) { }
     bool isBigger(const Circle &other) const {
-        return radius > other.radius;              // 같은 클래스의 다른 객체의 private 멤버
+        return radius > other.radius;              // private member of another object of the same class
     }
 };
 
 int main() {
     Circle a(5), b(3);
     cout << boolalpha << a.isBigger(b) << endl;
-    // cout << a.radius << endl;                   // 오류: main()은 private 멤버에 접근할 수 없다
+    // cout << a.radius << endl;                   // error: main() cannot access a private member
     return 0;
 }
 ```
@@ -517,37 +517,37 @@ C의 구조체는 모든 멤버가 공개되어 있어, 구조체를 사용하�
 객체를 선언하면 모든 멤버 변수에 대한 메모리가 할당된다. **점 연산자** (`.`)로 public 멤버에 접근한다.
 
 ```cpp
-Circle c;               // 객체 생성: 메모리 할당
-c.setRadius(5);         // 점 연산자로 멤버 함수 호출
+Circle c;               // object created: memory allocated
+c.setRadius(5);         // call member function via dot operator
 double area = c.getArea();
 ```
 
 > **주의:** 클래스 외부에서 `private` 멤버에 직접 접근할 수 없다:
 > ```cpp
-> c.radius = 5;  // ❌ 컴파일 오류: radius는 private
+> c.radius = 5;  // [X] compile error: radius is private
 > ```
 > public setter를 사용하거나 생성자를 통해 값을 전달해야 한다.
 
 다음 프로그램은 `Circle` 객체 `donut`과 `pizza`를 생성하고, 점 연산자로 각 객체의 멤버 변수와 멤버 함수에 접근한다. 객체 사용법만 보이기 위해 `radius`를 `public`으로 두었으며, 실제로는 1.1절처럼 `private`으로 두는 것이 바람직하다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-class Circle {                       // Circle 선언부
+class Circle {                       // Circle declaration
 public:
     int radius;
     double getArea();
 };
 
-double Circle::getArea() {           // Circle 구현부
+double Circle::getArea() {           // Circle implementation
     return 3.14 * radius * radius;
 }
 
 int main() {
-    Circle donut;                    // 객체 donut 생성
-    donut.radius = 1;                // donut의 멤버 변수 접근
-    double area = donut.getArea();   // donut의 멤버 함수 호출
+    Circle donut;                    // create object donut
+    donut.radius = 1;                // access donut's member variable
+    double area = donut.getArea();   // call donut's member function
     cout << "donut 면적은 " << area << endl;
 
     Circle pizza;
@@ -557,7 +557,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 donut 면적은 3.14
 pizza 면적은 2826
 ```
@@ -567,7 +567,7 @@ pizza 면적은 2826
 객체 배열은 여러 개의 독립적인 인스턴스를 생성한다. 각 원소는 별개의 객체이다.
 
 ```cpp
-Circle circles[3];     // 3개의 Circle 객체, 각각 독립적인 radius 보유
+Circle circles[3];     // 3 Circle objects, each with its own radius
 
 circles[0].setRadius(1);
 circles[1].setRadius(2);
@@ -599,14 +599,14 @@ circles[2].setRadius(3);
 
 ```cpp
 class Circle {
-    int radius;    // 생성자를 정의하지 않음
+    int radius;    // no constructor defined
 public:
     double getArea() { return 3.14 * radius * radius; }
 };
 
 Circle c;
-cout << c.getArea();   // radius가 쓰레기 값 (예: -858993460) → 의미 없는 결과!
-                       // 컴파일과 실행은 되지만, 출력이 잘못됨.
+cout << c.getArea();   // radius is garbage (e.g., -858993460) → nonsensical result!
+                       // The program compiles and runs, but the output is wrong.
 ```
 
 생성자는 모든 객체가 **유효한 상태에서 시작**하는 것을 보장한다. 초기화 함수를 따로 호출해야 한다는 것을 프로그래머가 기억할 필요 없이, 초기화가 자동으로 이루어진다.
@@ -615,10 +615,10 @@ cout << c.getArea();   // radius가 쓰레기 값 (예: -858993460) → 의미 �
 class Circle {
     int radius;
 public:
-    Circle() {              // 기본 생성자 (매개변수 없음)
+    Circle() {              // default constructor (no parameters)
         radius = 1;
     }
-    Circle(int r) {         // 매개변수가 있는 생성자
+    Circle(int r) {         // parameterized constructor
         radius = r;
     }
     double getArea() {
@@ -626,8 +626,8 @@ public:
     }
 };
 
-Circle a;        // Circle() 호출 → radius = 1
-Circle b(10);    // Circle(int) 호출 → radius = 10
+Circle a;        // calls Circle() → radius = 1
+Circle b(10);    // calls Circle(int) → radius = 10
 ```
 
 ### 4.2 생성자 중복
@@ -652,21 +652,21 @@ Point p3(3, 7);   // (3, 7)
 
 여러 생성자에 같은 초기화 코드가 중복되면, 객체 초기화를 전담하는 **타겟 생성자(target constructor)** 하나를 두고 다른 생성자가 이를 호출하게 하여 코드를 간소화할 수 있다. 타겟 생성자를 호출하여 객체 초기화를 맡기는 생성자를 **위임 생성자(delegating constructor)** 라 한다(C++11). 위임 생성자는 생성자 서두의 콜론(`:`) 뒤에 타겟 생성자를 호출한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Circle {
 public:
     int radius;
-    Circle();                        // 위임 생성자
-    Circle(int r);                   // 타겟 생성자
+    Circle();                        // delegating constructor
+    Circle(int r);                   // target constructor
     double getArea();
 };
 
-Circle::Circle() : Circle(1) { }     // 타겟 생성자 Circle(int r)를 호출하며 r에 1 전달
+Circle::Circle() : Circle(1) { }     // calls the target constructor Circle(int r) with r = 1
 
-Circle::Circle(int r) {              // 객체 초기화를 전담
+Circle::Circle(int r) {              // takes charge of object initialization
     radius = r;
     cout << "반지름 " << radius << " 원 생성" << endl;
 }
@@ -676,17 +676,17 @@ double Circle::getArea() {
 }
 
 int main() {
-    Circle donut;                    // 매개변수 없는 생성자 호출
+    Circle donut;                    // calls the constructor with no parameters
     double area = donut.getArea();
     cout << "donut 면적은 " << area << endl;
 
-    Circle pizza(30);                // 매개변수 있는 생성자 호출
+    Circle pizza(30);                // calls the constructor with a parameter
     area = pizza.getArea();
     cout << "pizza 면적은 " << area << endl;
 }
 ```
 
-```text
+```text wide-ok
 반지름 1 원 생성
 donut 면적은 3.14
 반지름 30 원 생성
@@ -709,15 +709,15 @@ Point::Point(int a, int b) { x = a; y = b; }
 **(2) 생성자 서두의 멤버 초기화 리스트(member initializer list):**
 
 ```cpp
-Point::Point() : x(0), y(0) { }              // 멤버 변수 x, y를 0으로 초기화
-Point::Point(int a, int b) : x(a), y(b) { }  // x는 a로, y는 b로 초기화
+Point::Point() : x(0), y(0) { }              // initialize members x and y to 0
+Point::Point(int a, int b) : x(a), y(b) { }  // initialize x to a and y to b
 ```
 
 **(3) 클래스 선언부에서 직접 초기화 (C++11):**
 
 ```cpp
 class Point {
-    int x = 0, y = 0;                // 클래스 선언부에서 x, y를 0으로 직접 초기화
+    int x = 0, y = 0;                // initialize x and y to 0 directly in the declaration
 public:
     // ...
 };
@@ -739,9 +739,9 @@ public:
     void show() { cout << "(" << x << ", " << y << ")" << endl; }
 };
 
-Point::Point() : Point(0, 0) { }     // 위임 생성자
-Point::Point(int a, int b)           // 타겟 생성자
-    : x(a), y(b) { }                 // 멤버 초기화 리스트
+Point::Point() : Point(0, 0) { }     // delegating constructor
+Point::Point(int a, int b)           // target constructor
+    : x(a), y(b) { }                 // member initializer list
 
 int main() {
     Point origin;
@@ -768,11 +768,11 @@ int main() {
 class Box {
     int size;
 public:
-    Box(int s) { size = s; }   // 매개변수가 있는 생성자만 정의
+    Box(int s) { size = s; }   // only parameterized constructor
 };
 
-Box a;       // ❌ 컴파일 오류: 기본 생성자 없음!
-Box b(10);   // ✅ 정상
+Box a;       // [X] compile error: no default constructor!
+Box b(10);   // [O] OK
 ```
 
 > **핵심:** `Box(int s)`를 정의했지만 `Box()`도 필요하다면, 반드시 둘 다 작성해야 한다.
@@ -795,7 +795,7 @@ public:
         data = new int[size];
     }
     ~MyArray() {
-        delete[] data;    // 정리: 힙 메모리 해제
+        delete[] data;    // cleanup: free heap memory
     }
 };
 ```
@@ -808,9 +808,9 @@ public:
 
 ```cpp
 void func() {
-    Circle a(1);     // 1번째 생성
-    Circle b(2);     // 2번째 생성
-}                    // b 먼저 소멸, 그 다음 a 소멸
+    Circle a(1);     // 1st constructed
+    Circle b(2);     // 2nd constructed
+}                    // b destroyed first, then a
 ```
 
 ```mermaid
@@ -831,7 +831,7 @@ graph LR
 - **전역 객체:** 함수 바깥에 선언된 객체이다. `main()`이 시작되기 전에 프로그램에 선언된 순서대로 생성되고, 프로그램이 종료할 때 생성된 순서의 역순으로 소멸된다. 순서가 보장되는 것은 한 소스 파일 안에서이며, 여러 소스 파일에 걸친 전역 객체의 생성 순서는 정해져 있지 않다.
 - **동적 객체:** `new`로 생성한 객체는 `new`가 실행되는 순간 생성되고 `delete`가 실행될 때 소멸된다(4장).
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -848,22 +848,22 @@ public:
     }
 };
 
-Circle globalDonut(1000);            // 전역 객체
+Circle globalDonut(1000);            // global objects
 Circle globalPizza(2000);
 
 void f() {
-    Circle fDonut(100);              // f()의 지역 객체
+    Circle fDonut(100);              // local objects of f()
     Circle fPizza(200);
 }
 
 int main() {
-    Circle mainDonut;                // main()의 지역 객체
+    Circle mainDonut;                // local objects of main()
     Circle mainPizza(30);
     f();
 }
 ```
 
-```text
+```text wide-ok
 반지름 1000 원 생성
 반지름 2000 원 생성
 반지름 1 원 생성
@@ -879,12 +879,12 @@ int main() {
 ```
 
 ```text
-프로그램 로딩    globalDonut 생성 → globalPizza 생성
-main() 시작      mainDonut 생성 → mainPizza 생성
-f() 실행         fDonut 생성 → fPizza 생성
-f() 종료         fPizza 소멸 → fDonut 소멸
-main() 종료      mainPizza 소멸 → mainDonut 소멸
-프로그램 종료    globalPizza 소멸 → globalDonut 소멸
+Program loaded    globalDonut created → globalPizza created
+main() starts     mainDonut created → mainPizza created
+f() runs          fDonut created → fPizza created
+f() ends          fPizza destroyed → fDonut destroyed
+main() ends       mainPizza destroyed → mainDonut destroyed
+Program ends      globalPizza destroyed → globalDonut destroyed
 ```
 
 *그림 4. 전역 객체와 지역 객체의 생성과 소멸 과정*
@@ -898,10 +898,10 @@ main() 종료      mainPizza 소멸 → mainDonut 소멸
 using namespace std;
 
 class Square {
-    int area;                     // 먼저 선언됨: 먼저 초기화된다
+    int area;                     // declared first: initialized first
     int side;
 public:
-    Square(int s) : side(s), area(side * side) { }   // 잘못: area를 초기화할 때 side는 아직 초기화 전
+    Square(int s) : side(s), area(side * side) { }   // wrong: side is not yet initialized when area is
     void show() { cout << "side=" << side << " area=" << area << endl; }
 };
 
@@ -925,7 +925,7 @@ order.cpp:8:35: warning: field 'side' is uninitialized when used here [-Wuniniti
 
 4.7절의 지역 객체와 전역 객체에 더해, 함수 안의 static 지역 객체와 `new`로 만드는 동적 객체까지 한 프로그램에 모으면 생성과 소멸의 시점을 한눈에 비교할 수 있다. `Tracer`는 생성자와 소멸자에서 자기 이름을 출력한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -937,28 +937,28 @@ public:
     ~Tracer() { cout << "  소멸 " << name << endl; }
 };
 
-Tracer g("전역");                       // 전역 객체: main() 전에 생성
+Tracer g("전역");                       // global object: created before main()
 
 void f() {
-    static Tracer s("static 지역");      // 처음 호출될 때 한 번만 생성
-    Tracer local("f의 지역");             // 호출될 때마다 생성, 리턴할 때 소멸
+    static Tracer s("static 지역");      // created only once, on the first call
+    Tracer local("f의 지역");             // created on every call, destroyed on return
 }
 
 int main() {
     cout << "main 시작" << endl;
     f();
     f();
-    Tracer *p = new Tracer("동적");      // new가 실행될 때 생성
+    Tracer *p = new Tracer("동적");      // created when new runs
     {
         Tracer block("블록 지역");
-    }                                    // 블록이 끝날 때 소멸
-    delete p;                            // delete가 실행될 때 소멸
+    }                                    // destroyed when the block ends
+    delete p;                            // destroyed when delete runs
     cout << "main 끝" << endl;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
   생성 전역
 main 시작
   생성 static 지역
@@ -1011,14 +1011,14 @@ main 끝
 
 캡슐화(1.1절)의 실제 효과는 객체가 언제나 올바른 상태에 있도록 보장할 수 있다는 데 있다. 객체가 살아 있는 동안 항상 참이어야 하는 조건을 **불변 조건(invariant)** 이라고 한다. 반지름이 1 이상이어야 한다는 `Circle`의 조건은 멤버 변수를 `private`으로 두고, 값을 바꾸는 모든 통로(생성자와 `setRadius()`)에서 같은 검사를 하면 지킬 수 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class Circle {
-    int radius;                                  // 불변 조건: radius는 언제나 1 이상
+    int radius;                                  // invariant: radius is always at least 1
 public:
-    Circle(int r) { setRadius(r); }              // 생성자도 같은 검사를 거친다
+    Circle(int r) { setRadius(r); }              // the constructor goes through the same check
     void setRadius(int r) {
         if (r < 1) {
             cout << "  잘못된 반지름 " << r << ", 1로 바꿈" << endl;
@@ -1037,7 +1037,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
   잘못된 반지름 -3, 1로 바꿈
   잘못된 반지름 0, 1로 바꿈
 1 1
@@ -1063,8 +1063,8 @@ int odd(int x) {
 
 int main() {
     int sum = 0;
-    for (int i = 1; i <= 10000; i++) {   // 1에서 10000까지의 홀수의 합 계산
-        if (odd(i))                      // odd()가 10000번 호출됨
+    for (int i = 1; i <= 10000; i++) {   // sum of the odd numbers from 1 to 10000
+        if (odd(i))                      // odd() is called 10000 times
             sum += i;
     }
     cout << sum;
@@ -1095,7 +1095,7 @@ inline int square(int n) {
 class Circle {
     int radius;
 public:
-    // 암시적 인라인: 클래스 내부에서 정의
+    // implicitly inline: defined inside the class
     double getArea() { return 3.14 * radius * radius; }
 };
 ```
@@ -1121,14 +1121,14 @@ C++에서 `struct`는 상속, 멤버, 접근 지정 등 모든 면에서 `class`
 
 ```cpp
 struct Point {
-    int x, y;        // 기본적으로 public
+    int x, y;        // public by default
     void print() {
         cout << x << ", " << y << endl;
     }
 };
 
 Point p;
-p.x = 3;            // ✅ 정상: 기본이 public
+p.x = 3;            // [O] OK: public by default
 ```
 
 > **참고:** **관례.** 대부분 public 멤버를 가진 단순 데이터 구조에는 `struct`를, 캡슐화와 접근 제어가 중요한 경우에는 `class`를 사용한다.
@@ -1137,15 +1137,15 @@ C++가 구조체를 수용한 이유는 C 언어와의 호환성 때문이다. C
 
 다음은 `Circle` 클래스를 C++ 구조체로 다시 작성한 예이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
-struct StructCircle {                // C++ 구조체 선언
+struct StructCircle {                // C++ struct declaration
 private:
     int radius;
 public:
-    StructCircle(int r) { radius = r; }   // 구조체의 생성자
+    StructCircle(int r) { radius = r; }   // constructor of the struct
     double getArea();
 };
 
@@ -1154,12 +1154,12 @@ double StructCircle::getArea() {
 }
 
 int main() {
-    StructCircle waffle(3);          // struct 키워드 없이 객체 생성
+    StructCircle waffle(3);          // create an object without the struct keyword
     cout << "면적은 " << waffle.getArea();
 }
 ```
 
-```text
+```text wide-ok
 면적은 28.26
 ```
 
@@ -1238,7 +1238,7 @@ flowchart LR
 #ifndef ADDER_H
 #define ADDER_H
 
-class Adder {                        // 덧셈 모듈 클래스
+class Adder {                        // addition module class
     int op1, op2;
 public:
     Adder(int a, int b);
@@ -1251,7 +1251,7 @@ public:
 #ifndef CALCULATOR_H
 #define CALCULATOR_H
 
-class Calculator {                   // 계산기 클래스
+class Calculator {                   // calculator class
 public:
     void run();
 };
@@ -1259,7 +1259,7 @@ public:
 #endif
 ```
 
-```cpp
+```cpp wide-ok
 // ===== Adder.cpp =====
 #include "Adder.h"
 
@@ -1281,21 +1281,21 @@ using namespace std;
 void Calculator::run() {
     cout << "두 개의 수를 입력하세요>>";
     int a, b;
-    cin >> a >> b;                   // 정수 두 개 입력
-    Adder adder(a, b);               // 덧셈기 생성
-    cout << adder.process();         // 덧셈 계산
+    cin >> a >> b;                   // read two integers
+    Adder adder(a, b);               // create the adder
+    cout << adder.process();         // compute the sum
 }
 
 // ===== main.cpp =====
 #include "Calculator.h"
 
 int main() {
-    Calculator calc;                 // calc 객체 생성
-    calc.run();                      // 계산기 시작
+    Calculator calc;                 // create the calc object
+    calc.run();                      // start the calculator
 }
 ```
 
-```text
+```text wide-ok
 두 개의 수를 입력하세요>>5 -20
 -15
 ```
@@ -1314,7 +1314,7 @@ public:
     Circle(int r);
     int getRadius();
 };
-int Circle::getRadius() { return radius; }   // 헤더 안, 클래스 밖의 정의
+int Circle::getRadius() { return radius; }   // definition in the header, outside the class
 #endif
 ```
 
@@ -1349,7 +1349,7 @@ public:
         radius = 1;
     }
     Circle(int r) {
-        radius = (r > 0) ? r : 1;    // 검증: 양수가 아니면 거부
+        radius = (r > 0) ? r : 1;    // validate: reject non-positive values
     }
     int getRadius() {
         return radius;
@@ -1364,9 +1364,9 @@ public:
 };
 
 int main() {
-    Circle c1;          // 기본 생성자 → radius = 1
-    Circle c2(5);       // 매개변수 생성자 → radius = 5
-    Circle c3(-3);      // 잘못된 값 → 생성자가 radius = 1로 설정
+    Circle c1;          // default constructor → radius = 1
+    Circle c2(5);       // parameterized constructor → radius = 5
+    Circle c3(-3);      // invalid value → constructor sets radius = 1
 
     cout << "c1: radius=" << c1.getRadius() << ", area=" << c1.getArea() << endl;
     cout << "c2: radius=" << c2.getRadius() << ", area=" << c2.getArea() << endl;
@@ -1457,16 +1457,16 @@ public:
         height = h;
     }
 
-    // 클래스 내부에서 정의 (암시적 인라인)
+    // Defined INSIDE the class (implicitly inline)
     int getWidth() { return width; }
     int getHeight() { return height; }
 
-    // 여기서는 선언만: 정의는 아래에서
+    // Only DECLARED here: defined outside below
     int getArea();
     void print();
 };
 
-// 클래스 외부에서 범위 지정 연산자 ::를 사용하여 정의
+// Defined OUTSIDE the class using scope resolution operator ::
 int Rectangle::getArea() {
     return width * height;
 }
@@ -1510,7 +1510,7 @@ class Circle {
     int radius;
 public:
     double getArea() { return 3.14 * radius * radius; }
-}           // 잘못됨: 세미콜론 누락
+}           // WRONG: missing semicolon
 
 int main() { ... }
 ```
@@ -1522,22 +1522,22 @@ class Circle {
     int radius;
 public:
     double getArea() { return 3.14 * radius * radius; }
-};          // 올바름
+};          // CORRECT
 ```
 
 ### 9.2 클래스 외부에서 private 멤버에 접근
 
 ```cpp
 Circle c;
-c.radius = 5;   // 잘못됨: 컴파일 오류, radius는 private
+c.radius = 5;   // WRONG: compile error, radius is private
 ```
 
 **해결:** public setter를 사용하거나 생성자를 통해 값을 전달한다.
 
 ```cpp
-Circle c(5);           // 생성자로 전달
-// 또는
-c.setRadius(5);        // public setter로 전달
+Circle c(5);           // pass via constructor
+// or
+c.setRadius(5);        // pass via public setter
 ```
 
 ### 9.3 다른 생성자를 정의한 후 기본 생성자가 사라짐
@@ -1551,7 +1551,7 @@ public:
     Box(int s) { size = s; }
 };
 
-Box b;       // 잘못됨: 컴파일 오류, 기본 생성자 없음
+Box b;       // WRONG: compile error, no default constructor
 ```
 
 **해결:** 기본 생성자가 필요하면 직접 정의한다.
@@ -1560,11 +1560,11 @@ Box b;       // 잘못됨: 컴파일 오류, 기본 생성자 없음
 class Box {
     int size;
 public:
-    Box() { size = 0; }           // 이제 작동함
+    Box() { size = 0; }           // now this works
     Box(int s) { size = s; }
 };
 
-Box b;       // OK: Box() 호출
+Box b;       // OK: calls Box()
 ```
 
 ### 9.4 생성자를 일반 함수처럼 호출
@@ -1573,15 +1573,15 @@ Box b;       // OK: Box() 호출
 
 ```cpp
 Circle c;
-c.Circle(5);    // 잘못됨: 생성자를 이렇게 호출할 수 없음
+c.Circle(5);    // WRONG: you cannot call a constructor like this
 ```
 
 **해결:** 생성 시 초기화하거나, setter로 나중에 값을 변경한다.
 
 ```cpp
-Circle c(5);         // 올바름: 생성 시 생성자 호출
-// 나중에:
-c.setRadius(10);     // 올바름: setter로 수정
+Circle c(5);         // CORRECT: constructor called at creation
+// or later:
+c.setRadius(10);     // CORRECT: use a setter to modify
 ```
 
 ### 9.5 클래스 정의와 객체 생성을 혼동
@@ -1594,16 +1594,16 @@ class Circle {
 public:
     Circle(int r) { radius = r; }
 };
-// 아직 Circle 객체가 존재하지 않음!
+// No Circle object exists yet!
 
-Circle c(5);    // 이제서야 객체가 생성되고 메모리가 할당됨
+Circle c(5);    // NOW an object is created and memory is allocated
 ```
 
 ### 9.6 클래스 밖에서 멤버 함수를 정의할 때 클래스 이름을 빠뜨림
 
 ```cpp
 class Circle { int radius; public: double getArea(); };
-double getArea() { return 3.14 * radius * radius; }   // 잘못: Circle::이 없음
+double getArea() { return 3.14 * radius * radius; }   // wrong: Circle:: is missing
 ```
 
 ```text

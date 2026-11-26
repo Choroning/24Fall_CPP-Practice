@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 기본 클래스를 `public`으로 상속받아 멤버를 추가한 파생 클래스를 작성할 수 있다
@@ -52,7 +52,7 @@
 
 **문제:** 다음 `Circle` 클래스를 `public`으로 상속받아, `private` 멤버 변수 `name`(`string`)과 생성자, `show()`를 가진 `NamedCircle` 클래스를 작성한다. `main()`은 실행 예시처럼 출력한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -75,7 +75,7 @@ public:
 class NamedCircle : public Circle {
     string name;
 public:
-    NamedCircle(int radius, string name) : Circle(radius) {   // 기본 클래스 생성자 선택
+    NamedCircle(int radius, string name) : Circle(radius) {   // Select the base class constructor
         this->name = name;
     }
     void show() {
@@ -84,12 +84,12 @@ public:
 };
 
 int main() {
-    NamedCircle waffle(3, "waffle");    // 반지름이 3이고 이름이 waffle인 원
+    NamedCircle waffle(3, "waffle");    // A circle with radius 3 named waffle
     waffle.show();
 }
 ```
 
-```text
+```text wide-ok
 반지름이 3인 waffle
 ```
 
@@ -104,7 +104,7 @@ int main() {
 
 **문제:** 다음 `Point` 클래스를 `public`으로 상속받아, `private` 멤버 변수 `color`(`string`)와 생성자, `show()`, `setPoint()`, `setColor()`를 가진 `ColorPoint` 클래스를 작성한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -131,7 +131,7 @@ public:
     ColorPoint(int x, int y, string color) : Point(x, y) {
         this->color = color;
     }
-    void setPoint(int x, int y) { move(x, y); }       // protected 멤버는 파생 클래스에서 호출 가능
+    void setPoint(int x, int y) { move(x, y); }       // A protected member can be called from a derived class
     void setColor(string color) { this->color = color; }
     void show() {
         cout << color << "색으로 (" << getX() << "," << getY() << ")에 위치한 점입니다." << endl;
@@ -146,7 +146,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 BLUE색으로 (10,20)에 위치한 점입니다.
 ```
 
@@ -161,19 +161,19 @@ BLUE색으로 (10,20)에 위치한 점입니다.
 
 **문제:** 정수 배열을 관리하는 `BaseArray`를 상속받아 큐로 동작하는 `MyQueue` 클래스를 작성한다. `MyQueue`는 다음 `main()`처럼 쓰인다.
 
-```cpp
+```cpp wide-ok
 int main() {
     MyQueue mQ(100);
     int n;
     cout << "큐에 삽입할 5개의 정수를 입력하라>> ";
     for (int i = 0; i < 5; i++) {
         cin >> n;
-        mQ.enqueue(n);                  // 큐에 삽입
+        mQ.enqueue(n);                  // Insert into the queue
     }
     cout << "큐의 용량:" << mQ.capacity() << ", 큐의 크기:" << mQ.length() << endl;
     cout << "큐의 원소를 순서대로 제거하여 출력한다>> ";
     while (mQ.length() != 0) {
-        cout << mQ.dequeue() << ' ';    // 큐에서 제거하여 출력
+        cout << mQ.dequeue() << ' ';    // Remove from the queue and print
     }
     cout << endl << "큐의 현재 크기 : " << mQ.length() << endl;
 }
@@ -212,7 +212,7 @@ enqueue(11)   [ ][6][8][11]   front = 1, size = 3
 `dequeue()`로 비워진 0번 자리는 `rear`가 배열 끝에 이르면 더 이상 쓰이지 않는다. 크기가 3인데도 다음 `enqueue()`를 할 자리가 없어지므로, 넣고 빼기를 반복하면 큐를 계속 쓸 수 없다. 이를 해결하는 것이 배열의 끝 다음을 처음으로 이어 붙여 생각하는 **원형 큐(circular queue)** 이다. 다음 빈 자리의 인덱스는 `(front + size) % capacity`로 구하고, 꺼낸 뒤에는 `front = (front + 1) % capacity`로 앞을 옮긴다.
 
 ```text
-enqueue(13)   [13][6][8][11]  front = 1, size = 4    (1 + 3) % 4 = 0번 자리
+enqueue(13)   [13][6][8][11]  front = 1, size = 4    slot (1 + 3) % 4 = 0
 ```
 
 ### 4.3 MyQueue의 구현
@@ -224,8 +224,8 @@ enqueue(13)   [13][6][8][11]  front = 1, size = 4    (1 + 3) % 4 = 0번 자리
 using namespace std;
 
 class BaseArray {
-    int capacity;                       // 배열의 크기
-    int* mem;                           // 정수 배열의 메모리
+    int capacity;                       // Size of the array
+    int* mem;                           // Memory of the integer array
 protected:
     BaseArray(int capacity = 100) {
         this->capacity = capacity;
@@ -238,8 +238,8 @@ protected:
 };
 
 class MyQueue : public BaseArray {
-    int front;                          // 다음에 꺼낼 원소의 인덱스
-    int size;                           // 현재 원소의 개수
+    int front;                          // Index of the next element to remove
+    int size;                           // Current number of elements
 public:
     MyQueue(int capacity) : BaseArray(capacity) {
         front = 0;
@@ -250,7 +250,7 @@ public:
             cout << "queue full" << endl;
             return;
         }
-        int rear = (front + size) % getCapacity();   // 원형으로 다음 빈 자리
+        int rear = (front + size) % getCapacity();   // Next free slot, circularly
         put(rear, n);
         size++;
     }
@@ -260,7 +260,7 @@ public:
             return -1;
         }
         int n = get(front);
-        front = (front + 1) % getCapacity();         // 원형으로 앞을 한 칸 이동
+        front = (front + 1) % getCapacity();         // Move the front by one, circularly
         size--;
         return n;
     }
@@ -271,7 +271,7 @@ public:
 
 `main()`에 정수 1, 3, -5, 7, 9를 입력한 실행 결과는 다음과 같다.
 
-```text
+```text wide-ok
 큐에 삽입할 5개의 정수를 입력하라>> 1 3 -5 7 9
 큐의 용량:100, 큐의 크기:5
 큐의 원소를 순서대로 제거하여 출력한다>> 1 3 -5 7 9 

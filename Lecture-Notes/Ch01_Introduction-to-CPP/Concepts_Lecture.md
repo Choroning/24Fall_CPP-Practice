@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 1
 
@@ -506,7 +506,7 @@ int main() {
 
 C++20 introduced **modules**, a modern replacement for the traditional `#include` and header-file model. Modules eliminate many long-standing problems with headers: redundant parsing, macro leakage, and fragile include order dependencies.
 
-```cpp
+```cpp wide-ok
 // Traditional approach (headers)
 #include <iostream>
 

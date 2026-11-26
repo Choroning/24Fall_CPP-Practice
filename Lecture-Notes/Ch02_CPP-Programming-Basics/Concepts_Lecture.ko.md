@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -69,13 +69,13 @@
 
 ```cpp
 // hello.cpp
-#include <iostream>       // C++ 입출력 스트림 라이브러리
-using namespace std;      // std 네임스페이스 사용
+#include <iostream>       // C++ I/O stream library
+using namespace std;      // use the std namespace
 
-int main()                // 진입점 함수
+int main()                // entry point function
 {
-    cout << "Hello" << endl;   // 콘솔에 출력
-    return 0;             // OS에 종료 코드 반환
+    cout << "Hello" << endl;   // output to console
+    return 0;             // exit code to OS
 }
 ```
 
@@ -116,12 +116,12 @@ graph TD
 *표 2. C++ 주석의 종류*
 
 ```cpp
-/* 이것은 블록 주석이다.
-   여러 줄에 걸칠 수 있다. */
+/* This is a block comment.
+   It can span multiple lines. */
 
-// 이것은 줄 주석이다.
+// This is a line comment.
 
-int x = 10;  // 코드 뒤에 붙이는 인라인 주석
+int x = 10;  // inline comment after code
 ```
 
 > **주의:** 블록 주석은 **중첩할 수 없다**. `/* 외부 /* 내부 */ 아직 안쪽? */`는 컴파일 오류를 일으킨다. `*/`가 첫 번째 매칭에서 주석을 닫기 때문이다.
@@ -139,9 +139,9 @@ int x = 10;  // 코드 뒤에 붙이는 인라인 주석
 *표 3. `main` 함수의 형태와 표준 여부*
 
 ```cpp
-int main()        // 표준 형태
+int main()        // standard form
 {
-    return 0;     // 0 = 성공
+    return 0;     // 0 = success
 }
 ```
 
@@ -185,21 +185,21 @@ int main() {
 
 **체이닝:** 하나의 문장에서 여러 `<<` 연산자를 연결할 수 있다.
 
-```cpp
+```cpp wide-ok
 int age = 20;
 double gpa = 3.8;
 
 cout << "나이: " << age << ", 학점: " << gpa << endl;
-// 출력: 나이: 20, 학점: 3.8
+// Output: Age: 20, GPA: 3.8
 ```
 
 C의 `printf`와 달리, `cout`은 출력할 데이터의 **타입을 자동으로 인식**한다. `%d`나 `%f` 같은 형식 지정자가 필요 없다.
 
-```cpp
-// C 스타일: 형식을 지정해야 함
+```cpp wide-ok
+// C style: must specify format
 printf("나이: %d, 학점: %.1f\n", age, gpa);
 
-// C++ 스타일: 타입이 자동 인식됨
+// C++ style: type detected automatically
 cout << "나이: " << age << ", 학점: " << gpa << endl;
 ```
 
@@ -211,7 +211,7 @@ cout << "나이: " << age << ", 학점: " << gpa << endl;
 
 C++20에서는 Python 스타일의 문자열 포맷팅을 제공하는 `std::format`이 도입되었다. `cout`의 타입 안전성과 서식 문자열의 가독성을 결합한다.
 
-```cpp
+```cpp wide-ok
 #include <format>
 #include <iostream>
 using namespace std;
@@ -219,24 +219,24 @@ using namespace std;
 int age = 20;
 double gpa = 3.8;
 
-// C++20: std::format은 서식이 적용된 문자열을 반환
+// C++20: std::format returns a formatted string
 cout << format("나이: {}, 학점: {:.1f}", age, gpa) << endl;
-// 출력: 나이: 20, 학점: 3.8
+// Output: Age: 20, GPA: 3.8
 ```
 
 > **참고:** **C++23.** 이 기능은 C++23 이상이 필요하다.
 
 C++23에서는 `cout` 없이 직접 출력하는 `std::print`가 추가되었다.
 
-```cpp
+```cpp wide-ok
 #include <print>
 
 int age = 20;
 double gpa = 3.8;
 
-// C++23: std::print, 서식 구문으로 직접 출력
+// C++23: std::print, direct output with format syntax
 std::print("나이: {}, 학점: {:.1f}\n", age, gpa);
-// 출력: 나이: 20, 학점: 3.8
+// Output: Age: 20, GPA: 3.8
 ```
 
 | 방식 | 표준 | 헤더 | 타입 안전 | 서식 제어 |
@@ -260,9 +260,9 @@ std::print("나이: {}, 학점: {:.1f}\n", age, gpa);
 *표 6. `endl`과 `'\n'`의 차이*
 
 ```cpp
-cout << "Line 1" << endl;   // 줄바꿈 + 버퍼 비움
-cout << "Line 2" << '\n';   // 줄바꿈만 (버퍼 비우지 않음)
-cout << "Line 3\n";         // 위와 동일 (문자열 리터럴 안의 줄바꿈)
+cout << "Line 1" << endl;   // newline + flush
+cout << "Line 2" << '\n';   // newline only (no flush)
+cout << "Line 3\n";         // same as above (newline in string literal)
 ```
 
 **버퍼 비움(flush)** 이란 출력 버퍼에 있는 데이터를 즉시 화면에 쓰는 것이다. 비우지 않으면 데이터가 버퍼가 가득 차거나 프로그램이 종료될 때까지 버퍼에 남아 있을 수 있다. `endl`처럼 스트림에 작용하여 동작을 바꾸는 것을 **조작자(manipulator)** 라 한다.
@@ -287,16 +287,16 @@ cout << "Line 3\n";         // 위와 동일 (문자열 리터럴 안의 줄바�
 
 ```cpp
 int a = 5, b = 3;
-cout << a + b << endl;         // 출력: 8
-cout << (a > b) << endl;       // 출력: 1 (true)
+cout << a + b << endl;         // Output: 8
+cout << (a > b) << endl;       // Output: 1 (true)
 ```
 
 다음 프로그램은 여러 타입의 값, 식, 함수의 리턴값을 한 번에 출력한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 
-double area(int r) {           // 반지름이 r인 원의 면적을 반환
+double area(int r) {           // return the area of a circle with radius r
     return 3.14 * r * r;
 }
 
@@ -305,11 +305,11 @@ int main() {
     char c = '#';
     std::cout << c << 5.5 << '-' << n << "hello" << true << std::endl;
     std::cout << "n + 5 = " << n + 5 << '\n';
-    std::cout << "면적은 " << area(n);   // 함수 area()의 반환값 출력
+    std::cout << "면적은 " << area(n);   // print the return value of area()
 }
 ```
 
-```text
+```text wide-ok
 #5.5-3hello1
 n + 5 = 8
 면적은 28.26
@@ -320,8 +320,8 @@ n + 5 = 8
 **연산자 우선순위 문제:** `<<` 연산자는 비교 연산자(`>`, `<`, `>=`, `<=`)보다 **우선순위가 높다**.
 
 ```cpp
-cout << 5 > 3;            // 오류: (cout << 5) > 3 으로 해석됨
-cout << (5 > 3) << endl;  // 정상, 출력: 1
+cout << 5 > 3;            // ERROR: parsed as (cout << 5) > 3
+cout << (5 > 3) << endl;  // OK, Output: 1
 ```
 
 `cout << 5 > 3`은 `(cout << 5) > 3`으로 해석되어, `ostream` 객체를 `3`과 비교하려 하므로 타입 오류가 발생한다.
@@ -341,8 +341,8 @@ using namespace std;
 int main() {
     bool isAdult = true;
     bool isEmpty = false;
-    bool fromInt = 7;                 // 0이 아닌 정수는 true로 바뀐다
-    int fromBool = true + true;       // true는 1, false는 0으로 바뀐다
+    bool fromInt = 7;                 // a nonzero integer becomes true
+    int fromBool = true + true;       // true becomes 1 and false becomes 0
     cout << isAdult << ' ' << isEmpty << ' ' << fromInt << ' ' << fromBool << endl;
     cout << boolalpha << isAdult << ' ' << (3 > 5) << endl;
     cout << "sizeof(bool)=" << sizeof(bool) << endl;
@@ -372,14 +372,14 @@ C 언어에는 처음에 불(Boolean) 타입이 없어 `int`의 0과 0이 아닌
 using namespace std;
 
 int main() {
-    ostream &r = (cout << "A");      // cout << "A"의 결과는 cout 자신이다
-    r << "B" << endl;                 // r은 cout의 다른 이름
+    ostream &r = (cout << "A");      // the result of cout << "A" is cout itself
+    r << "B" << endl;                 // r is another name for cout
 
-    cout << 'A' + 1 << endl;          // char와 int의 덧셈: 결과는 int
-    cout << char('A' + 1) << endl;    // char로 바꾸어 출력
+    cout << 'A' + 1 << endl;          // adding a char and an int gives an int
+    cout << char('A' + 1) << endl;    // converted to char and printed
 
     const char *s = "Hi";
-    cout << s << ' ' << *s << endl;   // char 포인터는 문자열을, *s는 첫 문자를 출력
+    cout << s << ' ' << *s << endl;   // a char pointer prints the string, *s the first character
     return 0;
 }
 ```
@@ -407,7 +407,7 @@ printf의 형식 지정자는 프로그래머가 타입을 알려 주는 방식�
 
 `cin`은 표준 입력(키보드)에 연결된 `istream` 타입의 미리 정의된 객체이다. `>>` 연산자는 입력 스트림에서 데이터를 추출하는 **스트림 추출 연산자**이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -438,16 +438,16 @@ int main() {
 
 **체이닝:** 여러 `>>` 연산자를 연결할 수 있다.
 
-```cpp
+```cpp wide-ok
 int a, b;
 cout << "두 수를 입력하세요: ";
-cin >> a >> b;    // 공백으로 구분된 두 정수를 읽음
+cin >> a >> b;    // reads two integers separated by whitespace
 cout << "합: " << a + b << endl;
 ```
 
-```text
-입력:  10 20
-출력: 합: 30
+```text wide-ok
+Input:  10 20
+Output: 합: 30
 ```
 
 > **핵심:** `cin >> a >> b;`는 공백, 탭, 줄바꿈으로 구분된 두 개의 토큰을 입력에서 읽는다. 첫 번째 토큰은 `a`에, 두 번째는 `b`에 저장된다.
@@ -458,7 +458,7 @@ cout << "합: " << a + b << endl;
 
 `>>` 연산자는 다음 공백까지만 읽으므로, 공백이 포함된 문자열을 읽기에는 적합하지 않다. `getline` 함수는 공백을 포함한 **한 줄 전체**를 `string` 객체에 읽는다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -472,9 +472,9 @@ int main() {
 }
 ```
 
-```text
-입력:  홍길동
-출력: 안녕하세요, 홍길동!
+```text wide-ok
+Input:  홍길동
+Output: 안녕하세요, 홍길동!
 ```
 
 **`>>`와 `getline` 혼용의 함정:**
@@ -483,17 +483,17 @@ int main() {
 
 **해결 방법:** `getline`을 호출하기 전에 `cin.ignore()`를 사용하여 남은 줄바꿈을 버린다.
 
-```cpp
+```cpp wide-ok
 int age;
 string name;
 
 cout << "나이를 입력하세요: ";
-cin >> age;                    // 숫자를 읽고, '\n'은 버퍼에 남음
+cin >> age;                    // reads the number, leaves '\n' in buffer
 
-cin.ignore();                  // 남은 '\n'을 버림
+cin.ignore();                  // discard the leftover '\n'
 
 cout << "이름을 입력하세요: ";
-getline(cin, name);            // 이제 올바르게 읽힘
+getline(cin, name);            // now reads correctly
 cout << age << " " << name << endl;
 ```
 
@@ -501,25 +501,25 @@ cout << age << " " << name << endl;
 
 **문제 발생 과정을 단계별로 시각화:**
 
-```text
-사용자 입력: 25[Enter]홍길동[Enter]
+```text wide-ok
+User types: 25[Enter]홍길동[Enter]
 
-1단계: cin >> age;
-  버퍼 (이전): "25\n홍길동\n"
-  읽은 값: 25
-  버퍼 (이후): "\n홍길동\n"    ← '\n'이 남아 있음!
+Step 1: cin >> age;
+  Buffer before: "25\n홍길동\n"
+  Reads: 25
+  Buffer after:  "\n홍길동\n"    ← '\n' remains!
 
-2단계 (cin.ignore() 없이):  getline(cin, name);
-  버퍼 (이전): "\n홍길동\n"
-  읽은 값: ""                    ← 첫 번째 '\n'까지 읽음 (즉시 만남)
-  버퍼 (이후): "홍길동\n"
-  결과: name은 빈 문자열!
+Step 2 (WITHOUT cin.ignore()):  getline(cin, name);
+  Buffer before: "\n홍길동\n"
+  Reads: ""                          ← reads up to the first '\n', which is immediate
+  Buffer after:  "홍길동\n"
+  Result: name is an EMPTY string!
 
-2단계 (cin.ignore() 사용):  getline(cin, name);
-  cin.ignore()가 '\n'을 버림
-  버퍼 (이전): "홍길동\n"
-  읽은 값: "홍길동"              ← 정상!
-  버퍼 (이후): ""
+Step 2 (WITH cin.ignore()):  getline(cin, name);
+  cin.ignore() discards '\n'
+  Buffer before: "홍길동\n"
+  Reads: "홍길동"                  ← correct!
+  Buffer after:  ""
 ```
 
 *그림 2. `cin.ignore()` 유무에 따른 입력 버퍼의 변화*
@@ -527,10 +527,10 @@ cout << age << " " << name << endl;
 **더 안전한 버전:** 최대한 안전하게 하려면, 단일 문자가 아닌 다음 줄바꿈까지의 모든 내용을 버리는 `cin.ignore(numeric_limits<streamsize>::max(), '\n')`를 사용한다.
 
 ```cpp
-#include <limits>   // numeric_limits에 필요
+#include <limits>   // for numeric_limits
 
 cin >> age;
-cin.ignore(numeric_limits<streamsize>::max(), '\n');   // 나머지 줄 전체 버림
+cin.ignore(numeric_limits<streamsize>::max(), '\n');   // discard rest of line
 getline(cin, name);
 ```
 
@@ -547,13 +547,13 @@ getline(cin, name);
 *표 9. `cin`과 `scanf`의 비교*
 
 ```cpp
-// C 스타일
+// C style
 int x;
-scanf("%d", &x);      // %d와 &를 사용해야 함
+scanf("%d", &x);      // must use %d and &
 
-// C++ 스타일
+// C++ style
 int x;
-cin >> x;              // 형식 지정자 없음, & 없음
+cin >> x;              // no format specifier, no &
 ```
 
 > **참고:** **C++ 입출력의 권장.** C++에서는 `scanf`/`printf`보다 `cin`/`cout`을 선호한다. 타입 안전하고, 사용자 정의 타입으로 확장 가능하며, C++ 스트림과 자연스럽게 통합된다.
@@ -562,23 +562,23 @@ cin >> x;              // 형식 지정자 없음, & 없음
 
 C++에서는 변수를 블록의 앞부분뿐 아니라 실행문 중간 어디서나 선언할 수 있다. C도 C99부터 같은 방식을 허용하지만, 그 이전의 C(C89)는 블록의 앞부분에서만 변수를 선언하게 했다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
     cout << "너비를 입력하세요>>";
-    int width;                       // 실행문 중간에 변수 선언
+    int width;                       // variable declared between statements
     cin >> width;
     cout << "높이를 입력하세요>>";
     int height;
     cin >> height;
-    int area = width * height;       // 사각형의 면적 계산
+    int area = width * height;       // compute the area of the rectangle
     cout << "면적은 " << area << "\n";
 }
 ```
 
-```text
+```text wide-ok
 너비를 입력하세요>>3
 높이를 입력하세요>>5
 면적은 15
@@ -592,7 +592,7 @@ int main() {
 ```cpp
 int time, timer;
 // ...
-timer = 5;    // time에 5를 저장하려다 timer로 잘못 입력. 컴파일 오류가 발생하지 않음
+timer = 5;    // meant to store 5 in time but typed timer; no compile error
 // ...
 timer = 3;
 ```
@@ -601,7 +601,7 @@ timer = 3;
 
 ```cpp
 int time;
-timer = 5;    // timer가 아직 선언되지 않았으므로 컴파일 오류 발생
+timer = 5;    // compile error because timer is not declared yet
 // ...
 int timer;
 timer = 3;
@@ -611,13 +611,13 @@ timer = 3;
 
 `cin >> x`라는 식 자체도 값을 가진다. 읽기에 성공하면 그 식을 조건으로 썼을 때 참이 되고, 입력이 끝났거나 `x`의 타입에 맞지 않는 값이 나오면 거짓이 된다. 이 성질을 이용하면 개수를 모르는 입력을 끝까지 읽을 수 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
     int x, sum = 0, count = 0;
-    while (cin >> x) {                // 정수를 읽는 데 성공하는 동안 반복
+    while (cin >> x) {                // repeat while reading an integer succeeds
         sum += x;
         count++;
     }
@@ -626,7 +626,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 $ printf '10 20\n30\n' | ./readsum
 3개, 합 60
 $ printf '10 20 abc 30\n' | ./readsum
@@ -648,8 +648,8 @@ using namespace std;
 
 int main() {
     char a, b, c;
-    cin >> a >> b;                    // 공백을 건너뛰고 문자 하나씩 읽는다
-    cin.get(c);                       // 공백을 포함하여 다음 문자 하나를 그대로 읽는다
+    cin >> a >> b;                    // skips whitespace and reads one character each
+    cin.get(c);                       // reads the next character as it is, including whitespace
     cout << '[' << a << "][" << b << "][" << c << ']' << endl;
     return 0;
 }
@@ -678,7 +678,7 @@ $ printf 'x y z\n' | ./getc
 
 ```cpp
 // mike.h
-namespace mike {             // mike라는 네임스페이스 생성
+namespace mike {             // create a namespace named mike
     int f();
     int g();
 }
@@ -686,11 +686,11 @@ namespace mike {             // mike라는 네임스페이스 생성
 // kitae.cpp
 #include "mike.h"
 
-namespace kitae {            // kitae라는 네임스페이스 생성
+namespace kitae {            // create a namespace named kitae
     void f() { /* ... */ }
     void m() {
-        f();                 // 같은 네임스페이스의 kitae::f() 호출
-        mike::f();           // mike 네임스페이스의 f() 호출
+        f();                 // calls kitae::f() in the same namespace
+        mike::f();           // calls f() in the mike namespace
     }
 }
 ```
@@ -703,7 +703,7 @@ C++ 표준 라이브러리는 모든 이름을 `std` 네임스페이스 안에 �
 #include <iostream>
 
 int main() {
-    std::cout << "Hello" << std::endl;   // 완전한 한정 이름
+    std::cout << "Hello" << std::endl;   // fully qualified name
     return 0;
 }
 ```
@@ -723,12 +723,12 @@ int main() {
 모든 표준 라이브러리 이름 앞에 `std::`를 쓰지 않으려면 **using 지시문**을 사용한다.
 
 ```cpp
-using namespace std;   // std의 모든 이름을 현재 범위로 가져옴
+using namespace std;   // import all names from std into the current scope
 ```
 
 이 선언 이후에는 `cout`, `cin`, `endl`, `string`, `vector` 등을 직접 사용할 수 있다. `<iostream>`에 선언된 이름은 모두 `std` 네임스페이스 안에 있으므로, `<iostream>`을 쓰는 프로그램은 보통 `#include <iostream>` 다음에 `using namespace std;`를 둔다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -740,14 +740,14 @@ int main() {
 
 **선택적 using 선언:** 특정 이름만 가져온다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using std::cout;
 using std::endl;
 
 int main() {
     cout << "cout과 endl만 가져옴" << endl;
-    // cin은 여전히 std::cin으로 써야 함
+    // cin would still need std::cin
     return 0;
 }
 ```
@@ -771,10 +771,10 @@ int main() {
 #include <algorithm>
 using namespace std;
 
-int count = 0;                  // 전역 변수 count
+int count = 0;                  // global variable count
 
 int main() {
-    count++;                    // 전역 count인가, std::count인가?
+    count++;                    // the global count or std::count?
     cout << count << endl;
     return 0;
 }
@@ -803,22 +803,22 @@ using 지시어는 `std`의 이름을 현재 범위에 새로 선언하는 것�
 using namespace std;
 
 namespace company {
-    namespace graphics {               // 중첩된 이름 공간
+    namespace graphics {               // nested namespace
         void draw() { cout << "company::graphics::draw()" << endl; }
     }
 }
 
-namespace company {                    // 같은 이름 공간을 다시 연다
+namespace company {                    // reopens the same namespace
     namespace audio {
         void play() { cout << "company::audio::play()" << endl; }
     }
 }
 
-namespace cg = company::graphics;      // 이름 공간 별칭
+namespace cg = company::graphics;      // namespace alias
 
 int main() {
     company::graphics::draw();
-    cg::draw();                        // 별칭으로 같은 함수를 호출
+    cg::draw();                        // calls the same function through the alias
     company::audio::play();
     return 0;
 }
@@ -847,9 +847,9 @@ C++에서 문자열을 표현하는 방식은 두 가지이다. C 언어처럼 `
 **C 스트링**은 널 문자 `'\0'`으로 끝나는 `char` 배열이다. 끝에 `'\0'`이 없으면 문자열이 아니라 단순한 문자 배열이다.
 
 ```cpp
-char name1[6] = {'G', 'r', 'a', 'c', 'e', '\0'};  // 문자열 "Grace"
-char name2[5] = {'G', 'r', 'a', 'c', 'e'};        // 문자열이 아닌 단순 문자 배열
-char name5[10] = "Grace";                          // 남은 원소는 '\0'으로 초기화
+char name1[6] = {'G', 'r', 'a', 'c', 'e', '\0'};  // the string "Grace"
+char name2[5] = {'G', 'r', 'a', 'c', 'e'};        // a plain char array, not a string
+char name5[10] = "Grace";                          // remaining elements initialized to '\0'
 ```
 
 ```text
@@ -864,24 +864,24 @@ C 스트링은 C 언어의 문자열 함수(`strcmp()`, `strlen()`, `strcpy()` �
 
 **`cin`으로 문자열 입력:** `cin >> name;`은 키보드에서 읽은 문자열을 `char` 배열 `name`에 저장하고 끝에 `'\0'`을 붙인다. `>>`는 공백 문자를 만나면 입력을 끝내므로, 빈칸이 포함된 문자열은 첫 단어만 읽는다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
     cout << "이름을 입력하세요>>";
-    char name[11];                   // 영문 10자까지 저장 가능
-    cin >> name;                     // 공백을 만나기 전까지 읽음
+    char name[11];                   // holds up to 10 English letters
+    cin >> name;                     // reads until a whitespace character
     cout << "이름은 " << name << "입니다\n";
 }
 ```
 
-```text
+```text wide-ok
 이름을 입력하세요>>마이클
 이름은 마이클입니다
 ```
 
-```text
+```text wide-ok
 이름을 입력하세요>>마 이 클
 이름은 마입니다
 ```
@@ -890,9 +890,9 @@ C++17까지의 `>>`는 배열의 크기를 확인하지 않으므로 배열보�
 
 다음 프로그램은 C 스트링과 `strcmp()`로 암호를 비교하여, 암호 `C++`가 입력되면 종료한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
-#include <cstring>                   // strcmp() 사용을 위한 헤더 파일
+#include <cstring>                   // header for strcmp()
 using namespace std;
 
 int main() {
@@ -911,7 +911,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 프로그램을 종료하려면 암호를 입력하세요.
 암호>>Java
 암호가 틀립니다~~
@@ -925,11 +925,11 @@ int main() {
 
 ```cpp
 char address[100];
-cin.getline(address, 100, '\n');     // 최대 99개의 문자를 읽음. <Enter>를 만나면 입력 중단
+cin.getline(address, 100, '\n');     // reads at most 99 characters; stops at <Enter>
 ```
 
 ```text
-입력: Seoul Korea<Enter>
+Input: Seoul Korea<Enter>
 
 address  [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] ... [99]
          'S' 'e' 'o' 'u' 'l' ' ' 'K' 'o' 'r' 'e' 'a'  '\0' ...
@@ -942,7 +942,7 @@ address  [0] [1] [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] ... [99]
 C++은 C 스타일 문자 배열(`char[]`)의 현대적이고 안전한 대안으로 `std::string` 클래스를 제공한다. `string`은 `<string>` 헤더 파일에 선언된 C++ 표준 클래스로, 문자열 크기에 맞게 내부 버퍼를 스스로 조절하므로 크기 제약이 없고, 문자열 복사, 비교, 수정을 위한 다양한 함수와 연산자를 제공한다. C 스트링보다 다루기 쉬우므로 C++에서는 `string`의 사용을 권장한다.
 
 ```cpp
-#include <string>     // std::string 사용에 필요
+#include <string>     // required for std::string
 #include <iostream>
 using namespace std;
 
@@ -973,28 +973,28 @@ int main() {
 string a = "Hello";
 string b = "World";
 
-// 연결
+// Concatenation
 string c = a + ", " + b + "!";   // "Hello, World!"
 
-// 비교
-if (a == b) { /* ... */ }         // == 로 자연스럽게 비교
+// Comparison
+if (a == b) { /* ... */ }         // works naturally with ==
 
-// 길이
+// Length
 cout << c.length() << endl;       // 13
 
-// getline으로 입력 (공백 포함 한 줄 전체 읽기)
+// Input with getline (reads entire line including spaces)
 string line;
 getline(cin, line);
 
-// 개별 문자 접근
+// Accessing individual characters
 cout << a[0] << endl;             // 'H'
 ```
 
 다음 프로그램은 `+`로 문자열을 연결하고, `[]`로 문자에 접근하고, `getline()`으로 빈칸이 포함된 문자열을 입력받아 `==`로 비교한다. `getline()`은 `string` 객체로 한 줄을 입력받기 위해 제공되는 전역 함수이다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
-#include <string>                    // string 클래스를 사용하기 위한 헤더 파일
+#include <string>                    // header for the string class
 using namespace std;
 
 int main() {
@@ -1002,17 +1002,17 @@ int main() {
     string elvis("Elvis Presley");
     string singer;
 
-    cout << song + "를 부른 가수는";                    // +로 문자열 연결
-    cout << "(힌트 : 첫글자는 " << elvis[0] << ")?";    // [] 연산자로 문자 접근
-    getline(cin, singer);                                // 빈칸을 포함한 문자열 입력
-    if (singer == elvis)                                 // 문자열 비교
+    cout << song + "를 부른 가수는";                    // concatenate with +
+    cout << "(힌트 : 첫글자는 " << elvis[0] << ")?";    // access a char with []
+    getline(cin, singer);                                // read a string with spaces
+    if (singer == elvis)                                 // compare strings
         cout << "맞았습니다.";
     else
         cout << "틀렸습니다. " + elvis + "입니다." << endl;
 }
 ```
 
-```text
+```text wide-ok
 Falling in love with you를 부른 가수는(힌트 : 첫글자는 E)?Elvis Pride
 틀렸습니다. Elvis Presley입니다.
 ```
@@ -1031,12 +1031,12 @@ using namespace std;
 
 int main() {
     char c1[10] = "cat";
-    char *c2 = c1;                    // 포인터 복사: 같은 배열을 가리킨다
+    char *c2 = c1;                    // pointer copy: points to the same array
     c2[0] = 'b';
     cout << c1 << ' ' << c2 << endl;
 
     string s1 = "cat";
-    string s2 = s1;                   // string 복사: 독립된 사본
+    string s2 = s1;                   // string copy: an independent copy
     s2[0] = 'b';
     cout << s1 << ' ' << s2 << endl;
 
@@ -1053,13 +1053,13 @@ true true -1
 ```
 
 ```text
- C 스트링                                  string 객체
+ C string                                  string object
 
  c1 ┌───┬───┬───┬────┬─────┐               s1 ┌───────┐
     │'b'│'a'│'t'│'\0'│ ... │                  │ "cat" │
     └───┴───┴───┴────┴─────┘                  └───────┘
       ▲                                    s2 ┌───────┐
- c2 ──┘ (같은 배열을 가리킴)                     │ "bat" │  (별도의 내용)
+ c2 ──┘ (points to the same array)            │ "bat" │  (separate contents)
                                               └───────┘
 ```
 
@@ -1073,15 +1073,15 @@ true true -1
 
 **`==`로 C 스트링을 비교함.** 두 `char` 배열에 같은 문자열이 들어 있어도 `pw == input`은 거짓이다.
 
-```cpp
+```cpp wide-ok
 char pw[10] = "C++";
 char input[10] = "C++";
-if (pw == input) cout << "== 같다" << endl;          // 배열의 주소를 비교한다
+if (pw == input) cout << "== 같다" << endl;          // compares the addresses of the arrays
 else cout << "== 다르다" << endl;
-if (strcmp(pw, input) == 0) cout << "strcmp 같다" << endl;   // 내용을 비교한다
+if (strcmp(pw, input) == 0) cout << "strcmp 같다" << endl;   // compares the contents
 ```
 
-```text
+```text wide-ok
 == 다르다
 strcmp 같다
 ```
@@ -1102,12 +1102,12 @@ using namespace std;
 int main() {
     char word[10], line[20];
     string s1, s2;
-    cin >> word;                      // (1) 공백 앞까지
-    cin.ignore();                     // 남은 공백 하나를 버린다
-    cin.getline(line, 20);            // (2) 줄 끝까지, 최대 19글자
-    cin >> s1;                        // (3) 공백 앞까지, 길이 제한 없음
-    cin.ignore();                     // 남은 줄바꿈을 버린다
-    getline(cin, s2);                 // (4) 줄 끝까지, 길이 제한 없음
+    cin >> word;                      // (1) up to the whitespace
+    cin.ignore();                     // discard the one remaining space
+    cin.getline(line, 20);            // (2) to the end of the line, at most 19 characters
+    cin >> s1;                        // (3) up to the whitespace, no length limit
+    cin.ignore();                     // discard the remaining line break
+    getline(cin, s2);                 // (4) to the end of the line, no length limit
     cout << '[' << word << "][" << line << "][" << s1 << "][" << s2 << ']' << endl;
     return 0;
 }
@@ -1145,12 +1145,12 @@ C++11부터 `auto` 키워드를 사용하면 컴파일러가 초기화 값으로
 ```cpp
 auto x = 42;           // int
 auto pi = 3.14;        // double
-auto name = "Hello"s;  // std::string (s 접미사, std::literals 필요: using namespace std;로도 쓸 수 있음)
+auto name = "Hello"s;  // std::string (s suffix, needs std::literals: using namespace std; also works)
 auto greeting = string("Hello");  // std::string
 
-// 복잡한 타입에서 특히 유용
+// Especially useful with complex types
 vector<int> nums = {1, 2, 3};
-auto it = nums.begin();   // vector<int>::iterator: auto로 훨씬 간결
+auto it = nums.begin();   // vector<int>::iterator: much shorter with auto
 ```
 
 **`auto` 사용 시점:**

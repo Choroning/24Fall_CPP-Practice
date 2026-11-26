@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -149,7 +149,7 @@ The following two points are properties worth knowing when object pointers are u
 
 ### 3.3 Output and Review
 
-```text
+```text wide-ok
 안녕하세요, 제 이름은 김철수이고 20살입니다.
 안녕하세요, 제 이름은 엘리자베스이고 25살입니다.
 안녕하세요, 제 이름은 엘리자베스이고 31살입니다.

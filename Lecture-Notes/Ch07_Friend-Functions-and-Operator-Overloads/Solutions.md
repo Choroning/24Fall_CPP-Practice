@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -55,11 +55,11 @@ Postfix `++` takes an unused `int` parameter `notUsed` to distinguish it from pr
 
 The code is as follows ([`Lab_Q1.cpp`](../../Coursework/Lab07_Friend-Functions-and-Operator-Overloads/Lab_Q1.cpp)).
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C07Q1.cpp
- * @brief   Q1. 멤버함수를 이용한 분수 클래스의 연산자 중복
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Operator overloading for a fraction class using member functions
+ * @author  Cheolwon Park
  * @date    2024-11-12
  */
 
@@ -67,8 +67,8 @@ The code is as follows ([`Lab_Q1.cpp`](../../Coursework/Lab07_Friend-Functions-a
 using namespace std;
 
 class Fraction {
-    int num;    // 분자
-    int denom;  // 분모
+    int num;    // numerator
+    int denom;  // denominator
 public:
     Fraction() { num = denom = 1; }
     Fraction(int n, int d) { num = n; denom = d; }
@@ -76,22 +76,22 @@ public:
         stream << f.num << "/" << f.denom;
         return stream;
     }
-    // 연산자 함수 선언
-    // 이항 연산자 함수
+    // operator function declarations
+    // binary operator functions
     Fraction operator+(Fraction op);
     bool operator==(Fraction op);
     Fraction operator^(int op);
     Fraction operator*=(Fraction op);
     Fraction operator/(int op);
     
-    // 단항 연산자 함수
+    // unary operator functions
     Fraction operator~();
     Fraction operator++(int notUsed);
     Fraction operator--();
 };
 
-// 연산자 함수 정의
-// 이항 연산자 함수
+// operator function definitions
+// binary operator functions
 Fraction Fraction::operator+(Fraction op) {
     Fraction tmp;
     tmp.num = num * op.denom + denom * op.num;
@@ -124,7 +124,7 @@ Fraction Fraction::operator/(int op) {
     return tmp;
 }
 
-// 단항 연산자 함수
+// unary operator functions
 Fraction Fraction::operator~() {
     Fraction tmp;
     tmp.num = denom;
@@ -146,22 +146,22 @@ Fraction Fraction::operator--() {
 int main() {
     Fraction f1(3, 4), f2(2, 5), f3, f4(7, 15), f5(6, 15);
     
-    f3 = f1 + f2;   // 분수 + 분수
+    f3 = f1 + f2;   // fraction + fraction
     cout << f1 << " + " << f2 << " = " << f3 << "\n\n";
     
     if (f2 == f5) cout << f2 << " == " << f5 << "\n\n";
     if (f2 == f4) cout << f2 << " == " << f4 << "\n\n";
     
-    f1 *= f2;       // 분수 *= 분수
+    f1 *= f2;       // fraction *= fraction
     cout << "f1 *= f2 " << "===> f1 = " << f1 << "\n\n";
     
-    f3 = f2 ^ 3;    // 분수 ^ 정수 (분수의 정수 제곱승 구현)
+    f3 = f2 ^ 3;    // fraction ^ integer (raise a fraction to an integer power)
     cout << "( " << f2 << " )^3 = " << f3 << "\n\n";
     
-    f3 = f2 / 5;    // 분수 / 정수
+    f3 = f2 / 5;    // fraction / integer
     cout << f2 << " / 5 = " << f3 << "\n\n";
     
-    f3 = ~f2;       // ~ 분수 (분수의 역수 계산)
+    f3 = ~f2;       // ~ fraction (compute the reciprocal of a fraction)
     cout << "~( " << f2 << " ) = " << f3 << "\n";
     cout << "f2는 변하지 않음! f2 = " << f2 << "\n\n";
     
@@ -181,7 +181,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 3/4 + 2/5 = 23/20
 
 2/5 == 6/15
@@ -232,11 +232,11 @@ Increment and decrement are treated as adding or subtracting the real number 1, 
 
 The code is as follows ([`Lab_Q2.cpp`](../../Coursework/Lab07_Friend-Functions-and-Operator-Overloads/Lab_Q2.cpp)).
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C07Q2.cpp
- * @brief   Q2. 프렌드함수를 이용한 복소수 클래스의 연산자 중복
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Operator overloading for a complex number class using friend functions
+ * @author  Cheolwon Park
  * @date    2024-11-12
  */
 
@@ -244,8 +244,8 @@ The code is as follows ([`Lab_Q2.cpp`](../../Coursework/Lab07_Friend-Functions-a
 using namespace std;
 
 class Complex {
-    int real;           // 실수부
-    int imaginary;      // 허수부
+    int real;           // real part
+    int imaginary;      // imaginary part
 public:
     Complex(int r = 0, int i = 0) { real = r; imaginary= i; }
     friend ostream& operator<<(ostream& stream, Complex op2);
@@ -339,7 +339,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 [c = 10 + b 실행 후]
 10 + b = 10 + (2-3i) = 12-3i
 
@@ -391,11 +391,11 @@ The hours are reduced by 24 only when they exceed 24, so (24:7:2), whose total i
 
 The code is as follows ([`Lab_Q3.cpp`](../../Coursework/Lab07_Friend-Functions-and-Operator-Overloads/Lab_Q3.cpp)).
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C07Q3.cpp
- * @brief   Q3. 시간 클래스의 연산자 중복
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. Operator overloading for a time class
+ * @author  Cheolwon Park
  * @date    2024-11-15
  */
 
@@ -406,7 +406,7 @@ class Time {
     int hour;
     int min;
     int sec;
-    void normalize();    // 분, 초를 0~59 사이로 조정
+    void normalize();    // adjust minutes and seconds into the range 0-59
 public:
     Time(int h = 0, int m = 0, int s = 0);
     Time operator-(const Time& op);
@@ -500,9 +500,9 @@ int main() {
     
     cout << t2 << " - " << t2 << " = " << t2 - t2 << "\n\n";
     
-    t3[0] = 3;      // t3의 시간을 3으로 변환
-    t3[1] = 9;      // t3의 분을 9로 변환
-    t3[2] = 27;     // t3의 초를 27로 변환
+    t3[0] = 3;      // change the hours of t3 to 3
+    t3[1] = 9;      // change the minutes of t3 to 9
+    t3[2] = 27;     // change the seconds of t3 to 27
     cout << "변환 후 t3 = " << t3 << "\n\n";
     
     Time t4(11, 18, 27), t5(11, 18, 20);
@@ -523,7 +523,7 @@ int main() {
 
 The output is as follows.
 
-```text
+```text wide-ok
 t1 = (21:16:3)
 t2 = (2:50:59)
 

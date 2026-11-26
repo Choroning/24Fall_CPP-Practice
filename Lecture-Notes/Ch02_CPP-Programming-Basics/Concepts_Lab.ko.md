@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 리터럴과 변수, 대입 연산자의 왼쪽과 오른쪽을 구분하고 `bool` 값의 입출력을 설명할 수 있다
@@ -72,20 +72,20 @@
 - 프로그래밍 언어에서 `=`는 오른쪽의 값을 왼쪽의 메모리 위치에 저장하는 **대입 연산자(assignment operator)** 이다. 항상 오른쪽을 먼저 계산하고 그 결과를 왼쪽에 저장하므로 `sum = sum + 1;`은 "sum의 현재 값에 1을 더해 다시 sum에 저장한다"는 뜻이다.
 
 ```cpp
-int val_1 = 2;      // 선언과 동시에 값 대입: 초기화
+int val_1 = 2;      // Assign a value at declaration: initialization
 int val_2 = 3;
-int sum;            // 선언만: 메모리만 확보하고 초기화하지 않음
+int sum;            // Declaration only: memory is reserved but not initialized
 sum = val_1 + val_2;
 ```
 
 ```text
-         메모리
+         memory
        ┌─────────┐
 val_1  │    2    │
        ├─────────┤
 val_2  │    3    │
        ├─────────┤
-sum    │ ??? → 5 │   선언 직후에는 쓰레기 값
+sum    │ ??? → 5 │   garbage right after declaration
        └─────────┘
 ```
 
@@ -110,7 +110,7 @@ int main() {
         cout << "TRUE" << endl;
     if (false)
         cout << "FALSE" << endl;
-    if (-1)                             // 0이 아닌 값은 참
+    if (-1)                             // Any nonzero value is true
         cout << "TRUE::-1" << endl;
 }
 ```
@@ -157,8 +157,8 @@ int main() {
     sum = apple + mango;
     cout << "sum: " << sum << endl;
     cout << "+ : " << apple + mango << endl;
-    cout << "/ : " << apple / mango << endl;            // 정수 나눗셈: 몫
-    cout << "% : " << apple % mango << endl;            // 나머지
+    cout << "/ : " << apple / mango << endl;            // Integer division: quotient
+    cout << "% : " << apple % mango << endl;            // Remainder
     cout << "--------------" << endl;
 
     cout << "== : " << (apple == mango) << endl;
@@ -216,10 +216,10 @@ int main() {
     ++b;
     cout << "[1] a: " << a << ", b: " << b << endl;
 
-    b = ++a;                            // a를 먼저 증가시킨 뒤 대입
+    b = ++a;                            // Increment a first, then assign
     cout << "[2] a: " << a << ", b: " << b << endl;
 
-    b = a++;                            // a의 현재 값을 대입한 뒤 증가
+    b = a++;                            // Assign the current value of a, then increment
     cout << "[3] a: " << a << ", b: " << b << endl;
 
     b = ++a + 2;
@@ -280,9 +280,9 @@ int main() {
     cin >> score;
 
     if (score >= 0 && score <= 100) {
-        switch (score / 10) {           // 십의 자리로 분기
+        switch (score / 10) {           // Branch on the tens digit
         case 10:
-        case 9:                         // 10과 9는 같은 문장을 실행
+        case 9:                         // 10 and 9 execute the same statements
             cout << "Grade: A \n";
             break;
         case 8:
@@ -336,7 +336,7 @@ int main() {
 
 `for (①; ②; ③) { 할 일; }`은 `①; while (②) { 할 일; ③; }`과 같다. `do-while`은 조건을 끝에서 검사하므로 몸체가 적어도 한 번 실행된다. 다음 코드는 두 정수 사이의 모든 정수의 합을 `for`와 `do-while`로 각각 구한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -348,13 +348,13 @@ int main() {
     if (a > b) { large = a; small = b; }
     else { large = b; small = a; }
 
-    for (i = small; i <= large; i++)    // small부터 large까지의 합
+    for (i = small; i <= large; i++)    // Sum from small to large
         sum += i;
     cout << small << "에서 " << large << "까지 합은 " << sum << endl;
 
     sum = 0;
     i = small;
-    do {                                // 몸체를 먼저 한 번 실행한 뒤 조건 검사
+    do {                                // Run the body once first, then test the condition
         sum += i;
         i++;
     } while (i <= large);
@@ -362,7 +362,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Please enter two integers >> 7 3
 3에서 7까지 합은 25
 do-while: 25
@@ -382,10 +382,10 @@ int main() {
     while (true) {
         i++;
         if (i % 2 == 1)
-            continue;                   // 홀수이면 아래를 건너뛰고 조건으로
+            continue;                   // If odd, skip the rest and go to the condition
         cout << i << endl;
         if (i == 6)
-            break;                      // 반복을 끝냄
+            break;                      // End the loop
     }
 }
 ```
@@ -407,12 +407,12 @@ int main() {
 **배열(array)** 은 같은 타입의 객체를 메모리의 연속된 영역에 차례로 둔 것이다. C 스타일 배열은 C++에서도 그대로 쓰이지만 많은 버그의 원인이므로, 현대 C++에서는 `std::vector`나 `std::array`를 권장한다(10장).
 
 ```cpp
-int n[10];                              // 정수 10개 크기의 배열
-double d[] = { 0.1, 0.2, 0.5, 3.9 };    // 크기는 초깃값의 개수인 4
-n[10] = 20;                             // 오류: 인덱스는 0~9만 가능
-d[-1] = 9.9;                            // 오류: 음수 인덱스는 쓸 수 없음
-int m[2][5];                            // 2행 5열의 2차원 배열
-m[2][0] = 5;                            // 오류: 행 인덱스는 0~1만 가능
+int n[10];                              // An array of 10 integers
+double d[] = { 0.1, 0.2, 0.5, 3.9 };    // Size is the number of initial values, 4
+n[10] = 20;                             // Error: indices 0-9 only
+d[-1] = 9.9;                            // Error: negative indices cannot be used
+int m[2][5];                            // A two-dimensional array of 2 rows and 5 columns
+m[2][0] = 5;                            // Error: row indices 0-1 only
 ```
 
 크기가 N인 배열의 인덱스는 0부터 N - 1까지이다. 범위를 벗어난 인덱스는 컴파일 오류가 아니라 실행 중에 다른 메모리를 읽고 쓰는 정의되지 않은 동작이므로 더욱 주의해야 한다.
@@ -423,7 +423,7 @@ using namespace std;
 
 int main() {
     int i, x[3];
-    double y[] = { 1.1, 2.2, -3.4, 5.7 };   // 크기는 초깃값의 개수인 4
+    double y[] = { 1.1, 2.2, -3.4, 5.7 };   // Size is the number of initial values, 4
 
     for (i = 0; i < 3; i++) {
         cout << "[" << i + 1 << "] data input: ";
@@ -469,23 +469,23 @@ using namespace std;
 
 int main() {
     int a = 3, b;
-    int* p = &a;                        // 포인터 선언과 초기화
+    int* p = &a;                        // Declare and initialize a pointer
 
     cout << "[a] " << a << ", [*p] " << *p << endl;
     cout << boolalpha << "p == &a: " << (p == &a) << endl;
 
-    *p = *p + 2;                        // p가 가리키는 a를 바꿈
+    *p = *p + 2;                        // Change a, which p points to
     b = *p;
     cout << "[a] " << a << ", [b] " << b << endl;
 
-    int arr[3] = { 1, -3 };             // 나머지 원소는 0
-    int* q = arr;                       // 배열 이름은 첫 원소의 주소
+    int arr[3] = { 1, -3 };             // The remaining element is 0
+    int* q = arr;                       // The array name is the address of the first element
     cout << "arr == &arr[0]: " << (arr == &arr[0]) << endl;
     for (int i = 0; i < 3; i++)
-        cout << q[i] << ' ';            // 첨자로 접근
+        cout << q[i] << ' ';            // Access by subscript
     cout << endl;
     for (int i = 0; i < 3; i++) {
-        cout << *q << ' ';              // 포인터를 옮기며 접근
+        cout << *q << ' ';              // Access by moving the pointer
         q++;
     }
     cout << endl;
@@ -517,13 +517,13 @@ arr == &arr[0]: true
 #include <iostream>
 using namespace std;
 
-int getQuad(int a, int x);                      // 함수 원형
+int getQuad(int a, int x);                      // Function prototypes
 double getSum(double* ob, int size);
 bool equalArray(int* p, int* q, int size);
 
 int main() {
     int a = 1, x = 3, result;
-    result = getQuad(a, x);                     // 인자 2개, 리턴값을 result에 저장
+    result = getQuad(a, x);                     // Two arguments; the return value goes to result
     cout << "1. result: " << result << '\n';
     cout << "2. result: " << getQuad(2, 4) << endl;
 
@@ -544,18 +544,18 @@ int getQuad(int a, int x) {                     // y = a^2 + x - 3
     return y;
 }
 
-double getSum(double* ob, int size) {           // 배열 원소의 합
+double getSum(double* ob, int size) {           // Sum of the array elements
     double sum = 0;
     for (int i = 0; i < size; i++)
         sum = sum + ob[i];
     return sum;
 }
 
-bool equalArray(int* p, int* q, int size) {     // 두 배열의 원소를 차례로 비교
+bool equalArray(int* p, int* q, int size) {     // Compare the elements of two arrays in turn
     for (int i = 0; i < size; i++) {
         if (*p != *q)
             return false;
-        p++;                                    // 다음 원소를 가리킴
+        p++;                                    // Point to the next element
         q++;
     }
     return true;

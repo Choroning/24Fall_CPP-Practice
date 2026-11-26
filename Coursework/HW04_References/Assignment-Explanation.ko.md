@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -47,12 +47,12 @@
 ```text
 Coursework/HW04_References/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 참조 매개변수로 값을 꺼내는 MyIntStack 클래스
-    ├── Q2.cpp               # 참조 변수와 참조 매개변수의 자유 코드
-    └── Q3.cpp               # 참조를 리턴하는 getter를 가진 Person 클래스의 자유 코드
+    ├── Q1.cpp               # the MyIntStack class that returns values through a reference parameter
+    ├── Q2.cpp               # free code with reference variables and reference parameters
+    └── Q3.cpp               # free code with a Person class whose getters return references
 ```
 
 *그림 1. HW4 과제의 디렉토리 구성*
@@ -96,7 +96,7 @@ g++ -std=c++17 -Wall -o q1 Q1.cpp
 
 ### 2.3 실행 결과와 검토
 
-```text
+```text wide-ok
 0 1 
 3번째 시도 stack full
 ------------------------

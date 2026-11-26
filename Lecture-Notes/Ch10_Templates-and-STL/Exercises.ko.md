@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 **문항 출처:** 임영희 교수, 컴퓨터언어Ⅱ (DCCS102-04)
 
@@ -45,11 +45,11 @@
 #include <iostream>
 using namespace std;
 
-// reverseArray() 정의
-[ 빈칸 ]
+// Define reverseArray()
+[ blank ]
 
-// display() 정의
-[ 빈칸 ]
+// Define display()
+[ blank ]
 
 int main() {
     int x[] = { 1, 10, 100, 1000 };
@@ -64,8 +64,8 @@ int main() {
     display(y, 6);
 
     char str[20] = "C++ is powerful";
-    // str을 뒤집는 reverseArray() 호출문
-    [ 빈칸 ]
+    // Call reverseArray() to reverse str
+    [ blank ]
     cout << "str = " << str << endl;
 
     return 0;
@@ -92,7 +92,7 @@ Program ended with exit code: 0
 
 **문제:** 주어진 예시 코드는 다음과 같이 실행되는 것을 목표로 작성되었다.
 
-```text
+```text wide-ok
 20과 50 중 더 큰 값은 50
 rect1과 rect2 중 더 큰 것의 면적은 279.48
 
@@ -105,7 +105,7 @@ Program ended with exit code: 0
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -118,8 +118,8 @@ public:
     T getArea();
 };
 
-// 멤버함수 getArea() 정의
-[ 빈칸 ]
+// Define the member function getArea()
+[ blank ]
 
 template <typename T>
 T bigger(T a, T b) {
@@ -133,9 +133,9 @@ int main() {
     c = bigger(a, b);
     cout << "20과 50 중 더 큰 값은 " << c << endl;
 
-    // double형 Rectangle 객체 rect1, rect2, rect3 선언
-    // 단, rect1의 width와 height은 각각 10.2와 23.5, rect2는 20.4와 13.7로 초기화
-    [ 빈칸 ]
+    // Declare double Rectangle objects rect1, rect2, and rect3
+    // rect1 is initialized with width 10.2 and height 23.5, and rect2 with 20.4 and 13.7
+    [ blank ]
 
     rect3 = bigger(rect1, rect2);
     cout << "rect1과 rect2 중 더 큰 것의 면적은 " << rect3.getArea() << endl;
@@ -307,7 +307,7 @@ int main() {
     vector<int> v = {1, 2, 3, 4, 5, 6};
     for (auto it = v.begin(); it != v.end(); it++) {
         if (*it % 2 == 0)
-            v.erase(it);              // 짝수를 지우려는 코드
+            v.erase(it);              // code that tries to erase even numbers
     }
     for (int x : v) cout << x << ' ';
     cout << endl;

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 객체를 수정하는 일반 함수에서 매개변수를 참조로 받아야 하는 이유를 설명할 수 있다
@@ -52,7 +52,7 @@
 
 **문제:** 다음 `Book` 클래스와 `main()`이 실행되도록, 책의 가격을 주어진 금액만큼 줄이는 일반 함수 `Sub()`를 작성한다.
 
-```cpp
+```cpp wide-ok
 class Book {
     string title;
     int price;
@@ -73,8 +73,8 @@ public:
 
 int main() {
     Book a("청춘", 20000, 300), b("미래", 30000, 500);
-    Sub(a, 500);                        // 책 a의 가격 500원 감소
-    Sub(b, 1000);                       // 책 b의 가격 1000원 감소
+    Sub(a, 500);                        // Lower the price of book a by 500 won
+    Sub(b, 1000);                       // Lower the price of book b by 1000 won
     a.show();
     b.show();
 }
@@ -83,12 +83,12 @@ int main() {
 ### 2.1 참조 매개변수와 public 함수
 
 ```cpp
-void Sub(Book& b, int amount) {         // 참조로 받아 원래 객체를 바꿈
-    b.setPrice(b.getPrice() - amount);  // public 함수로 price에 접근
+void Sub(Book& b, int amount) {         // Take it by reference to change the original object
+    b.setPrice(b.getPrice() - amount);  // Access price through public functions
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```
@@ -104,7 +104,7 @@ void Sub(Book& b, int amount) {         // 참조로 받아 원래 객체를 바
 void Sub(Book b, int amount) { b.setPrice(b.getPrice() - amount); }
 ```
 
-```text
+```text wide-ok
 청춘 20000원 300 페이지
 ```
 
@@ -114,7 +114,7 @@ void Sub(Book b, int amount) { b.setPrice(b.getPrice() - amount); }
 
 `Book`이 get/set 함수를 제공하지 않거나, 함수가 여러 `private` 멤버를 함께 다뤄야 한다면 그 함수를 클래스의 프렌드로 선언할 수 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -132,11 +132,11 @@ public:
     void show() {
         cout << title << ' ' << price << "원 " << pages << " 페이지" << endl;
     }
-    friend void Sub(Book& b, int amount);   // Sub()에 private 멤버 접근 허용
+    friend void Sub(Book& b, int amount);   // Allow Sub() to access private members
 };
 
 void Sub(Book& b, int amount) {
-    b.price -= amount;                  // 프렌드이므로 price에 직접 접근
+    b.price -= amount;                  // As a friend, it accesses price directly
 }
 
 int main() {
@@ -148,7 +148,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```
@@ -160,23 +160,23 @@ int main() {
 
 5장의 주소에 의한 호출처럼 객체의 주소를 받아도 원래 객체를 바꿀 수 있다.
 
-```cpp
-void Sub(Book *p, int amount) {         // 주소로 받아 원래 객체를 바꿈
-    if (p == nullptr) return;           // 가리키는 객체가 없으면 아무것도 하지 않음
+```cpp wide-ok
+void Sub(Book *p, int amount) {         // takes an address and changes the original object
+    if (p == nullptr) return;           // does nothing if there is no object to point to
     p->setPrice(p->getPrice() - amount);
 }
 
 int main() {
     Book a("청춘", 20000, 300), b("미래", 30000, 500);
-    Sub(&a, 500);                       // 책 a의 주소를 넘긴다
+    Sub(&a, 500);                       // passes the address of book a
     Sub(&b, 1000);
-    Sub(nullptr, 100);                  // 대상이 없는 호출도 안전하다
+    Sub(nullptr, 100);                  // a call without a target is also safe
     a.show();
     b.show();
 }
 ```
 
-```text
+```text wide-ok
 청춘 19500원 300 페이지
 미래 29000원 500 페이지
 ```

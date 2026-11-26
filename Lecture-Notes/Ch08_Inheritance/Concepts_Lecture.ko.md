@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -90,9 +90,9 @@
 *표 2. 기본 클래스와 파생 클래스의 동의어*
 
 ```text
-   기본 (부모)
+   Base (Parent)
        ↑
-   파생 (자식)
+   Derived (Child)
 ```
 
 *그림 1. 기본 클래스와 파생 클래스의 상속 관계*
@@ -101,7 +101,7 @@
 
 ```cpp
 class Derived : public Base {
-    // 추가 멤버
+    // additional members
 };
 ```
 
@@ -109,7 +109,7 @@ class Derived : public Base {
 - **`public` 상속**이 가장 일반적이며 IS-A 관계를 유지한다.
 - `class Student : public Person`을 다시 `class StudentWorker : public Student`로 상속받으면, `StudentWorker`는 `Student`의 멤버와 함께 `Student`가 `Person`에게서 물려받은 멤버도 물려받는다.
 
-```cpp
+```cpp wide-ok
 class Vehicle {
     string brand;
     int year;
@@ -127,7 +127,7 @@ public:
     Car(string b = "Unknown", int y = 2024, int d = 4)
         : Vehicle(b, y), numDoors(d) {}
     void setDoors(int d) { numDoors = d; }
-    void setYear(int y) { updateYear(y); }   // 기본 클래스의 protected 멤버 호출
+    void setYear(int y) { updateYear(y); }   // calls protected base member
     void show() {
         cout << getBrand() << " (" << getYear() << "), "
              << numDoors << "도어" << endl;
@@ -160,10 +160,10 @@ public:
 class Derived : public Base {
 public:
     void test() {
-        // cout << secret;     // 오류: Base의 private 멤버
-        cout << shared;        // OK: protected는 접근 가능
-        cout << open;          // OK: public은 접근 가능
-        cout << getSecret();   // OK: private 멤버에 대한 public getter
+        // cout << secret;     // ERROR: private member of Base
+        cout << shared;        // OK: protected is accessible
+        cout << open;          // OK: public is accessible
+        cout << getSecret();   // OK: public getter for private member
     }
 };
 ```
@@ -201,15 +201,15 @@ public:
 int main() {
     ColorPoint cp;
     ColorPoint *pDer = &cp;
-    Point *pBase = pDer;            // 업캐스팅: 형 변환 없이 가능
+    Point *pBase = pDer;            // upcasting: no cast needed
 
     pDer->set(3, 4);
     pBase->showPoint();             // (3,4)
     pDer->setColor("Red");
     pDer->showColorPoint();         // Red:(3,4)
-    // pBase->showColorPoint();     // 컴파일 오류: Point에는 showColorPoint()가 없음
+    // pBase->showColorPoint();     // compile error: Point has no showColorPoint()
 
-    ColorPoint *pDer2 = (ColorPoint *)pBase;   // 다운캐스팅: 명시적 형 변환 필요
+    ColorPoint *pDer2 = (ColorPoint *)pBase;   // downcasting: explicit cast required
     pDer2->showColorPoint();        // Red:(3,4)
     return 0;
 }
@@ -226,10 +226,10 @@ Red:(3,4)
 ```text
                 ColorPoint cp
 pDer  ──▶  ┌──────────────────────┐
-pBase ──▶  │ x, y                 │  Point 부분: pBase로 접근 가능
+pBase ──▶  │ x, y                 │  Point part: accessible through pBase
            │ set(), showPoint()   │
            ├──────────────────────┤
-           │ color                │  ColorPoint 부분: pDer로만 접근 가능
+           │ color                │  ColorPoint part: accessible only through pDer
            │ setColor(),          │
            │ showColorPoint()     │
            └──────────────────────┘
@@ -290,8 +290,8 @@ classDiagram
 
 ```cpp
 class Engine { /* ... */ };
-class Car : public Engine { };    // 부적절: 자동차는 엔진의 일종이 아니다
-class Car2 { Engine engine; };    // 적절: 자동차가 엔진을 가진다
+class Car : public Engine { };    // inappropriate: a car is not a kind of engine
+class Car2 { Engine engine; };    // appropriate: a car has an engine
 ```
 
 `Car`가 `Engine`을 상속받으면 `Engine`의 public 멤버 함수가 모두 `Car`의 public 멤버가 되고, 1.4절의 업캐스팅으로 `Car` 객체를 `Engine *`로 가리킬 수도 있다. 자동차를 엔진처럼 다룰 수 있게 되는 것이므로 설계의 의미가 어긋난다. 코드를 재사용하려는 목적만 있다면 포함이 더 안전한 선택이며, 포함한 멤버 객체의 생성과 소멸 순서는 3.6절에서 다룬다.
@@ -300,7 +300,7 @@ class Car2 { Engine engine; };    // 적절: 자동차가 엔진을 가진다
 
 파생 클래스의 객체는 그 안에 기본 클래스의 객체 하나를 통째로 포함한다. 이 포함된 부분을 **기본 클래스 부분 객체(base class subobject)** 라고 하며, 단일 상속에서는 보통 파생 클래스 객체의 맨 앞에 놓이고 그 뒤에 파생 클래스가 추가한 멤버가 이어진다. 그림 2를 실제 크기와 위치로 확인하면 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -320,14 +320,14 @@ class C : public A, public B { public: int c = 30; };
 
 int main() {
     ColorPoint cp;
-    Point *pp = &cp;                                   // 업캐스팅
+    Point *pp = &cp;                                   // upcasting
     cout << "sizeof(Point)=" << sizeof(Point) << ", sizeof(ColorPoint)=" << sizeof(ColorPoint) << endl;
     cout << "&cp == pp ? " << ((void *)&cp == (void *)pp) << endl;
     cout << "color의 위치: +" << (char *)&cp.color - (char *)&cp << endl;
 
     C obj;
     A *pa = &obj;
-    B *pb = &obj;                                      // 두 번째 기본 클래스로 업캐스팅
+    B *pb = &obj;                                      // upcasting to the second base class
     cout << "sizeof(C)=" << sizeof(C) << endl;
     cout << "pa - &obj: +" << (char *)pa - (char *)&obj
          << ", pb - &obj: +" << (char *)pb - (char *)&obj << endl;
@@ -336,7 +336,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 sizeof(Point)=8, sizeof(ColorPoint)=12
 &cp == pp ? 1
 color의 위치: +8
@@ -346,13 +346,13 @@ pa->a=10, pb->b=20
 ```
 
 ```text
- ColorPoint cp (12바이트)              C obj (12바이트)
+ ColorPoint cp (12 bytes)              C obj (12 bytes)
    +0 ┌──────────┐ ◀── &cp, pp          +0 ┌──────────┐ ◀── &obj, pa
-      │ x = 1    │  Point 부분             │ a = 10   │  A 부분
+      │ x = 1    │  Point part             │ a = 10   │  A part
    +4 │ y = 2    │                      +4 ├──────────┤ ◀── pb
-   +8 ├──────────┤                         │ b = 20   │  B 부분
-      │ color = 3│  ColorPoint 부분     +8 ├──────────┤
-      └──────────┘                         │ c = 30   │  C 부분
+   +8 ├──────────┤                         │ b = 20   │  B part
+      │ color = 3│  ColorPoint part     +8 ├──────────┤
+      └──────────┘                         │ c = 30   │  C part
                                            └──────────┘
 ```
 
@@ -444,7 +444,7 @@ using namespace std;
 
 class Point {
 protected:
-    int x, y;                         // 한 점 (x, y) 좌표값
+    int x, y;                         // coordinates of a point (x, y)
 public:
     void set(int x, int y) { this->x = x; this->y = y; }
     void showPoint() { cout << "(" << x << "," << y << ")" << endl; }
@@ -456,18 +456,18 @@ public:
     void setColor(string color) { this->color = color; }
     void showColorPoint() { cout << color << ":"; showPoint(); }
     bool equals(ColorPoint p) {
-        return x == p.x && y == p.y && color == p.color;   // (1) 같은 클래스의 다른 객체 p의 protected 멤버
+        return x == p.x && y == p.y && color == p.color;   // (1) protected members of another object p of the same class
     }
 };
 
 int main() {
     Point p;
     p.set(2, 3);
-    // p.x = 5;                       // (2) 오류: main()은 Point의 protected 멤버에 접근할 수 없다
+    // p.x = 5;                       // (2) error: main() cannot access protected members of Point
     p.showPoint();
 
     ColorPoint cp, cp2;
-    // cp.x = 10;                     // (3) 오류: 파생 클래스 객체를 통해서도 마찬가지이다
+    // cp.x = 10;                     // (3) error: the same holds through a derived class object
     cp.set(3, 4);
     cp.setColor("Red");
     cp2.set(3, 4);
@@ -512,14 +512,14 @@ public:
     void showA() { cout << a; }
 };
 
-class Derived : private Base {          // Base의 setA(), showA()가 Derived 안에서 private이 된다
+class Derived : private Base {          // setA() and showA() of Base become private inside Derived
     int b;
 protected:
     void setB(int b) { this->b = b; }
 public:
     void showB() {
-        setA(5);                        // (1) 가능: Derived 자신의 private 멤버
-        showA();                        // (2) 가능
+        setA(5);                        // (1) allowed: a private member of Derived itself
+        showA();                        // (2) allowed
         cout << b;
     }
 };
@@ -528,9 +528,9 @@ class GrandDerived : private Derived {
     int c;
 protected:
     void setAB(int x) {
-        setA(x);                        // (3) 오류: Derived 안에서 private이 된 멤버
-        showA();                        // (4) 오류
-        setB(x);                        // (5) 가능: Derived의 protected 멤버
+        setA(x);                        // (3) error: a member that became private inside Derived
+        showA();                        // (4) error
+        setB(x);                        // (5) allowed: a protected member of Derived
     }
 };
 
@@ -568,15 +568,15 @@ public:
 
 class Derived : public Base {
 public:
-    // 명시적으로 Base(int) 호출
+    // Explicitly calls Base(int)
     Derived(int x, int y) : Base(x) {
         cout << "Derived(" << x << ", " << y << ")" << endl;
     }
 };
 
-// 사용
+// Usage
 Derived d(10, 20);
-// 출력:
+// Output:
 //   Base(10)
 //   Derived(10, 20)
 ```
@@ -591,7 +591,7 @@ Derived d(10, 20);
 
 파생 클래스 생성자에 기본 클래스 생성자를 지정하지 않으면, 컴파일러는 그 생성자에 기본 클래스의 기본 생성자를 호출하는 코드(`: A()`)를 묵시적으로 삽입한다. 매개변수를 가진 파생 클래스 생성자도 마찬가지이다.
 
-```cpp
+```cpp wide-ok
 class A {
 public:
     A() { cout << "생성자 A" << endl; }
@@ -600,14 +600,14 @@ public:
 
 class B : public A {
 public:
-    B() { cout << "생성자 B" << endl; }                     // B() : A()로 컴파일됨
-    B(int x) { cout << "매개변수생성자 B" << x << endl; }   // B(int x) : A()로 컴파일됨
-    B(int x, int y) : A(x + 3) { cout << "매개변수생성자 B" << x << endl; }   // A(int)를 명시적으로 선택
+    B() { cout << "생성자 B" << endl; }                     // compiled as B() : A()
+    B(int x) { cout << "매개변수생성자 B" << x << endl; }   // compiled as B(int x) : A()
+    B(int x, int y) : A(x + 3) { cout << "매개변수생성자 B" << x << endl; }   // explicitly selects A(int)
 };
 
-// 사용
-B b1(5);      // 출력: 생성자 A, 매개변수생성자 B5
-B b2(5, 0);   // 출력: 매개변수생성자 A8, 매개변수생성자 B5
+// Usage
+B b1(5);      // output: Constructor A, Param constructor B5
+B b2(5, 0);   // output: Param constructor A8, Param constructor B5
 ```
 
 ### 3.2 소멸자 체인
@@ -625,7 +625,7 @@ public:
     ~Derived() { cout << "~Derived()" << endl; }
 };
 
-// Derived 객체가 범위를 벗어날 때:
+// When a Derived object goes out of scope:
 //   ~Derived()
 //   ~Base()
 ```
@@ -639,7 +639,7 @@ public:
 
 ### 3.3 출력 추적 예제
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -689,7 +689,7 @@ int main() {
 
 **출력:**
 
-```text
+```text wide-ok
 Employee 생성자
 Manager 생성자
 이름: 홍길동
@@ -709,7 +709,7 @@ Employee 소멸자
 
 상속이 여러 단계이면 생성자는 가장 위의 기본 클래스부터, 소멸자는 가장 아래의 파생 클래스부터 실행된다. `C c;`를 선언하면 컴파일러는 `C()`가 `B()`를, `B()`가 `A()`를 먼저 호출하도록 컴파일하므로, 호출은 C, B, A 순서로 일어나지만 생성자 본문은 A, B, C 순서로 실행된다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -732,14 +732,14 @@ public:
 };
 
 int main() {
-    C c;        // c 생성
-    return 0;   // c 소멸
+    C c;        // c is created
+    return 0;   // c is destroyed
 }
 ```
 
 실행 결과는 다음과 같다.
 
-```text
+```text wide-ok
 생성자 A
 생성자 B
 생성자 C
@@ -756,14 +756,14 @@ int main() {
 using namespace std;
 
 class TV {
-    int size;   // 스크린 크기
+    int size;   // screen size
 public:
     TV() { size = 20; }
     TV(int size) { this->size = size; }
     int getSize() { return size; }
 };
 
-class WideTV : public TV {   // TV를 상속받는 WideTV
+class WideTV : public TV {   // WideTV inherits from TV
     bool videoIn;
 public:
     WideTV(int size, bool videoIn) : TV(size) {
@@ -772,8 +772,8 @@ public:
     bool getVideoIn() { return videoIn; }
 };
 
-class SmartTV : public WideTV {   // WideTV를 상속받는 SmartTV
-    string ipAddr;   // 인터넷 주소
+class SmartTV : public WideTV {   // SmartTV inherits from WideTV
+    string ipAddr;   // internet address
 public:
     SmartTV(string ipAddr, int size) : WideTV(size, true) {
         this->ipAddr = ipAddr;
@@ -782,7 +782,7 @@ public:
 };
 
 int main() {
-    // 32인치 크기에 "192.0.0.1"의 인터넷 주소를 가지는 스마트 TV 객체 생성
+    // creates a 32-inch smart TV object with internet address "192.0.0.1"
     SmartTV htv("192.0.0.1", 32);
     cout << "size=" << htv.getSize() << endl;
     cout << "videoIn=" << boolalpha << htv.getVideoIn() << endl;
@@ -807,12 +807,12 @@ IP=192.0.0.1
 ```cpp
 class A {
 public:
-    A(int x) { }                  // 매개변수가 있는 생성자만 있음: 기본 생성자 A()가 없다
+    A(int x) { }                  // only a constructor with a parameter: no default constructor A()
 };
 
 class B : public A {
 public:
-    B() { }                       // 컴파일러가 B() : A()로 바꾸려 하지만 A()가 없다
+    B() { }                       // the compiler tries to make this B() : A(), but A() does not exist
 };
 
 int main() { B b; }
@@ -834,7 +834,7 @@ nodef.cpp:8:5: error: constructor for 'B' must explicitly initialize the base cl
 
 소멸은 이 순서를 정확히 거꾸로 따른다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -857,10 +857,10 @@ public:
 };
 
 class Car : public Vehicle {
-    Wheel wheel;                  // 선언 순서: wheel이 engine보다 먼저
+    Wheel wheel;                  // order of declaration: wheel before engine
     Engine engine;
 public:
-    Car() : engine(), wheel() {   // 초기화 리스트의 순서는 실행 순서를 바꾸지 않는다
+    Car() : engine(), wheel() {   // the order of the initializer list does not change the order of execution
         cout << "Car 생성" << endl;
     }
     ~Car() { cout << "Car 소멸" << endl; }
@@ -873,7 +873,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Vehicle 생성
 Wheel 생성
 Engine 생성
@@ -905,12 +905,12 @@ public:
 
 class Derived : public Base {
 public:
-    void show() { cout << "Derived::show()" << endl; }   // Base::show()를 재정의
+    void show() { cout << "Derived::show()" << endl; }   // redefines Base::show()
 };
 
 int main() {
     Derived d;
-    d.show();   // Derived::show() 호출
+    d.show();   // calls Derived::show()
 }
 ```
 
@@ -932,7 +932,7 @@ int main() {
 class Derived : public Base {
 public:
     void show() {
-        Base::show();   // 기본 버전을 명시적으로 호출
+        Base::show();   // explicitly calls the base version
         cout << "Derived::show()" << endl;
     }
 };
@@ -942,7 +942,7 @@ public:
 
 ```cpp
 Derived d;
-d.Base::show();   // Base::show()를 직접 호출
+d.Base::show();   // calls Base::show() directly
 ```
 
 ### 4.3 이름 숨김과 using 선언
@@ -963,24 +963,24 @@ public:
 
 class Derived : public Base {
 public:
-    void print() { cout << "Derived::print()" << endl; }   // Base의 print 두 개를 모두 가린다
+    void print() { cout << "Derived::print()" << endl; }   // hides both print functions of Base
 };
 
 class Derived2 : public Base {
 public:
-    using Base::print;                                     // Base의 print를 Derived2의 범위로 가져온다
+    using Base::print;                                     // brings print of Base into the scope of Derived2
     void print() { cout << "Derived2::print()" << endl; }
 };
 
 int main() {
     Derived d;
     d.print();
-    // d.print(7);           // 오류: Derived 범위에서 찾은 print()는 인자를 받지 않는다
-    d.Base::print(7);        // 범위 지정 연산자로 직접 호출하면 가능하다
+    // d.print(7);           // error: the print() found in the scope of Derived takes no arguments
+    d.Base::print(7);        // calling directly with the scope resolution operator works
 
     Derived2 d2;
     d2.print();              // Derived2::print()
-    d2.print(7);             // using 선언으로 보이게 된 Base::print(int)
+    d2.print(7);             // Base::print(int), made visible by the using declaration
     return 0;
 }
 ```
@@ -1018,13 +1018,13 @@ public:
 };
 
 class C : public A, public B {
-    // C는 A와 B 모두로부터 상속
+    // C inherits from both A and B
 };
 
 int main() {
     C obj;
-    obj.funcA();   // A로부터
-    obj.funcB();   // B로부터
+    obj.funcA();   // from A
+    obj.funcB();   // from B
 }
 ```
 
@@ -1050,7 +1050,7 @@ classDiagram
 ```cpp
 class A : virtual public Base { };
 class B : virtual public Base { };
-class C : public A, public B { };   // Base의 복사본 하나만 존재
+class C : public A, public B { };   // only ONE copy of Base
 ```
 
 > **핵심:** 다중 상속은 복잡성을 높이고 모호성을 유발할 수 있다. 대부분의 실무 상황에서는 권장하지 않으며, 가능하면 컴포지션이나 단일 상속을 사용한다.
@@ -1073,7 +1073,7 @@ protected:
     int minus(int a, int b) { return a - b; }
 };
 
-class Calculator : public Adder, public Subtractor {   // 다중 상속
+class Calculator : public Adder, public Subtractor {   // multiple inheritance
 public:
     int calc(char op, int a, int b);
 };
@@ -1106,7 +1106,7 @@ int main() {
 
 다중 상속에서 기본 클래스의 생성자는 파생 클래스 선언의 **상속 목록에 적힌 순서**대로 실행되고, 소멸자는 그 역순으로 실행된다. 두 기본 클래스에 같은 이름의 멤버가 있으면 파생 클래스 객체로 그 이름을 쓸 때 어느 것인지 모호하므로, 범위 지정 연산자로 하나를 골라야 한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1126,7 +1126,7 @@ public:
     void stop() { cout << "통화 종료" << endl; }
 };
 
-class MusicPhone : public MP3, public MobilePhone {   // 상속 목록의 순서: MP3, MobilePhone
+class MusicPhone : public MP3, public MobilePhone {   // order of the inheritance list: MP3, MobilePhone
 public:
     MusicPhone() { cout << "MusicPhone 생성" << endl; }
     ~MusicPhone() { cout << "MusicPhone 소멸" << endl; }
@@ -1139,14 +1139,14 @@ public:
 int main() {
     MusicPhone hanPhone;
     hanPhone.dial();
-    // hanPhone.stop();         // 오류: MP3::stop()과 MobilePhone::stop() 중 어느 것인지 모호하다
-    hanPhone.MP3::stop();       // 범위 지정 연산자로 하나를 고른다
+    // hanPhone.stop();         // error: ambiguous between MP3::stop() and MobilePhone::stop()
+    hanPhone.MP3::stop();       // choose one with the scope resolution operator
     hanPhone.MobilePhone::stop();
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 MP3 생성
 MobilePhone 생성
 MusicPhone 생성
@@ -1167,7 +1167,7 @@ MP3 소멸
 
 다이아몬드 문제(그림 5)를 입출력 클래스로 구체화하면 다음과 같다. `BaseIO`는 입출력 모드 `mode`를 가지고, 입력 클래스 `In`과 출력 클래스 `Out`이 각각 `BaseIO`를 상속받으며, 입출력 클래스 `InOut`이 `In`과 `Out`을 다중 상속받는다. 먼저 `virtual` 없이 상속하면 `InOut` 객체 안에 `BaseIO`가 두 개 생긴다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1177,12 +1177,12 @@ public:
     BaseIO(int m = 0) : mode(m) { cout << "BaseIO(" << m << ") 생성" << endl; }
 };
 
-class In : public BaseIO {               // virtual 없음
+class In : public BaseIO {               // no virtual
 public:
     In() : BaseIO(1) { cout << "In 생성" << endl; }
 };
 
-class Out : public BaseIO {              // virtual 없음
+class Out : public BaseIO {              // no virtual
 public:
     Out() : BaseIO(2) { cout << "Out 생성" << endl; }
 };
@@ -1194,14 +1194,14 @@ public:
 
 int main() {
     InOut ioObj;
-    // ioObj.mode = 5;                   // 오류: 두 BaseIO 중 어느 것의 mode인지 모호하다
+    // ioObj.mode = 5;                   // error: ambiguous which of the two BaseIO objects owns mode
     cout << "In::mode=" << ioObj.In::mode << " Out::mode=" << ioObj.Out::mode << endl;
     cout << "sizeof(BaseIO)=" << sizeof(BaseIO) << " sizeof(InOut)=" << sizeof(InOut) << endl;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 BaseIO(1) 생성
 In 생성
 BaseIO(2) 생성
@@ -1215,7 +1215,7 @@ sizeof(BaseIO)=4 sizeof(InOut)=8
 
 `In`과 `Out`이 `BaseIO`를 가상 상속하면 `BaseIO`가 하나만 생긴다. 다음 입출력 클래스는 각 클래스의 멤버(`readPos`, `writePos`, `safe`)와 생성 메시지를 출력하는 생성자를 가진다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -1225,13 +1225,13 @@ public:
     BaseIO(int m = 0) : mode(m) { cout << "BaseIO(" << m << ") 생성" << endl; }
 };
 
-class In : virtual public BaseIO {       // In은 BaseIO를 가상 상속
+class In : virtual public BaseIO {       // In inherits BaseIO virtually
 public:
     int readPos = 0;
     In() : BaseIO(1) { cout << "In 생성" << endl; }
 };
 
-class Out : virtual public BaseIO {      // Out은 BaseIO를 가상 상속
+class Out : virtual public BaseIO {      // Out inherits BaseIO virtually
 public:
     int writePos = 0;
     Out() : BaseIO(2) { cout << "Out 생성" << endl; }
@@ -1240,7 +1240,7 @@ public:
 class InOut : public In, public Out {
 public:
     bool safe = false;
-    InOut() : BaseIO(3) { cout << "InOut 생성" << endl; }   // 가상 기본 클래스는 가장 아래의 파생 클래스가 생성
+    InOut() : BaseIO(3) { cout << "InOut 생성" << endl; }   // the most derived class constructs the virtual base class
 };
 
 int main() {
@@ -1248,14 +1248,14 @@ int main() {
     ioObj.readPos = 10;
     ioObj.writePos = 20;
     ioObj.safe = true;
-    ioObj.mode = 5;                      // BaseIO가 하나뿐이므로 모호하지 않다
+    ioObj.mode = 5;                      // only one BaseIO exists, so this is not ambiguous
     cout << "mode=" << ioObj.mode << " In::mode=" << ioObj.In::mode
          << " Out::mode=" << ioObj.Out::mode << endl;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 BaseIO(3) 생성
 In 생성
 Out 생성
@@ -1264,11 +1264,11 @@ mode=5 In::mode=5 Out::mode=5
 ```
 
 ```text
-ioObj (InOut 객체)
-  In 부분       readPos  = 10
-  Out 부분      writePos = 20
-  InOut 부분    safe     = true
-  BaseIO 부분   mode     = 5      ← In과 Out이 함께 쓰는 하나의 BaseIO
+ioObj (InOut object)
+  In part       readPos  = 10
+  Out part      writePos = 20
+  InOut part    safe     = true
+  BaseIO part   mode     = 5      ← the single BaseIO shared by In and Out
 ```
 
 *그림 6. 가상 상속을 사용한 InOut 객체의 구성*
@@ -1281,18 +1281,18 @@ ioObj (InOut 객체)
 
 가상 상속을 하면 공통 기본 클래스가 하나로 합쳐지지만, 그 대신 객체가 조금 커진다. 5.3절의 입출력 클래스를 멤버만 남겨 두 방식의 크기를 비교하면 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 class BaseIO { public: int mode = 0; };
 class In1 : public BaseIO { public: int readPos = 0; };
 class Out1 : public BaseIO { public: int writePos = 0; };
-class InOut1 : public In1, public Out1 { };                 // 가상 상속 없음
+class InOut1 : public In1, public Out1 { };                 // no virtual inheritance
 
 class In2 : virtual public BaseIO { public: int readPos = 0; };
 class Out2 : virtual public BaseIO { public: int writePos = 0; };
-class InOut2 : public In2, public Out2 { };                 // 가상 상속
+class InOut2 : public In2, public Out2 { };                 // virtual inheritance
 
 int main() {
     cout << "가상 상속 없음: sizeof(InOut1)=" << sizeof(InOut1) << endl;
@@ -1301,7 +1301,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 가상 상속 없음: sizeof(InOut1)=16
 가상 상속:      sizeof(InOut2)=32
 ```
@@ -1327,12 +1327,12 @@ class Base final {
     // ...
 };
 
-// class Derived : public Base { };  // 오류: Base가 final로 표시됨
+// class Derived : public Base { };  // ERROR: Base is marked final
 ```
 
 **함수 오버라이딩 방지:**
 
-```cpp
+```cpp wide-ok
 class Animal {
 public:
     virtual void speak() { }
@@ -1340,12 +1340,12 @@ public:
 
 class Dog : public Animal {
 public:
-    void speak() final { cout << "멍!" << endl; }  // 더 이상 오버라이딩 불가
+    void speak() final { cout << "멍!" << endl; }  // no further override allowed
 };
 
 class Puppy : public Dog {
 public:
-    // void speak() { }   // 오류: Dog::speak()가 final로 표시됨
+    // void speak() { }   // ERROR: Dog::speak() is marked final
 };
 ```
 
@@ -1372,8 +1372,8 @@ public:
 
 class Derived : public Base {
 public:
-    void display() const override { }   // OK: Base::display()를 올바르게 오버라이딩
-    // void dispaly() const override { } // 오류: 오타, Base에 오버라이딩할 함수 없음
+    void display() const override { }   // OK: correctly overrides Base::display()
+    // void dispaly() const override { } // ERROR: typo, no such function in Base to override
 };
 ```
 
@@ -1383,7 +1383,7 @@ public:
 
 C++11에서는 `using` 선언을 통해 파생 클래스가 기본 클래스의 생성자를 **상속받을** 수 있다. 수동으로 전달 생성자를 작성할 필요가 없어진다.
 
-```cpp
+```cpp wide-ok
 class Base {
 public:
     Base(int x) { cout << "Base(int): " << x << endl; }
@@ -1393,24 +1393,24 @@ public:
 
 class Derived : public Base {
 public:
-    using Base::Base;   // Base의 모든 생성자를 상속
+    using Base::Base;   // inherit ALL constructors from Base
 
-    // Derived만의 생성자도 추가 가능
+    // Derived can still add its own constructors
     Derived() : Base(0) { cout << "Derived 기본 생성자" << endl; }
 };
 
 int main() {
-    Derived d1(42);          // 상속된 생성자를 통해 Base(int) 호출
-    Derived d2(1, 2);        // 상속된 생성자를 통해 Base(int, int) 호출
-    Derived d3("hello");     // 상속된 생성자를 통해 Base(string) 호출
-    Derived d4;              // Derived 자체의 기본 생성자 호출
+    Derived d1(42);          // calls Base(int) via inherited constructor
+    Derived d2(1, 2);        // calls Base(int, int) via inherited constructor
+    Derived d3("hello");     // calls Base(string) via inherited constructor
+    Derived d4;              // calls Derived's own default constructor
     return 0;
 }
 ```
 
 실행 결과는 다음과 같다. `d4`는 `Derived()`가 멤버 초기화 리스트에서 `Base(0)`을 먼저 호출하므로 `Base(int): 0`이 먼저 출력된다.
 
-```text
+```text wide-ok
 Base(int): 42
 Base(int, int): 1, 2
 Base(string): hello
@@ -1421,7 +1421,7 @@ Derived 기본 생성자
 **`using Base::Base` 없이는** 각 기본 클래스 생성자에 대해 전달 생성자를 작성해야 한다.
 
 ```cpp
-// 번거로운 수동 전달 (C++11 이전 스타일)
+// Tedious manual forwarding (pre-C++11 style)
 class Derived : public Base {
 public:
     Derived(int x) : Base(x) { }
@@ -1450,7 +1450,7 @@ public:
 
 class Derived : public Base {
 public:
-    Derived(int v) : x(v) { }      // 잘못: 기본 클래스의 멤버를 직접 초기화
+    Derived(int v) : x(v) { }      // wrong: initializes a base class member directly
 };
 ```
 
@@ -1467,7 +1467,7 @@ class Hidden : private Base { };
 
 int main() {
     Hidden h;
-    Base *p = &h;                  // 잘못: private 기본 클래스로 업캐스팅
+    Base *p = &h;                  // wrong: upcasting to a private base class
 }
 ```
 

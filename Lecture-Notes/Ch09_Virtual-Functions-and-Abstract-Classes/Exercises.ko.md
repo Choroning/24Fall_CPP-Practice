@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 9
 
@@ -58,7 +58,7 @@
 
 **예시 코드:**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -71,12 +71,12 @@ int main() {
     p[3] = new SecondGrade("도우너", 80, 90, 60, 100);
 
     for (int i = 0; i < 4; i++) {
-        // 기본 클래스 포인터 p를 사용하여 displayGrade()를 올바르게 구현하시오.
-        [ 빈칸 ]
+        // Implement displayGrade() correctly using the base class pointer p.
+        [ blank ]
     }
 
-    // delete 연산자를 사용해 동적할당 영역에 대한 반환 코드를 작성하시오.
-    [ 빈칸 ]
+    // Write the code that releases the dynamically allocated memory using the delete operator.
+    [ blank ]
 
     return 0;
 }
@@ -84,7 +84,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 [1학년]
 이름: 고길동
 국어: 80
@@ -154,9 +154,9 @@ Program ended with exit code: 0
 2. `Convert` 클래스의 멤버함수 `compute()`와 `display()`는 순수 가상함수로 선언하라.
 3. 각 파생 클래스의 변환 공식은 아래와 같다.
    ```text
-   LtoG 클래스:   갤런(G) = 리터(L) / 3.7854
-   CtoF 클래스:   화씨(F) = 섭씨(C) * 9 / 5 + 32
-   MtoKm 클래스:  킬로미터(Km) = 마일(M) * 1.609344
+   LtoG class:   gallons (G) = liters (L) / 3.7854
+   CtoF class:   Fahrenheit (F) = Celsius (C) * 9 / 5 + 32
+   MtoKm class:  kilometers (Km) = miles (M) * 1.609344
    ```
 4. `compute()` 함수는 `before` 값을 변환하여 `after`에 저장하고, `display()` 함수는 변환 결과를 실행 예시와 같은 형식으로 출력하도록 작성하라.
 5. 클래스 설계도에 제시된 요소 외에 추가로 멤버변수와 멤버함수를 선언하거나 정의할 수 없다.
@@ -174,15 +174,15 @@ int main() {
     };
 
     for (int i = 0; i < 3; i++) {
-        // 기본 클래스 포인터 p를 사용하여 단위 변환을 수행하시오.
-        [ 빈칸 ]
+        // Perform the unit conversion using the base class pointer p.
+        [ blank ]
 
-        // 기본 클래스 포인터 p를 사용하여 변환 결과를 출력하시오.
-        [ 빈칸 ]
+        // Print the conversion result using the base class pointer p.
+        [ blank ]
     }
 
-    // delete 연산자를 사용해 동적할당 영역에 대한 반환 코드를 작성하시오.
-    [ 빈칸 ]
+    // Write the code that releases the dynamically allocated memory using the delete operator.
+    [ blank ]
 
     return 0;
 }
@@ -190,7 +190,7 @@ int main() {
 
 **실행 예시:**
 
-```text
+```text wide-ok
 23.2 마일 = 37.3368 킬로미터
 10.3 리터 = 2.72098 갤런
 섭씨 24.5도 = 화씨 76.1도
@@ -293,7 +293,7 @@ public:
 class B : public A {
 public:
     void g() {
-        // 빈칸
+        // blank
     }
     void f() { cout << "B::f() called" << endl; }
 };
@@ -317,7 +317,7 @@ public:
 
 **문제:** 다음은 `Person` 클래스와 파생 클래스 `Student`를 작성한 사례이다.
 
-```cpp
+```cpp wide-ok
 class Person {
     int id;
 public:

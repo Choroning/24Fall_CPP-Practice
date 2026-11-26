@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 함수 중복이 성립하는 조건을 설명하고 리턴 타입만 다른 함수가 중복되지 않는 이유를 설명할 수 있다
@@ -56,7 +56,7 @@
 
 ```cpp
 int sum(int a, int b) { return a + b; }
-double sum(int a, int b) { return (double)(a + b); }   // 리턴 타입만 다름
+double sum(int a, int b) { return (double)(a + b); }   // Differs only in return type
 int main() { return sum(2, 5); }
 ```
 
@@ -73,9 +73,9 @@ error: functions that differ only in their return type cannot be overloaded
 
 ```cpp
 int main() {
-    int x = big(3, 5);          // 큰 값 5가 기준값 100보다 작으므로 5
-    int y = big(300, 60);       // 큰 값 300이 기준값 100보다 크므로 100
-    int z = big(30, 60, 50);    // 큰 값 60이 기준값 50보다 크므로 50
+    int x = big(3, 5);          // The larger value 5 is below the limit 100, so 5
+    int y = big(300, 60);       // The larger value 300 exceeds the limit 100, so 100
+    int z = big(30, 60, 50);    // The larger value 60 exceeds the limit 50, so 50
     cout << x << ' ' << y << ' ' << z << endl;
     return 0;
 }
@@ -87,12 +87,12 @@ int main() {
 #include <iostream>
 using namespace std;
 
-int big(int a, int b, int max) {        // 큰 값이 max보다 크면 max 리턴
+int big(int a, int b, int max) {        // Return max if the larger value exceeds max
     int m = (a > b) ? a : b;
     return (m > max) ? max : m;
 }
 
-int big(int a, int b) {                 // 기준값을 100으로 두는 중복 함수
+int big(int a, int b) {                 // Overload that uses 100 as the limit
     return big(a, b, 100);
 }
 
@@ -115,7 +115,7 @@ int main() {
 #include <iostream>
 using namespace std;
 
-int big(int a, int b, int max = 100) {  // max를 생략하면 100
+int big(int a, int b, int max = 100) {  // max is 100 when omitted
     int m = (a > b) ? a : b;
     return (m > max) ? max : m;
 }
@@ -146,12 +146,12 @@ int main() {
 #include <iostream>
 using namespace std;
 
-int big(int a, int b, int max = 100) {      // 정수 버전
+int big(int a, int b, int max = 100) {      // integer version
     int m = (a > b) ? a : b;
     return (m > max) ? max : m;
 }
 
-double big(double a, double b, double max = 100.0) {   // 실수 버전: 타입이 달라 중복이 필요하다
+double big(double a, double b, double max = 100.0) {   // floating-point version: overloading is needed because the types differ
     double m = (a > b) ? a : b;
     return (m > max) ? max : m;
 }
@@ -220,13 +220,13 @@ public:
     void show() { cout << id << ' ' << weight << ' ' << name << endl; }
 };
 
-Person::Person() {                      // 인자 없음: 모든 값을 기본값으로
+Person::Person() {                      // No arguments: all values default
     id = 1;
     weight = 20.5;
     name = "Grace";
 }
 
-Person::Person(int id, string name) {   // 몸무게만 기본값으로
+Person::Person(int id, string name) {   // Only the weight defaults
     this->id = id;
     this->name = name;
     weight = 20.5;

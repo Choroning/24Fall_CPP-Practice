@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -39,23 +39,23 @@ The constructor of `Board` is private, so no object can be created, and the data
 
 **Code:** [Lab_Q1.cpp](../../Coursework/Lab06_Overloading-and-Static-Members/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C06Q1.cpp
- * @brief   Q1. 게시판
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Bulletin board
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
 #include <iostream>
 #include <string>
-#define MAX_NO 5        // 게시물의 최대 개수
+#define MAX_NO 5        // maximum number of posts
 using namespace std;
 
 class Board {
-    static int no;       // 현재 게시물의 개수
+    static int no;       // current number of posts
     static string board[MAX_NO];
-    Board() {}           // private 접근 제어로 외부에서 객체 생성 방지
+    Board() {}           // private access control prevents creating objects from outside
 public:
     static void add(string t);
     static void del(int i);
@@ -64,7 +64,7 @@ public:
     static void modify(int no, string newtext);
 };
 
-// 각각의 멤버 함수 정의
+// definitions of each member function
 void Board::add(string t) {
     if (no < MAX_NO) {
         board[no] = t;
@@ -122,7 +122,7 @@ void Board::modify(int no, string newtext) {
 }
 
 
-// static 멤버 변수 외부 선언
+// out-of-class definition of the static member variable
 int Board::no = 0;
 string Board::board[MAX_NO] = {};
 
@@ -137,18 +137,18 @@ int main() {
     Board::add("수업시간에 확인받지 못한 경우에만 업로드하면 됩니다.");
     Board::print();
 
-    // add() 오류 사례 - 게시물 최대 개수 초과
+    // add() error case - maximum number of posts exceeded
     Board::add("소스코드는 압축 없이 개별 파일로 업로드하세요.");
     Board::modify(3, "(수정) 6장 실습과제는 이번주 금요일까지 온라인 제출하세요.");
     Board::print();
 
-    Board::del(5);       // del() 오류 사례 - 존재하지 않는 게시물 삭제 요청
+    Board::del(5);       // del() error case - request to delete a post that does not exist
     Board::del(2);
     Board::print();
     Board::del(0);
     Board::print();
 
-    // modify() 오류 사례 - 존재하지 않는 게시물
+    // modify() error case - post that does not exist
     Board::modify(4, "프로그램 제출기한 엄수바랍니다.");
     Board::add("실습과제 수행 시 PL센터의 도움을 받을 수 있습니다.");
     Board::print();
@@ -176,7 +176,7 @@ Each function works as follows.
 
 The following is a `del()` with both problems fixed. It is a corrected implementation for comparison, not the code in the Lab file; run with the same `main()`, it produces the same output without any out-of-bounds access.
 
-```cpp
+```cpp wide-ok
 void Board::del(int i) {
     if (i < 0 || i >= no) {
         cout << "삭제 실패! 존재하지 않는 게시물입니다.\n" << endl;
@@ -203,11 +203,11 @@ Handling both calls with one function requires a default value that distinguishe
 
 **Code:** [Lab_Q2.cpp](../../Coursework/Lab06_Overloading-and-Static-Members/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C06Q2.cpp
- * @brief   Q2. 구구단
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Multiplication table
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
@@ -234,8 +234,8 @@ void print99(int i = 19) {
 }
 
 int main() {
-    print99(3);     // 3단 출력
-    print99();      // 1 - 9단(전체) 출력
+    print99(3);     // print the 3 times table
+    print99();      // print the 1 - 9 times tables (all)
     
     return 0;
 }
@@ -378,6 +378,6 @@ int main() {
 
 **Answer:** ③
 
-**Explanation:** The left side of the scope resolution operator `::` must be a class name, so `StaticTest::getA()` (①) is correct, but `s::getA()`, which uses an object name, is a compile error. A static member function can also be called through an object, so `s.getA()` (②) and `p->getA()` (④) are correct as well ([Chapter 6, Section 3.2](Concepts_Lecture.md#32-accessing-static-members)). Even when it is called through an object, the single static member of the class is used regardless of that object.
+**Explanation:** The left side of the scope resolution operator `::` must be a class name, so `StaticTest::getA()` ((1)) is correct, but `s::getA()`, which uses an object name, is a compile error. A static member function can also be called through an object, so `s.getA()` ((2)) and `p->getA()` ((4)) are correct as well ([Chapter 6, Section 3.2](Concepts_Lecture.md#32-accessing-static-members)). Even when it is called through an object, the single static member of the class is used regardless of that object.
 
 > **Note:** This class only declares `static int a;` and does not define it. To link a program that actually calls `getA()`, a definition such as `int StaticTest::a;` must be placed outside the class; without it the code compiles, but the linker reports that it cannot find `StaticTest::a` ([Chapter 6, Section 3.1](Concepts_Lecture.md#31-static-member-variables)).

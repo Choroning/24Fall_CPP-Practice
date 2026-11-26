@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -68,8 +68,8 @@ Each of the four solutions puts, in one file, the header includes, the class def
 ```cpp
 /**
  * @file    A2Q1.cpp
- * @brief   Q1. 포인터로 다루는 Complex 객체 배열 (5주차 문제 5-2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. An array of Complex objects handled through pointers (Week 5, Problem 5-2)
+ * @author  Cheolwon Park
  * @date    2024-10-03
  */
 
@@ -175,11 +175,11 @@ When the second `for` loop starts, the array and the pointer look as follows. `p
 
 ### 3.1 Full Code
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A2Q2.cpp
- * @brief   Q2. 포인터로 객체를 참조하는 자유 코드
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Free-form code that refers to objects through pointers
+ * @author  Cheolwon Park
  * @date    2024-10-03
  */
 
@@ -258,8 +258,8 @@ int main() {
 ```cpp
 /**
  * @file    A2Q3.cpp
- * @brief   Q3. 정적 배열과 동적 배열 (5주차 강의자료 p.15 코드 분석)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. Static and dynamic arrays (Week 5 lecture slides p.15, code analysis)
+ * @author  Cheolwon Park
  * @date    2024-10-03
  */
 
@@ -272,14 +272,14 @@ int main()
     cout << "Input size: ";
     cin >> size;
     
-    // int arrStatic[size] = { }; 일반 변수: 가능한가?
+    // int arrStatic[size] = { }; an ordinary variable: is it allowed?
     int arrStatic[4] = { 1, 3, 5 };
     
     for (int i = 0; i < 4; i++)
         cout << arrStatic[i] << ' ';
     cout << endl;
     
-    // 동적 메모리는 가변 길이 배열 선언 가능
+    // dynamic memory allows a variable-length array
     int* pDynamic = new int[size];
     
     for (int i = 0; i < size; i++)
@@ -337,8 +337,8 @@ int main()
 ```cpp
 /**
  * @file    A2Q4.cpp
- * @brief   Q4. this 포인터를 리턴하는 메서드 체이닝 자유 코드
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q4. Free-form code for method chaining that returns the this pointer
+ * @author  Cheolwon Park
  * @date    2024-10-03
  */
 

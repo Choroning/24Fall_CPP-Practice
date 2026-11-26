@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -57,8 +57,8 @@
 ```cpp
 /**
  * @file    A5Q1.cpp
- * @brief   Q1. 자기 참조를 리턴하는 Accumulator 클래스 (10주차 실습 2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The Accumulator class that returns a self reference (Week 10, Lab 2)
+ * @author  Cheolwon Park
  * @date    2024-11-07
  */
 
@@ -79,8 +79,8 @@ Accumulator& Accumulator::add(int n) {
 
 int main() {
     Accumulator acc(10);
-    acc.add(5).add(6).add(7);   // acc의 value 멤버가 28이 된다.
-    cout << acc.get() << endl;  // 28 출력
+    acc.add(5).add(6).add(7);   // the value member of acc becomes 28.
+    cout << acc.get() << endl;  // prints 28
 }
 ```
 
@@ -124,11 +124,11 @@ int main() {
 
 ### 3.1 전체 코드
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A5Q2.cpp
- * @brief   Q2. 깊은 복사 생성자를 갖춘 Book 클래스 (10주차 실습 3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The Book class with a deep-copy constructor (Week 10, Lab 3)
+ * @author  Cheolwon Park
  * @date    2024-11-07
  */
 

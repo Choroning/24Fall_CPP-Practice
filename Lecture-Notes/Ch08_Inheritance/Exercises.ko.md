@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -37,7 +37,7 @@
 
 **프로그램 요구사항**
 
-- [ 빈칸 ]을 완성하되, 주어진 예시 코드는 변경할 수 없다.
+- `[ blank ]`를 완성하되, 주어진 예시 코드는 변경할 수 없다.
 
 **예시 코드**
 
@@ -56,24 +56,24 @@ protected:
 };
 
 class ColorPoint : public Point {
-    // ColorPoint 클래스 정의
-    [ 빈칸 ]
+    // definition of the ColorPoint class
+    [ blank ]
 };
 
 int main() {
-    ColorPoint cp1(5, 5, "RED");  // 색상 "RED", 위치 (5, 5)로 초기화
+    ColorPoint cp1(5, 5, "RED");  // color "RED", position (5, 5)
     cp1.show();
-    cp1.setPoint(10, 20);         // 위치 (10, 20)으로 설정
-    cp1.setColor("BLUE");         // 색상 "BLUE"로 설정
+    cp1.setPoint(10, 20);         // sets position to (10, 20)
+    cp1.setColor("BLUE");         // sets color to "BLUE"
     cp1.show();
 
-    ColorPoint cp2(5, 5);         // 색상 "BLACK", 위치 (5, 5)로 초기화
+    ColorPoint cp2(5, 5);         // color "BLACK", position (5, 5)
     cp2.show();
-    cp2.setPoint(3, 7);           // 위치 (3, 7)로 설정
-    cp2.setColor("GREEN");        // 색상 "GREEN"으로 설정
+    cp2.setPoint(3, 7);           // sets position to (3, 7)
+    cp2.setColor("GREEN");        // sets color to "GREEN"
     cp2.show();
 
-    ColorPoint zeroPoint;         // 색상 "BLACK", 위치 (0, 0)로 초기화
+    ColorPoint zeroPoint;         // color "BLACK", position (0, 0)
     zeroPoint.show();
 
     return 0;
@@ -82,7 +82,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 RED색으로 (5, 5)에 위치한 점입니다.
 BLUE색으로 (10, 20)에 위치한 점입니다.
 BLACK색으로 (5, 5)에 위치한 점입니다.
@@ -116,18 +116,18 @@ Program ended with exit code: 0
 
 **예시 코드**
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 int main() {
-    // 이름, 국어, 정보, 수학 점수 초기화
+    // initializes name and Korean, informatics, and math scores
     FirstGrade f("홍길동", 90, 81, 88);
 
-    // 이름, 국어, 정보, 과학, 도덕 점수 초기화
+    // initializes name and Korean, informatics, science, and ethics scores
     SecondGrade s("장영실", 73, 91, 99, 68);
     
-    // 이름, 국어, 정보, 영어, 한국사 점수 초기화
+    // initializes name and Korean, informatics, English, and Korean history scores
     ThirdGrade t("정도전", 81, 53, 80, 96);
     
     f.display();
@@ -140,7 +140,7 @@ int main() {
 
 **실행 예시**
 
-```text
+```text wide-ok
 이름: 홍길동
 국어: 90
 정보: 81
@@ -242,10 +242,10 @@ public:
 int main() {
     A a;
     B b;
-    a.x = 3;      // ①
-    b.y = 3;      // ②
-    a.setX(5);    // ③
-    b.setX(5);    // ④
+    a.x = 3;      // (1)
+    b.y = 3;      // (2)
+    a.setX(5);    // (3)
+    b.setX(5);    // (4)
 }
 ```
 
@@ -306,7 +306,7 @@ dp = ap;
 
 **문제:** 다음 코드에 대해 물음에 답하라.
 
-```cpp
+```cpp wide-ok
 class A {
 public:
     A(int x) { cout << "생성자 A " << x << endl; }

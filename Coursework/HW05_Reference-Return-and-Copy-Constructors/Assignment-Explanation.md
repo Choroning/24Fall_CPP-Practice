@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -148,7 +148,7 @@ Three points can be considered to make the code more robust.
 
 ### 3.3 Output and Review
 
-```text
+```text wide-ok
 명품c++ 10000원
 명품자바 12000원
 ```

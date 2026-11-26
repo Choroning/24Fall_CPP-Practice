@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 식의 값 범주(lvalue, xvalue, prvalue)를 구별하고 rvalue 참조가 어떤 식에 결합하는지 판단할 수 있다
@@ -73,12 +73,12 @@
 ```cpp
 vector<string> makeNames() {
     vector<string> v;
-    // ... 원소를 10만 개 넣는다
+    // ... puts 100,000 elements in
     return v;
 }
 
 vector<string> names;
-names = makeNames();      // 리턴된 임시 객체의 내용을 names로 옮겨야 한다
+names = makeNames();      // the contents of the returned temporary must be moved into names
 ```
 
 C++03까지는 `names = makeNames();`가 복사 대입으로 처리되었다. 임시 `vector`의 원소 10만 개와 각 문자열의 문자를 모두 새로 할당하여 복사한 뒤, 바로 다음 순간 임시 객체가 소멸하면서 원본을 모두 해제한다. 결과적으로 같은 내용을 한 번 만들었다가 버리는 일을 10만 번 넘게 반복한다.
@@ -88,13 +88,13 @@ C++03까지는 `names = makeNames();`가 복사 대입으로 처리되었다. �
 원본이 곧 사라진다면, 원본이 가진 힙 메모리를 새 객체가 그대로 넘겨받고 원본은 빈 상태로 두면 된다. 할당과 복사 없이 포인터 몇 개만 바꾸면 끝난다.
 
 ```text
-복사 (깊은 복사)
-원본 a:    data ──► [1][2][3]
-새 객체 b: data ──► [1][2][3]   (새로 할당하여 복사, a와 b가 각자의 배열을 가짐)
+Copy (deep copy)
+original a: data ──► [1][2][3]
+new b:      data ──► [1][2][3]   (newly allocated and copied; a and b each own an array)
 
-이동
-원본 a:    data ──► nullptr     (원본은 빈 상태가 됨)
-새 객체 b: data ──► [1][2][3]   (a가 가리키던 배열을 포인터만 바꾸어 가져옴)
+Move
+original a: data ──► nullptr     (the source is left empty)
+new b:      data ──► [1][2][3]   (takes the array that a pointed to by moving the pointer)
 ```
 
 *그림 1. 깊은 복사와 이동의 차이*
@@ -182,7 +182,7 @@ void take(string&&)       { cout << "string&&      (rvalue)" << endl; }
 
 string s = "name";
 const string cs = "fixed";
-string&& r = make();                         // r은 이름이 있는 rvalue 참조이다
+string&& r = make();                         // r is a named rvalue reference
 ```
 
 ```text
@@ -224,9 +224,9 @@ s after the call   = name
 ### 3.1 이동 생성자
 
 ```cpp
-Buffer(Buffer&& o) noexcept : n(o.n), data(o.data) {     // 4. 이동 생성자
+Buffer(Buffer&& o) noexcept : n(o.n), data(o.data) {     // 4. move constructor
     o.n = 0;
-    o.data = nullptr;                        // 원본을 비어 있지만 올바른 상태로 둔다
+    o.data = nullptr;                        // leaves the source empty but valid
     cout << "  move ctor(" << n << ")" << endl;
 }
 ```
@@ -239,9 +239,9 @@ Buffer(Buffer&& o) noexcept : n(o.n), data(o.data) {     // 4. 이동 생성자
 ### 3.2 이동 대입 연산자
 
 ```cpp
-Buffer& operator=(Buffer&& o) noexcept {                 // 5. 이동 대입 연산자
+Buffer& operator=(Buffer&& o) noexcept {                 // 5. move assignment
     if (this != &o) {
-        delete[] data;                       // 자신이 가진 자원을 먼저 해제한다
+        delete[] data;                       // releases its own resource first
         data = o.data;
         n = o.n;
         o.data = nullptr;
@@ -262,7 +262,7 @@ Buffer& operator=(Buffer&& o) noexcept {                 // 5. 이동 대입 연
 Buffer a(3);
 Buffer b = a;                                // 1
 Buffer c = std::move(a);                     // 2
-b = makeBuffer(5);                           // 3: makeBuffer는 지역 Buffer local(n)을 리턴한다
+b = makeBuffer(5);                           // 3: makeBuffer returns a local Buffer local(n)
 Buffer d = Buffer(7);                        // 4
 vector<Buffer> v;
 v.reserve(2);
@@ -359,7 +359,7 @@ v.push_back(std::move(c));
 `string`, `vector`, `unique_ptr`, 파일 스트림처럼 자원 관리만 하는 클래스를 멤버로 두면 컴파일러가 만드는 버전이 멤버별로 복사하고 이동하며, 각 멤버는 자신의 자원을 올바르게 다룬다. [Example_RuleOfZero.cpp](Example_RuleOfZero.cpp)의 두 클래스는 특수 멤버 함수를 하나도 선언하지 않는다.
 
 ```cpp
-class Playlist {                                 // 다섯 함수를 하나도 선언하지 않는다
+class Playlist {                                 // declares none of the five special functions
     string title;
     vector<string> songs;
 public:
@@ -368,7 +368,7 @@ public:
     // ...
 };
 
-class Owner {                                    // unique_ptr 때문에 이동만 가능하다
+class Owner {                                    // unique_ptr makes the class move-only
     unique_ptr<Playlist> list;
 public:
     explicit Owner(string t) : list(make_unique<Playlist>(std::move(t))) {}
@@ -396,11 +396,11 @@ o1 empty true, o2 empty false
 ```cpp
 class Logger {
 public:
-    Logger() = default;                          // 컴파일러가 만드는 버전을 명시적으로 요청한다
-    virtual ~Logger() = default;                 // 가상 소멸자를 두면서 내용은 기본 버전으로
-    Logger(const Logger&) = delete;              // 복사 금지
+    Logger() = default;                          // explicitly requests the compiler-generated version
+    virtual ~Logger() = default;                 // a virtual destructor with the default body
+    Logger(const Logger&) = delete;              // no copying
     Logger& operator=(const Logger&) = delete;
-    Logger(Logger&&) = default;                  // 소멸자를 선언했으므로 이동은 직접 요청해야 한다
+    Logger(Logger&&) = default;                  // the destructor was declared, so moves must be requested
     Logger& operator=(Logger&&) = default;
 };
 ```
@@ -499,10 +499,10 @@ void sink(const string&) { cout << "copy path" << endl; }
 void sink(string&&)      { cout << "move path" << endl; }
 
 template <typename T>
-void relayWrong(T&& arg) { sink(arg); }                      // arg는 이름이 있으므로 항상 lvalue이다
+void relayWrong(T&& arg) { sink(arg); }                      // arg has a name: always an lvalue
 
 template <typename T>
-void relay(T&& arg) { sink(std::forward<T>(arg)); }          // 원래의 값 범주를 되살린다
+void relay(T&& arg) { sink(std::forward<T>(arg)); }          // restores the original category
 ```
 
 ```text
@@ -521,8 +521,8 @@ relay(string("t")):       move path
 ```cpp
 vector<Point> v;
 v.reserve(4);
-v.push_back(Point(1, 2));                    // 임시 객체를 만든 뒤 이동한다
-v.emplace_back(3, 4);                        // 3과 4를 생성자에 전달한다
+v.push_back(Point(1, 2));                    // builds a temporary, then moves it
+v.emplace_back(3, 4);                        // forwards 3 and 4 to the constructor
 ```
 
 ```text
@@ -565,10 +565,10 @@ auto t1 = createTask("write report");
 show(*t1);
 
 vector<unique_ptr<Task>> queue;
-queue.push_back(std::move(t1));              // t1은 널이 된다
+queue.push_back(std::move(t1));              // t1 becomes null
 queue.push_back(createTask("send mail"));
 
-consume(std::move(queue[0]));                // consume 안에서 소멸한다
+consume(std::move(queue[0]));                // destroyed inside consume
 cout << "  after consume" << endl;
 ```
 
@@ -605,8 +605,8 @@ struct FileCloser {
 {
     unique_ptr<FILE, FileCloser> log(fopen("log.txt", "w"));
     if (log)
-        fputs("first line\n", log.get());    // get()으로 C 함수에 넘길 원시 포인터를 얻는다
-}                                            // 여기서 FileCloser가 실행된다
+        fputs("first line\n", log.get());    // get() gives the raw pointer for C functions
+}                                            // FileCloser runs here
 ```
 
 블록을 벗어나면 `fclose called`가 출력되고, 실행한 디렉터리에 만들어진 `log.txt`에는 `first line`이 기록된다. `fopen()`이 실패하여 널을 리턴한 경우에는 `unique_ptr`가 널을 가지며, 널인 `unique_ptr`는 소멸할 때 삭제자를 호출하지 않는다[1]. 같은 방식으로 운영체제의 핸들, 라이브러리가 만든 객체를 해제 함수와 함께 관리할 수 있다.
@@ -624,10 +624,10 @@ struct FileCloser {
 ```cpp
 struct Node {
     string name;
-    shared_ptr<Node> next;                       // 소유하는 연결
-    weak_ptr<Node> prev;                         // 소유하지 않는 역방향 연결
-    shared_ptr<Node> badPrev;                    // 소유하는 역방향 연결: 순환을 만든다
-    // 생성자와 소멸자는 이름을 출력한다
+    shared_ptr<Node> next;                       // owning link
+    weak_ptr<Node> prev;                         // non-owning link back
+    shared_ptr<Node> badPrev;                    // owning link back: creates a cycle
+    // the constructor and destructor print the name
 };
 
 {
@@ -635,7 +635,7 @@ struct Node {
     auto b = make_shared<Node>("B");
     a->next = b;
     b->badPrev = a;
-}                                                // A와 B는 소멸하지 않는다
+}                                                // A and B are never destroyed
 ```
 
 ```mermaid
@@ -670,9 +670,9 @@ weak_ptr<Node> watcher;
     auto c = make_shared<Node>("C");
     auto d = make_shared<Node>("D");
     c->next = d;
-    d->prev = c;                             // C의 카운트를 늘리지 않는다
+    d->prev = c;                             // does not raise C's count
     watcher = d;
-    if (shared_ptr<Node> p = d->prev.lock())  // lock()은 shared_ptr이나 널을 준다
+    if (shared_ptr<Node> p = d->prev.lock())  // lock() gives a shared_ptr or null
         cout << "  D's previous node is " << p->name << endl;
 }
 cout << "  end of block 2, watcher expired = " << boolalpha << watcher.expired() << endl;
@@ -719,13 +719,13 @@ cout << "  end of block 2, watcher expired = " << boolalpha << watcher.expired()
 다음 `Multiply`는 두 정수를 곱하고 호출 횟수를 세는 함수 객체이다.
 
 ```cpp
-struct Multiply {                                // 함수 객체: operator()를 가진 클래스
+struct Multiply {                                // a function object: a class with operator()
     int calls = 0;
     int operator()(int a, int b) { calls++; return a * b; }
 };
 
 Multiply mul;
-int r = mul(6, 7);                               // mul.operator()(6, 7), r은 42
+int r = mul(6, 7);                               // mul.operator()(6, 7), r is 42
 ```
 
 함수 객체는 일반 함수와 달리 멤버 변수로 상태를 가질 수 있다. 위의 `calls`는 호출된 횟수를 센다. [10장 8.3절](../Ch10_Templates-and-STL/Concepts_Lecture.ko.md#83-람다-표현식-c11)의 람다식은 컴파일러가 이름 없는 함수 객체 클래스를 만들고 그 객체를 생성하는 문법이다. 캡처한 변수는 그 클래스의 멤버가 되고, 람다의 본문은 `operator()`의 본문이 된다.
@@ -735,12 +735,12 @@ int r = mul(6, 7);                               // mul.operator()(6, 7), r은 4
 람다식의 타입은 컴파일러만 아는 이름 없는 타입이고, 람다마다 다르다. 그래서 서로 다른 람다, 함수, 함수 객체를 하나의 변수나 컨테이너에 담으려면 공통의 타입이 필요하다. `<functional>`의 `std::function<R(Args...)>`는 매개변수 타입이 `Args...`이고 리턴 타입이 `R`인 호출 가능한 객체라면 무엇이든 담을 수 있는 클래스 템플릿이다. [Example_StdFunction.cpp](Example_StdFunction.cpp)는 네 가지 호출 가능한 객체를 같은 `map`에 담는다.
 
 ```cpp
-map<string, function<int(int, int)>> ops;    // 다른 종류의 호출 가능한 객체를 하나의 타입으로
-ops["+"] = add;                              // 일반 함수
-ops["*"] = Multiply();                       // 함수 객체
+map<string, function<int(int, int)>> ops;    // one type for different callables
+ops["+"] = add;                              // an ordinary function
+ops["*"] = Multiply();                       // a function object
 ops["-"] = [](int a, int b) { return a - b; };
 int base = 10;
-ops["b"] = [base](int a, int b) { return base * a + b; };   // base의 복사본을 캡처한다
+ops["b"] = [base](int a, int b) { return base * a + b; };   // captures a copy of base
 for (const auto& [symbol, f] : ops)
     cout << "7 " << symbol << " 3 = " << f(7, 3) << endl;
 ```
@@ -760,7 +760,7 @@ for (const auto& [symbol, f] : ops)
 Button b;
 int clicks = 0;
 b.onClick([](const string& who) { cout << "  hello, " << who << endl; });
-b.onClick([&clicks](const string&) { clicks++; });   // 참조로 캡처한 clicks를 바꾼다
+b.onClick([&clicks](const string&) { clicks++; });   // changes clicks, captured by reference
 b.click("Kim");
 b.click("Lee");                                      // clicks = 2
 ```
@@ -777,12 +777,12 @@ b.click("Lee");                                      // clicks = 2
 
 ```cpp
 int count = 0;
-auto counter = [count]() mutable { return ++count; };       // 자신의 복사본을 바꾼다
+auto counter = [count]() mutable { return ++count; };       // changes its own copy
 
 auto p = make_unique<int>(5);
-auto owner = [q = std::move(p)]() { return *q * 2; };       // 초기화 캡처로 p를 옮겨 넣는다
+auto owner = [q = std::move(p)]() { return *q * 2; };       // init capture moves p in
 
-auto twice = [](auto x) { return x + x; };   // 일반화된 람다 (C++14)
+auto twice = [](auto x) { return x + x; };   // generic lambda (C++14)
 ```
 
 ```text
@@ -811,9 +811,9 @@ C와 C++03에서 널 포인터는 정수 0이나 매크로 `NULL`(구현에 따�
 void f(int)   { cout << "f(int)" << endl; }
 void f(char*) { cout << "f(char*)" << endl; }
 
-f(0);                                        // f(int): 0은 int이다
-f(nullptr);                                  // f(char*): nullptr는 포인터 타입으로만 변환된다
-// f(NULL);                                  // 이 환경에서는 error: call to 'f' is ambiguous
+f(0);                                        // f(int): 0 is an int
+f(nullptr);                                  // f(char*): nullptr converts only to pointer types
+// f(NULL);                                  // in this environment, error: call to 'f' is ambiguous
 ```
 
 C++11의 `nullptr`는 `std::nullptr_t` 타입의 prvalue인 포인터 리터럴이다[1]. 모든 포인터 타입으로 변환되지만 정수 타입으로는 변환되지 않으므로, 포인터를 받는 함수만 선택된다. `NULL`은 구현에 따라 `f(int)`가 선택되거나 이 환경처럼 모호성 오류가 나므로, C++에서는 널 포인터를 항상 `nullptr`로 쓴다.
@@ -827,12 +827,12 @@ C에서 이어진 열거형 `enum`에는 두 가지 약점이 있다. 열거자�
 C++11의 범위 있는 열거형 `enum class`는 두 약점을 모두 없앤다.
 
 ```cpp
-enum Color { Red, Green };                       // 범위 없는 열거형: 이름이 바깥으로 퍼진다
-enum class Signal : unsigned char { Red, Yellow, Green };   // 범위 있는 열거형, 내부 타입 지정
+enum Color { Red, Green };                       // unscoped: names leak into the enclosing scope
+enum class Signal : unsigned char { Red, Yellow, Green };   // scoped, with a chosen underlying type
 
-Signal s = Signal::Yellow;                   // Signal::을 붙여 쓴다
-int c = Green;                               // 범위 없는 열거형은 int로 조용히 변환된다
-int code = static_cast<int>(s);              // 범위 있는 열거형은 명시적 캐스트가 필요하다
+Signal s = Signal::Yellow;                   // written with Signal::
+int c = Green;                               // an unscoped enum converts to int silently
+int code = static_cast<int>(s);              // a scoped enum needs an explicit cast
 ```
 
 ```text
@@ -853,7 +853,7 @@ C++11부터 거의 모든 초기화를 중괄호로 쓸 수 있다. 목록 초�
 int x{5};
 double d{2.5};
 // int y{d};                                 // error: type 'double' cannot be narrowed to 'int' in initializer list
-int y = static_cast<int>(d);                 // 의도한 변환은 명시적으로 쓴다
+int y = static_cast<int>(d);                 // write an intended conversion explicitly
 ```
 
 **축소 변환의 금지.** 목록 초기화에서는 축소 변환이 허용되지 않는다[1]. `int y = d;`는 `-Wall -Wextra`로 컴파일해도 경고 없이 2.5를 2로 자르지만 `int y{d};`는 컴파일 오류이므로, 데이터를 잃는 변환을 실수로 쓰는 일을 막아 준다.
@@ -880,12 +880,12 @@ int y = static_cast<int>(d);                 // 의도한 변환은 명시적으
 ```cpp
 constexpr int factorial(int n) { return n <= 1 ? 1 : n * factorial(n - 1); }
 
-constexpr int f5 = factorial(5);             // 컴파일러가 계산한다
+constexpr int f5 = factorial(5);             // computed by the compiler
 static_assert(f5 == 120, "factorial(5) must be 120");
-int arr[factorial(4)];                       // 상수식이므로 배열의 크기로 쓸 수 있다
+int arr[factorial(4)];                       // a constant expression can size an array
 
 int n = 6;
-cout << "runtime factorial(6)=" << factorial(n) << endl;     // 실행 시간에도 호출할 수 있다
+cout << "runtime factorial(6)=" << factorial(n) << endl;     // also callable at run time
 ```
 
 ```text
@@ -904,7 +904,7 @@ runtime factorial(6)=720
 struct Meters {
     double value;
     explicit Meters(double v) : value(v) {}
-    Meters(int) = delete;                        // Meters(3)을 금지하여 단위를 명시하게 한다
+    Meters(int) = delete;                        // forbids Meters(3) so that units stay explicit
 };
 // Meters bad(3);                            // error: call to deleted constructor of 'Meters'
 ```

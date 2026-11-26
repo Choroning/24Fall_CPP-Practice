@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -47,12 +47,12 @@
 ```text
 Coursework/HW07_Operator-Overloading/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # +=, -= 연산자를 멤버 함수로 중복한 Book 클래스
-    ├── Q2.cpp               # 문자열과 책을 비교하는 두 == 연산자를 갖춘 Book 클래스
-    └── Q3.cpp               # =, +, <, ==, +=, [] 연산자를 중복한 MyString 클래스
+    ├── Q1.cpp               # the Book class that overloads += and -= as member functions
+    ├── Q2.cpp               # the Book class with two == operators that compare with a string and with a book
+    └── Q3.cpp               # the MyString class that overloads =, +, <, ==, +=, and []
 ```
 
 *그림 1. HW7 과제의 디렉토리 구성*
@@ -106,7 +106,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 2.3 실행 결과와 검토
 
-```text
+```text wide-ok
 청춘 20500원 300페이지
 미래 29500원 500페이지
 ```
@@ -159,7 +159,7 @@ bool operator != (Book op) {
 
 ### 3.3 실행 결과와 검토
 
-```text
+```text wide-ok
 명품 C++ 입니다.
 두 책은 다른 책입니다.
 ```
@@ -216,7 +216,7 @@ bool operator != (Book op) {
 
 ### 4.3 실행 결과와 검토
 
-```text
+```text wide-ok
 [초기 상태]
 s1: Hello 
 s2: World!

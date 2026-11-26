@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 10
 
@@ -104,7 +104,7 @@
 **제네릭 프로그래밍(generic programming)** 은 함수나 클래스를 한 번만 작성하면 **어떤 타입에든** 동작하게 하는 기법이다. 템플릿 없이는 동일한 로직을 각 타입(`int`, `double`, `char` 등)마다 중복 작성해야 한다. 함수 중복(overloading)으로 처리해도 매개변수 타입만 다르고 본문은 같은 함수를 타입마다 따로 써야 한다.
 
 ```cpp
-// 템플릿 없이: 코드 중복
+// Without templates: duplicated code
 int maxInt(int a, int b) { return (a > b) ? a : b; }
 double maxDouble(double a, double b) { return (a > b) ? a : b; }
 char maxChar(char a, char b) { return (a > b) ? a : b; }
@@ -150,14 +150,14 @@ flowchart LR
 **암시적 구체화:** 컴파일러가 인자 타입으로부터 `T`를 추론한다.
 
 ```cpp
-int result1 = myMax(3, 7);        // T를 int로 추론 → myMax<int>(3, 7)
-double result2 = myMax(3.5, 7.2); // T를 double로 추론 → myMax<double>(3.5, 7.2)
+int result1 = myMax(3, 7);        // T deduced as int → myMax<int>(3, 7)
+double result2 = myMax(3.5, 7.2); // T deduced as double → myMax<double>(3.5, 7.2)
 ```
 
 **명시적 템플릿 인자:** 프로그래머가 `myMax<double>`처럼 `T`를 직접 지정한다. 이때도 함수 `myMax<double>`은 컴파일러가 암시적으로 구체화한다. C++에서 명시적 구체화(explicit instantiation)라고 부르는 것은 이와 다른 문법으로, 10.1절에서 다룬다.
 
 ```cpp
-double result3 = myMax<double>(3, 7.2);  // T를 명시적으로 double로 지정
+double result3 = myMax<double>(3, 7.2);  // T explicitly set to double
 ```
 
 > **핵심:** 템플릿에 사용된 각 타입마다 컴파일러가 별도의 구체 함수를 생성한다. `myMax<int>`와 `myMax<double>`은 컴파일된 바이너리에서 서로 다른 두 함수이다.
@@ -180,16 +180,16 @@ printPair("Hello", 42);    // T1=const char*, T2=int
 
 ```cpp
 template <class T1, class T2>
-void mcopy(T1 src[], T2 dest[], int n) {   // src[]의 n개 원소를 dest[]에 복사
+void mcopy(T1 src[], T2 dest[], int n) {   // copy n elements of src[] to dest[]
     for (int i = 0; i < n; i++)
-        dest[i] = (T2)src[i];             // T1 타입의 값을 T2 타입으로 변환
+        dest[i] = (T2)src[i];             // convert the T1 value to type T2
 }
 
 int x[] = {1, 2, 3, 4, 5};
 double d[5];
-mcopy(x, d, 5);   // T1 = int, T2 = double로 구체화
+mcopy(x, d, 5);   // instantiated with T1 = int, T2 = double
 char c[5] = {'H', 'e', 'l', 'l', 'o'}, e[5];
-mcopy(c, e, 5);   // T1, T2 모두 char로 구체화
+mcopy(c, e, 5);   // instantiated with T1 and T2 both char
 ```
 
 ### 1.5 템플릿 함수와 일반 함수의 중복
@@ -204,18 +204,18 @@ void print(T array[], int n) {
     cout << endl;
 }
 
-void print(char array[], int n) {         // char 배열을 위한 중복 함수
+void print(char array[], int n) {         // overloaded function for char arrays
     for (int i = 0; i < n; i++)
-        cout << (int)array[i] << '\t';    // int로 변환하여 정수 출력
+        cout << (int)array[i] << '\t';    // convert to int and print the integer
     cout << endl;
 }
 
 int x[] = {1, 2, 3, 4, 5};
 double d[5] = {1.1, 2.2, 3.3, 4.4, 5.5};
 char c[5] = {1, 2, 3, 4, 5};
-print(x, 5);   // 템플릿에서 구체화: 1  2  3  4  5
-print(d, 5);   // 템플릿에서 구체화: 1.1  2.2  3.3  4.4  5.5
-print(c, 5);   // 중복 함수 호출: 1  2  3  4  5
+print(x, 5);   // instantiated from the template: 1  2  3  4  5
+print(d, 5);   // instantiated from the template: 1.1  2.2  3.3  4.4  5.5
+print(c, 5);   // calls the overloaded function: 1  2  3  4  5
 ```
 
 이름이 같은 일반 함수와 템플릿이 함께 있으면 컴파일러는 다음 규칙으로 호출할 함수를 고른다.
@@ -301,7 +301,7 @@ reverseArray(data, 4);      // {1000, 100, 10, 1}
 using namespace std;
 
 template <class T>
-void myswap(T &a, T &b) {            // 두 매개변수의 타입이 모두 T이다
+void myswap(T &a, T &b) {            // both parameters are of type T
     T tmp = a;
     a = b;
     b = tmp;
@@ -312,8 +312,8 @@ int main() {
     double t = 5;
     myswap(s, u);                    // T = int
     cout << s << ' ' << u << endl;
-    // myswap(s, t);                 // 오류: T를 int와 double 중 하나로 정할 수 없다
-    // myswap<double>(s, t);         // 오류: int 변수 s를 double&에 바인딩할 수 없다
+    // myswap(s, t);                 // error: T cannot be decided as either int or double
+    // myswap<double>(s, t);         // error: the int variable s cannot bind to a double&
     cout << t << endl;
     return 0;
 }
@@ -373,9 +373,9 @@ void Container<T>::setData(T d) {
 클래스 템플릿이 특정 타입으로 사용될 때마다 컴파일러는 **별도의 클래스**를 생성한다.
 
 ```cpp
-Container<int> c1(42, 1);       // int용 Container 클래스 생성
-Container<string> c2("hello", 5); // string용 Container 클래스 생성
-Container<double> c3(3.14, 1);  // double용 Container 클래스 생성
+Container<int> c1(42, 1);       // generates Container class for int
+Container<string> c2("hello", 5); // generates Container class for string
+Container<double> c3(3.14, 1);  // generates Container class for double
 ```
 
 `Container<int>`와 `Container<string>`은 완전히 다른 클래스이며, 런타임에 코드를 공유하지 않는다.
@@ -383,12 +383,12 @@ Container<double> c3(3.14, 1);  // double용 Container 클래스 생성
 제네릭 타입에는 기본 타입뿐 아니라 포인터 타입과 클래스 타입도 지정할 수 있고, 구체화한 클래스의 객체를 `new`로 동적 생성할 수도 있다. 다음은 2.4절의 `Stack` 템플릿을 여러 타입으로 구체화한 예이다. `Point`는 기본값이 있는 생성자 `Point(int x = 0, int y = 0)`을 가진 클래스이다.
 
 ```cpp
-Stack<int*> ipStack;           // int* 포인터만 저장하는 스택
-Stack<Point> pointStack;       // Point 객체를 복사하여 저장하는 스택
-Stack<Point*> pStack;          // Point* 포인터를 저장하는 스택
-Stack<string> stringStack;     // 문자열을 저장하는 스택
+Stack<int*> ipStack;           // stack that stores only int* pointers
+Stack<Point> pointStack;       // stack that stores copies of Point objects
+Stack<Point*> pStack;          // stack that stores Point* pointers
+Stack<string> stringStack;     // stack that stores strings
 
-Stack<char>* p = new Stack<char>();   // 구체화한 클래스의 객체를 동적 생성
+Stack<char>* p = new Stack<char>();   // create an object of the instantiated class dynamically
 p->push('a');
 cout << p->pop() << endl;             // a
 delete p;
@@ -418,8 +418,8 @@ T bigger(T a, T b) {
 
 Rectangle<double> r1(10.2, 23.5);
 Rectangle<double> r2(20.4, 13.7);
-Rectangle<double> r3 = bigger(r1, r2);  // operator>를 사용하여 비교
-cout << r3.getArea() << endl;            // 279.48 (r2의 면적)
+Rectangle<double> r3 = bigger(r1, r2);  // uses operator> to compare
+cout << r3.getArea() << endl;            // 279.48 (area of r2)
 ```
 
 > **핵심:** 연산자(`>`, `==`, `<` 등)에 의존하는 템플릿 함수를 사용할 때, 타입 `T`는 해당 연산자가 정의되어 있어야 한다. 기본 타입은 자동으로 지원되지만, 사용자 정의 클래스는 직접 중복해야 한다.
@@ -441,9 +441,9 @@ public:
     T pop() { return data[top--]; }
 };
 
-Stack<> s1;            // T는 int로 기본 설정
-Stack<double> s2;      // T는 double
-Stack<string> s3;      // T는 string
+Stack<> s1;            // T defaults to int
+Stack<double> s2;      // T is double
+Stack<string> s3;      // T is string
 ```
 
 > **참고:** C++14까지는 기본값을 쓸 때도 `Stack<>`처럼 꺾쇠괄호를 써야 한다. C++17부터는 클래스 템플릿 인자 추론(CTAD) 덕분에 `Stack s1;`이라고만 써도 `T`가 기본값 `int`로 정해진다.
@@ -486,20 +486,20 @@ flowchart LR
 
 ```cpp
 vector<int> v = {5, 4, 0, 9};
-vector<int>::iterator it;   // 원소가 int인 vector의 원소를 가리키는 반복자
-it = v.begin();             // 첫 번째 원소를 가리킴
+vector<int>::iterator it;   // iterator to elements of a vector whose elements are int
+it = v.begin();             // points to the first element
 ```
 
 `v.begin()`은 첫 번째 원소를, `v.end()`는 마지막 원소의 **다음** 위치를 가리킨다. 따라서 반복자 범위 `[v.begin(), v.end())`는 모든 원소를 포함한다. `it != v.end()`인 동안 `it++`로 이동하며 `*it`로 원소를 읽거나 쓴다. `v.end()`는 원소를 가리키지 않으므로 `*v.end()`처럼 역참조하면 정의되지 않은 동작이다.
 
 ```text
-인덱스       0     1     2     3
+index        0     1     2     3
           ┌─────┬─────┬─────┬─────┐
-원소      │  5  │  4  │  0  │  9  │
+element   │  5  │  4  │  0  │  9  │
           └─────┴─────┴─────┴─────┘
              ▲                       ▲
          v.begin()                v.end()
-          첫 원소           마지막 원소의 다음
+       first element         one past the last
 ```
 
 *그림 3. vector에서 begin()과 end()가 가리키는 위치*
@@ -509,9 +509,9 @@ it = v.begin();             // 첫 번째 원소를 가리킴
 ```cpp
 vector<int> v = {1, 2, 3};
 for (vector<int>::iterator it = v.begin(); it != v.end(); it++) {
-    int n = *it;    // it가 가리키는 원소 값 읽기
+    int n = *it;    // read the value of the element it points to
     n = n * 2;
-    *it = n;        // it가 가리키는 원소에 값 쓰기
+    *it = n;        // write a value to the element it points to
 }
 // v = {2, 4, 6}
 ```
@@ -532,13 +532,13 @@ for (vector<int>::iterator it = v.begin(); it != v.end(); it++) {
 #include <vector>
 using namespace std;
 
-vector<int> v1;                    // 빈 벡터
-vector<int> v2(5);                 // 원소 5개, 모두 0으로 초기화
-vector<int> v3(5, 42);            // 원소 5개, 모두 42로 초기화
-vector<int> v4 = {1, 2, 3, 4, 5}; // 초기화 리스트 (C++11)
-vector<int> v5{10, 20, 30};       // 중괄호 초기화 (C++11)
-vector<int> v6(v4);               // v4의 복사본
-vector<int> v7(v4.begin(), v4.begin() + 3); // {1, 2, 3}: 반복자 범위로 생성
+vector<int> v1;                    // empty vector
+vector<int> v2(5);                 // 5 elements, all initialized to 0
+vector<int> v3(5, 42);            // 5 elements, all initialized to 42
+vector<int> v4 = {1, 2, 3, 4, 5}; // initializer list (C++11)
+vector<int> v5{10, 20, 30};       // brace initialization (C++11)
+vector<int> v6(v4);               // copy of v4
+vector<int> v7(v4.begin(), v4.begin() + 3); // {1, 2, 3}: from iterator range
 ```
 
 ### 4.2 원소 접근
@@ -546,10 +546,10 @@ vector<int> v7(v4.begin(), v4.begin() + 3); // {1, 2, 3}: 반복자 범위로 �
 ```cpp
 vector<int> v = {10, 20, 30, 40, 50};
 
-v[0];           // 10: 범위 검사 없음 (범위 밖이면 정의되지 않은 동작)
-v.at(1);        // 20: 범위 검사 있음 (잘못된 인덱스면 std::out_of_range 예외)
-v.front();      // 10: 첫 번째 원소
-v.back();       // 50: 마지막 원소
+v[0];           // 10: no bounds checking (undefined behavior if out of range)
+v.at(1);        // 20: bounds-checked (throws std::out_of_range if invalid)
+v.front();      // 10: first element
+v.back();       // 50: last element
 ```
 
 | 메서드 | 리턴값 | 범위 검사 |
@@ -568,18 +568,18 @@ v.back();       // 50: 마지막 원소
 ```cpp
 vector<int> v = {10, 20, 30};
 
-v.push_back(40);                 // {10, 20, 30, 40}: 끝에 추가
-v.pop_back();                    // {10, 20, 30}: 끝에서 제거
+v.push_back(40);                 // {10, 20, 30, 40}: add to end
+v.pop_back();                    // {10, 20, 30}: remove from end
 
-v.insert(v.begin() + 1, 15);    // {10, 15, 20, 30}: 위치 앞에 삽입
-v.erase(v.begin() + 2);         // {10, 15, 30}: 단일 원소 삭제
-v.erase(v.begin(), v.begin()+2);// {30}: 범위 [first, last) 삭제
+v.insert(v.begin() + 1, 15);    // {10, 15, 20, 30}: insert before position
+v.erase(v.begin() + 2);         // {10, 15, 30}: erase single element
+v.erase(v.begin(), v.begin()+2);// {30}: erase range [first, last)
 
-v.clear();                       // {}: 모든 원소 제거
+v.clear();                       // {}: remove all elements
 
-v.resize(5);                     // {0, 0, 0, 0, 0}: 크기를 5로 변경 (0으로 채움)
-v.resize(3, 99);                 // {0, 0, 0}: 크기를 3으로 축소 (99는 미사용)
-v.resize(5, 99);                 // {0, 0, 0, 99, 99}: 크기를 5로 확장, 새 원소 = 99
+v.resize(5);                     // {0, 0, 0, 0, 0}: resize to 5 (fill with 0)
+v.resize(3, 99);                 // {0, 0, 0}: shrink to 3 (99 unused here)
+v.resize(5, 99);                 // {0, 0, 0, 99, 99}: grow to 5, new elements = 99
 ```
 
 | 메서드 | 효과 | 시간 복잡도 |
@@ -600,18 +600,18 @@ v.resize(5, 99);                 // {0, 0, 0, 99, 99}: 크기를 5로 확장, �
 
 ```cpp
 vector<int> v;
-v.reserve(100);     // 100개 원소 공간을 미리 할당 (원소는 생성되지 않음)
+v.reserve(100);     // pre-allocate space for 100 elements (no elements created)
 
-cout << v.size();       // 0: 아직 원소 없음
-cout << v.capacity();   // >= 100: 할당된 공간
+cout << v.size();       // 0: no elements yet
+cout << v.capacity();   // >= 100: allocated space
 cout << v.empty();      // true (1)
 
 v.push_back(1);
 v.push_back(2);
 cout << v.size();       // 2
-cout << v.capacity();   // >= 100 (여전히 미리 할당된 상태)
+cout << v.capacity();   // >= 100 (still pre-allocated)
 
-v.shrink_to_fit();      // capacity를 size에 맞추도록 요청
+v.shrink_to_fit();      // request to reduce capacity to match size
 ```
 
 그림 4는 위 코드에서 `reserve(100)` 후 원소 두 개를 넣은 상태이다. size는 실제 원소 수인 2이고, capacity는 할당된 칸 수인 100 이상이다.
@@ -644,13 +644,13 @@ v.shrink_to_fit();      // capacity를 size에 맞추도록 요청
 2차원 벡터는 `vector`의 `vector`이다.
 
 ```cpp
-// 0으로 초기화된 3x4 행렬 선언
+// Declare a 3x4 matrix initialized to 0
 vector<vector<int>> matrix(3, vector<int>(4, 0));
 
 matrix[0][0] = 1;
 matrix[1][2] = 5;
 
-// 2차원 벡터 순회
+// Iterate over 2D vector
 for (int i = 0; i < matrix.size(); i++) {
     for (int j = 0; j < matrix[i].size(); j++) {
         cout << matrix[i][j] << " ";
@@ -658,10 +658,10 @@ for (int i = 0; i < matrix.size(); i++) {
     cout << endl;
 }
 
-// 동적 행 추가
+// Dynamic row addition
 vector<vector<int>> jagged;
 jagged.push_back({1, 2, 3});
-jagged.push_back({4, 5});         // 행마다 길이가 다를 수 있음
+jagged.push_back({4, 5});         // rows can have different lengths
 jagged.push_back({6, 7, 8, 9});
 ```
 
@@ -672,28 +672,28 @@ jagged.push_back({6, 7, 8, 9});
 ```cpp
 vector<int> v = {10, 20, 30, 40};
 
-// 1. 인덱스 기반 루프
+// 1. Index-based loop
 for (int i = 0; i < v.size(); i++) {
     cout << v[i] << " ";
 }
 
-// 2. 반복자 루프
+// 2. Iterator loop
 for (vector<int>::iterator it = v.begin(); it != v.end(); it++) {
     cout << *it << " ";
 }
 
-// 3. 범위 기반 for (C++11): 각 원소를 복사
+// 3. Range-based for (C++11): copies each element
 for (int x : v) {
     cout << x << " ";
 }
 
-// 4. 참조를 사용한 범위 기반 for (C++11): 복사 없음, 수정 가능
+// 4. Range-based for with reference (C++11): no copy, can modify
 for (int& x : v) {
-    x *= 2;   // 원본 벡터가 수정됨
+    x *= 2;   // modifies the original vector
 }
-// v는 이제 {20, 40, 60, 80}
+// v is now {20, 40, 60, 80}
 
-// 5. const 참조를 사용한 범위 기반 for: 복사 없음, 읽기 전용
+// 5. Range-based for with const reference: no copy, read-only
 for (const int& x : v) {
     cout << x << " ";
 }
@@ -706,7 +706,7 @@ for (const int& x : v) {
 비용이 큰 복사를 피하려면 항상 벡터를 **참조**로 전달해야 한다. 함수가 벡터를 읽기만 한다면 `const`를 사용한다.
 
 ```cpp
-// 읽기 전용: const 참조로 전달
+// Read-only: pass by const reference
 void printVector(const vector<int>& v) {
     for (const auto& x : v) {
         cout << x << " ";
@@ -714,18 +714,18 @@ void printVector(const vector<int>& v) {
     cout << endl;
 }
 
-// 제자리 수정: 참조로 전달
+// Modify in place: pass by reference
 void doubleAll(vector<int>& v) {
     for (auto& x : v) {
         x *= 2;
     }
 }
 
-// 새 벡터 반환: 값으로 반환 (이동 시맨틱스로 효율적)
+// Return a new vector: return by value (move semantics make this efficient)
 vector<int> createVector(int n) {
     vector<int> result(n);
     for (int i = 0; i < n; i++) result[i] = i + 1;
-    return result;   // 복사가 아닌 이동 (C++11)
+    return result;   // moved, not copied (C++11)
 }
 ```
 
@@ -805,16 +805,16 @@ C++ 코드에서는 특별한 이유가 없는 한 C 스타일 문자열보다 `
 #include <string>
 using namespace std;
 
-string s1;                     // 빈 문자열 ""
-string s2 = "Hello";          // C 문자열 리터럴에서 생성
-string s3("World");           // 생성자 형태
-string s4(5, 'x');            // "xxxxx": 'x'를 5번 반복
-string s5 = s2;               // s2의 복사본
+string s1;                     // empty string ""
+string s2 = "Hello";          // from C-string literal
+string s3("World");           // constructor form
+string s4(5, 'x');            // "xxxxx": 5 copies of 'x'
+string s5 = s2;               // copy of s2
 
-// 연결
+// Concatenation
 string greeting = s2 + " " + s3;   // "Hello World"
-s2 += "!";                         // "Hello!": 제자리에서 추가
-s2.append(" C++");                 // "Hello! C++": 추가하는 다른 방법
+s2 += "!";                         // "Hello!": append in place
+s2.append(" C++");                 // "Hello! C++": another way to append
 ```
 
 ### 5.3 접근과 검색
@@ -822,20 +822,20 @@ s2.append(" C++");                 // "Hello! C++": 추가하는 다른 방법
 ```cpp
 string s = "Hello World";
 
-// 개별 문자 접근
+// Access individual characters
 s[0];              // 'H'
-s.at(4);           // 'o': 범위 검사 있음
+s.at(4);           // 'o': bounds-checked
 
-// 부분 문자열
-s.substr(0, 5);    // "Hello": substr(시작_위치, 길이)
-s.substr(6);       // "World": 6번 위치부터 끝까지
+// Substring
+s.substr(0, 5);    // "Hello": substr(start_pos, length)
+s.substr(6);       // "World": from position 6 to end
 
-// 검색
-s.find("World");       // 6: 첫 번째 발견 위치
-s.find("xyz");         // string::npos: 찾지 못함
-s.find('o');           // 4: 첫 번째 'o'
-s.find('o', 5);        // 7: 5번 위치부터 첫 번째 'o'
-s.rfind('o');          // 7: 마지막 발견 위치 (역방향 검색)
+// Search
+s.find("World");       // 6: position of first occurrence
+s.find("xyz");         // string::npos: not found
+s.find('o');           // 4: first 'o'
+s.find('o', 5);        // 7: first 'o' starting from position 5
+s.rfind('o');          // 7: last occurrence (reverse find)
 ```
 
 | 메서드 | 리턴값 |
@@ -856,11 +856,11 @@ string b = "banana";
 
 a == b;     // false
 a != b;     // true
-a < b;      // true: 사전순 비교 ('a' < 'b')
+a < b;      // true: lexicographic comparison ('a' < 'b')
 a > b;      // false
 
-// compare()는 같으면 0, a < b이면 음수, a > b이면 양수 반환
-a.compare(b);    // 음수 값
+// compare() returns 0 if equal, negative if a < b, positive if a > b
+a.compare(b);    // negative value
 ```
 
 ### 5.5 변환
@@ -869,18 +869,18 @@ a.compare(b);    // 음수 값
 #include <string>
 using namespace std;
 
-// 숫자 -> 문자열
+// Number to string
 string s1 = to_string(42);       // "42"
 string s2 = to_string(3.14);     // "3.140000"
 
-// 문자열 -> 숫자
+// String to number
 int n = stoi("123");              // 123
 double d = stod("3.14");          // 3.14
 long l = stol("1000000");         // 1000000
 long long ll = stoll("999999999999"); // 999999999999
 
-// 변환 실패 시 std::invalid_argument 예외 발생
-// stoi("abc");   // 예외 발생
+// These throw std::invalid_argument if conversion fails
+// stoi("abc");   // throws exception
 ```
 
 | 함수 | 변환 |
@@ -902,32 +902,32 @@ long long ll = stoll("999999999999"); // 999999999999
 using namespace std;
 
 int main() {
-    // 범위 기반 for
+    // Range-based for
     string s = "Hello";
     for (char c : s) {
         cout << c << " ";   // H e l l o
     }
     cout << endl;
 
-    // 문자 수정
+    // Modify characters
     for (char& c : s) {
         c = toupper(c);
     }
-    // s는 이제 "HELLO"
+    // s is now "HELLO"
 
-    // 입력: cin >>은 단어 하나만 읽음 (공백에서 멈춤)
+    // Input: cin >> reads a single word (stops at whitespace)
     string word;
-    cin >> word;          // 입력: "Hello World" -> word = "Hello"
+    cin >> word;          // input: "Hello World" -> word = "Hello"
 
-    // 입력: getline은 전체 줄을 읽음 (공백 포함)
+    // Input: getline reads the entire line (including spaces)
     string line;
-    getline(cin, line);   // 입력: "Hello World" -> line = "Hello World"
+    getline(cin, line);   // input: "Hello World" -> line = "Hello World"
 
-    // 주의: cin >>과 getline을 혼용할 때
+    // CAUTION: mixing cin >> and getline
     int n;
-    cin >> n;             // 숫자를 읽고, '\n'이 버퍼에 남음
-    cin.ignore();         // 남은 '\n'을 버림
-    getline(cin, line);   // 이제 다음 줄 전체를 올바르게 읽음
+    cin >> n;             // reads number, leaves '\n' in buffer
+    cin.ignore();         // discard the leftover '\n'
+    getline(cin, line);   // now reads the full next line correctly
 
     return 0;
 }
@@ -956,30 +956,30 @@ using namespace std;
 int main() {
     map<string, int> ages;
 
-    // 삽입
-    ages["Alice"] = 20;               // [] 연산자: 삽입 또는 갱신
+    // Insert
+    ages["Alice"] = 20;               // [] operator: inserts or updates
     ages["Bob"] = 22;
-    ages.insert({"Charlie", 25});      // insert(): 키가 이미 있으면 덮어쓰지 않음
+    ages.insert({"Charlie", 25});      // insert(): does NOT overwrite if key exists
     ages.insert(make_pair("Dave", 30));
 
-    // 접근
+    // Access
     cout << ages["Alice"] << endl;     // 20
 
-    // 존재 확인 (중요: []로 확인하면 안 됨, 기본값 항목이 생성됨!)
+    // Check existence (IMPORTANT: do NOT use [] to check, it creates a default entry!)
     if (ages.find("Eve") != ages.end()) {
         cout << "Found Eve" << endl;
     } else {
-        cout << "Eve not found" << endl;   // 이 분기가 실행됨
+        cout << "Eve not found" << endl;   // this branch executes
     }
 
-    if (ages.count("Bob") > 0) {       // count는 map에서 0 또는 1 반환
+    if (ages.count("Bob") > 0) {       // count returns 0 or 1 for map
         cout << "Bob exists" << endl;
     }
 
-    // 삭제
-    ages.erase("Charlie");             // 키로 삭제
+    // Erase
+    ages.erase("Charlie");             // remove by key
 
-    // 순회: 원소가 키 기준으로 정렬됨
+    // Iterate: elements are ordered by key
     for (auto it = ages.begin(); it != ages.end(); it++) {
         cout << it->first << ": " << it->second << endl;
     }
@@ -987,7 +987,7 @@ int main() {
     // Bob: 22
     // Dave: 30
 
-    // 크기
+    // Size
     cout << "Size: " << ages.size() << endl;   // 3
 
     return 0;
@@ -1022,7 +1022,7 @@ unordered_map<string, int> freq;
 freq["apple"] = 3;
 freq["banana"] = 5;
 
-// map과 동일한 인터페이스: [], find, count, erase, insert, size
+// Same interface as map: [], find, count, erase, insert, size
 ```
 
 **map과 unordered_map의 선택 기준:**
@@ -1055,11 +1055,11 @@ int main() {
     s.insert(30);
     s.insert(10);
     s.insert(20);
-    s.insert(10);     // 중복: 무시됨
+    s.insert(10);     // duplicate: ignored
 
     cout << s.size() << endl;   // 3
 
-    // 소속 확인
+    // Check membership
     if (s.find(20) != s.end()) {
         cout << "20 exists" << endl;
     }
@@ -1067,10 +1067,10 @@ int main() {
         cout << "99 not found" << endl;
     }
 
-    // 삭제
-    s.erase(10);       // 원소 10 제거
+    // Erase
+    s.erase(10);       // remove element 10
 
-    // 순회: 원소가 정렬됨
+    // Iterate: elements are sorted
     for (const auto& x : s) {
         cout << x << " ";    // 20 30
     }
@@ -1101,9 +1101,9 @@ int main() {
 using namespace std;
 
 unordered_set<int> us = {1, 2, 3, 4, 5};
-us.insert(3);              // 중복: 무시됨
+us.insert(3);              // duplicate: ignored
 us.count(3);               // 1
-us.erase(2);               // 원소 2 제거
+us.erase(2);               // remove element 2
 ```
 
 ### 6.5 실전 예제: 단어 빈도 세기
@@ -1120,7 +1120,7 @@ int main() {
 
     cout << "Enter words (Ctrl+D to stop):" << endl;
     while (cin >> word) {
-        freq[word]++;      // []는 키가 없으면 값 0인 항목을 만든 후 증가시킴
+        freq[word]++;      // [] creates entry with value 0 if key is new, then increments
     }
 
     cout << "\nWord frequencies:" << endl;
@@ -1166,19 +1166,19 @@ using namespace std;
 
 vector<int> v = {30, 10, 50, 20, 40};
 
-// 기본: 오름차순
+// Default: ascending order
 sort(v.begin(), v.end());          // {10, 20, 30, 40, 50}
 
-// 내림차순: 비교자 사용
+// Descending order with comparator
 sort(v.begin(), v.end(), greater<int>());  // {50, 40, 30, 20, 10}
 
-// 람다로 커스텀 비교자
+// Custom comparator with lambda
 sort(v.begin(), v.end(), [](int a, int b) {
-    return a > b;                  // 내림차순
+    return a > b;                  // descending
 });
 
-// 벡터의 일부만 정렬
-sort(v.begin(), v.begin() + 3);   // 처음 3개 원소만 정렬
+// Sort part of the vector
+sort(v.begin(), v.begin() + 3);   // sort only first 3 elements
 ```
 
 > **참고:** 표준은 `sort`의 비교 횟수가 O(n log n)임을 보장하며, 대부분의 구현은 IntroSort(퀵소트, 힙소트, 삽입 정렬의 하이브리드)를 사용한다. `sort`는 같은 값을 가진 원소의 원래 순서를 보존하지 않으므로(불안정 정렬), 그 순서를 보존해야 하면 `stable_sort`를 쓴다.
@@ -1188,13 +1188,13 @@ sort(v.begin(), v.begin() + 3);   // 처음 3개 원소만 정렬
 ```cpp
 vector<int> v = {10, 20, 30, 40, 50};
 
-// find: 첫 번째 일치하는 원소의 반복자 반환, 없으면 end()
+// find: returns iterator to first match, or end() if not found
 auto it = find(v.begin(), v.end(), 30);
 if (it != v.end()) {
-    cout << "Found at index " << (it - v.begin()) << endl;  // 인덱스 2
+    cout << "Found at index " << (it - v.begin()) << endl;  // index 2
 }
 
-// min_element / max_element: 최솟값/최댓값의 반복자 반환
+// min_element / max_element: returns iterator to min/max
 auto minIt = min_element(v.begin(), v.end());
 auto maxIt = max_element(v.begin(), v.end());
 cout << "Min: " << *minIt << endl;   // 10
@@ -1205,20 +1205,20 @@ cout << "Max: " << *maxIt << endl;   // 50
 
 ```cpp
 #include <algorithm>
-#include <numeric>      // accumulate를 위해
+#include <numeric>      // for accumulate
 #include <vector>
 using namespace std;
 
 vector<int> v = {1, 2, 3, 2, 4, 2, 5};
 
-// count: 값의 출현 횟수
+// count: count occurrences of a value
 int c = count(v.begin(), v.end(), 2);   // 3
 
-// accumulate: 모든 원소의 합 (<numeric>에서)
+// accumulate: sum all elements (from <numeric>)
 int sum = accumulate(v.begin(), v.end(), 0);   // 19
-// 세 번째 인자(0)가 초기값
+// The third argument (0) is the initial value
 
-// accumulate: 커스텀 연산으로
+// accumulate with custom operation
 int product = accumulate(v.begin(), v.end(), 1, [](int a, int b) {
     return a * b;
 });
@@ -1233,11 +1233,11 @@ vector<int> v = {1, 2, 3, 4, 5};
 // reverse
 reverse(v.begin(), v.end());       // {5, 4, 3, 2, 1}
 
-// unique + erase 관용구: 연속 중복 제거
+// unique + erase idiom: remove consecutive duplicates
 vector<int> w = {1, 1, 2, 3, 3, 3, 4, 4, 5};
-// 중요: 모든 중복을 제거하려면 먼저 정렬되어 있어야 함
-auto last = unique(w.begin(), w.end());   // 중복을 끝으로 이동
-w.erase(last, w.end());                   // 실제로 제거
+// IMPORTANT: vector must be sorted first for unique to remove ALL duplicates
+auto last = unique(w.begin(), w.end());   // moves duplicates to end
+w.erase(last, w.end());                   // actually remove them
 // w = {1, 2, 3, 4, 5}
 
 // fill
@@ -1252,18 +1252,18 @@ fill(u.begin(), u.end(), 42);     // {42, 42, 42, 42, 42}
 ```cpp
 vector<int> v = {10, 20, 30, 40, 50};
 
-// binary_search: true/false 반환
+// binary_search: returns true/false
 bool found = binary_search(v.begin(), v.end(), 30);   // true
 
-// lower_bound: 값 이상인 첫 번째 원소의 반복자
+// lower_bound: iterator to first element >= value
 auto lb = lower_bound(v.begin(), v.end(), 25);
-cout << *lb << endl;    // 30 (25 이상인 첫 번째 원소)
+cout << *lb << endl;    // 30 (first element >= 25)
 
-// upper_bound: 값 초과인 첫 번째 원소의 반복자
+// upper_bound: iterator to first element > value
 auto ub = upper_bound(v.begin(), v.end(), 30);
-cout << *ub << endl;    // 40 (30 초과인 첫 번째 원소)
+cout << *ub << endl;    // 40 (first element > 30)
 
-// 위치/인덱스 구하기
+// Find position/index
 int idx = lower_bound(v.begin(), v.end(), 30) - v.begin();   // 2
 ```
 
@@ -1298,10 +1298,10 @@ int main() {
         {"Eve", 88}
     };
 
-    // 점수 내림차순 정렬; 동점이면 이름 오름차순
+    // Sort by score descending; if same score, by name ascending
     sort(students.begin(), students.end(), [](const Student& a, const Student& b) {
-        if (a.score != b.score) return a.score > b.score;   // 높은 점수 우선
-        return a.name < b.name;                              // 동점이면 알파벳순
+        if (a.score != b.score) return a.score > b.score;   // higher score first
+        return a.name < b.name;                              // alphabetical if tied
     });
 
     for (const auto& s : students) {
@@ -1332,17 +1332,17 @@ auto x = 42;               // int
 auto y = 3.14;             // double
 auto s = string("hello");  // std::string
 
-// auto 없이: 장황함
+// Without auto: verbose
 vector<int>::iterator it1 = v.begin();
 
-// auto 사용: 간결함
-auto it2 = v.begin();      // 같은 타입, 자동으로 추론됨
+// With auto: concise
+auto it2 = v.begin();      // same type, deduced automatically
 
-// map과 함께: 훨씬 깔끔함
+// With map: much cleaner
 map<string, vector<int>> data;
-// auto 없이:
+// Without auto:
 for (map<string, vector<int>>::iterator it = data.begin(); it != data.end(); it++) { }
-// auto 사용:
+// With auto:
 for (auto it = data.begin(); it != data.end(); it++) { }
 ```
 
@@ -1353,12 +1353,12 @@ C++11 이전의 `auto`는 지역 변수가 스택에 자동 할당됨을 나타�
 ```cpp
 int square(int x) { return x * x; }
 
-auto ret = square(3);   // square()의 리턴 타입이 int이므로 ret는 int
+auto ret = square(3);   // ret is int because square() returns int
 int n = 10;
-auto* p = &n;           // p는 int*
-int& ref = n;           // ref는 n에 대한 참조
-auto ref2 = ref;        // ref2는 int (참조가 아닌 복사본)
-auto& ref3 = ref;       // ref3는 int& (n을 참조)
+auto* p = &n;           // p is int*
+int& ref = n;           // ref is a reference to n
+auto ref2 = ref;        // ref2 is int (a copy, not a reference)
+auto& ref3 = ref;       // ref3 is int& (refers to n)
 ```
 
 > **주의:** `auto`는 초기화 식의 참조와 최상위 `const`를 벗겨 내고 타입을 추론한다. 그래서 참조 변수 `ref`로 초기화한 `ref2`는 `int&`가 아니라 `int`이며, `ref2`를 바꿔도 `n`은 바뀌지 않는다. 참조가 필요하면 `auto&`로 선언한다.
@@ -1370,17 +1370,17 @@ auto& ref3 = ref;       // ref3는 int& (n을 참조)
 ```cpp
 vector<int> v = {1, 2, 3, 4, 5};
 
-// 값으로 (각 원소를 복사)
+// By value (copies each element)
 for (auto x : v) {
     cout << x << " ";
 }
 
-// 참조로 (복사 없음, 수정 가능)
+// By reference (no copy, can modify)
 for (auto& x : v) {
     x *= 2;
 }
 
-// const 참조로 (복사 없음, 읽기 전용: 읽기 접근에 권장)
+// By const reference (no copy, read-only: RECOMMENDED for read access)
 for (const auto& x : v) {
     cout << x << " ";
 }
@@ -1393,33 +1393,33 @@ for (const auto& x : v) {
 람다는 인라인으로 정의되는 **익명 함수**로, C++11에서 도입되었다. 기본 문법은 `[캡처](매개변수) { 본문 }`이다.
 
 ```cpp
-// 기본 람다
+// Basic lambda
 auto greet = [](const string& name) {
     cout << "Hello, " << name << "!" << endl;
 };
 greet("World");   // Hello, World!
 
-// 반환 타입이 있는 람다
+// Lambda with return type
 auto add = [](int a, int b) -> int {
     return a + b;
 };
 
-// 주변 범위의 변수 캡처
+// Capture variables from surrounding scope
 int factor = 3;
-auto multiply = [factor](int x) { return x * factor; };  // 값으로 캡처
+auto multiply = [factor](int x) { return x * factor; };  // capture by value
 cout << multiply(10) << endl;   // 30
 
 int total = 0;
-auto accumulate_fn = [&total](int x) { total += x; };    // 참조로 캡처
+auto accumulate_fn = [&total](int x) { total += x; };    // capture by reference
 accumulate_fn(5);
 accumulate_fn(10);
 cout << total << endl;   // 15
 
-// 일반적 용법: 커스텀 정렬 비교자
+// Common use: custom sort comparator
 vector<int> v = {3, 1, 4, 1, 5};
-sort(v.begin(), v.end(), [](int a, int b) { return a > b; });  // 내림차순
+sort(v.begin(), v.end(), [](int a, int b) { return a > b; });  // descending
 
-// 일반적 용법: for_each
+// Common use: for_each
 for_each(v.begin(), v.end(), [](int x) { cout << x << " "; });
 ```
 
@@ -1439,7 +1439,7 @@ for_each(v.begin(), v.end(), [](int x) { cout << x << " "; });
 람다라는 이름은 수학 함수를 단순하게 표현하는 람다 대수의 람다식에서 왔다. 예를 들어 $f(x, y) = x + y$는 람다식으로 $(x, y) \to x + y$로 쓰고, $((x, y) \to x + y)(2, 3) = 2 + 3 = 5$로 계산한다. C++ 람다식은 다음 네 부분으로 구성된다.
 
 ```text
-[캡처 리스트](매개변수 리스트) -> 리턴 타입 { 함수 바디 }
+[capture list](parameter list) -> return type { function body }
 ```
 
 - **캡처 리스트:** 람다식에서 사용할 바깥 변수의 목록이다.
@@ -1450,14 +1450,14 @@ for_each(v.begin(), v.end(), [](int x) { cout << x << " "; });
 람다식은 정의하자마자 인자를 붙여 바로 호출할 수 있다. 람다식의 타입은 컴파일러만 아는 이름 없는 타입이므로, 람다식을 변수에 저장하려면 `auto`로 선언한다. 서로 다른 람다를 한 타입으로 담는 `std::function`과 `mutable`, 초기화 캡처는 14장 8절에서 다룬다.
 
 ```cpp
-[](int x, int y) { cout << "Sum: " << x + y << endl; }(2, 3);   // 정의와 동시에 호출, Sum: 5
+[](int x, int y) { cout << "Sum: " << x + y << endl; }(2, 3);   // defined and called at once, Sum: 5
 
 double pi = 3.14;
-auto calc = [pi](int r) -> double { return pi * r * r; };   // 캡처 리스트와 리턴 타입 지정
+auto calc = [pi](int r) -> double { return pi * r * r; };   // capture list and return type
 cout << calc(3) << endl;                                     // 28.26
 
 int sum = 0;
-[&sum](int x, int y) { sum = x + y; }(2, 3);   // 참조로 캡처한 sum에 5 저장
+[&sum](int x, int y) { sum = x + y; }(2, 3);   // store 5 in sum, captured by reference
 cout << sum << endl;                           // 5
 ```
 
@@ -1470,23 +1470,23 @@ cout << sum << endl;                           // 5
 구조적 바인딩을 사용하면 pair, tuple, 구조체를 이름이 있는 변수로 분해할 수 있다.
 
 ```cpp
-// map에서: 깔끔한 순회
+// With map: clean iteration
 map<string, int> ages = {{"Alice", 20}, {"Bob", 22}};
 
 for (const auto& [name, age] : ages) {
     cout << name << " is " << age << endl;
 }
-// 이전 방식:
+// Instead of:
 for (const auto& p : ages) {
     cout << p.first << " is " << p.second << endl;
 }
 
-// pair에서
+// With pair
 pair<int, string> p = {42, "answer"};
 auto [num, text] = p;
 cout << num << ": " << text << endl;   // 42: answer
 
-// 구조체에서
+// With struct
 struct Point { int x, y; };
 Point pt = {3, 4};
 auto [px, py] = pt;
@@ -1505,9 +1505,9 @@ using namespace std;
 
 optional<int> findIndex(const vector<int>& v, int target) {
     for (int i = 0; i < v.size(); i++) {
-        if (v[i] == target) return i;     // 값을 반환
+        if (v[i] == target) return i;     // return a value
     }
-    return nullopt;                        // "값 없음" 반환
+    return nullopt;                        // return "no value"
 }
 
 int main() {
@@ -1518,8 +1518,8 @@ int main() {
         cout << "Found at index " << result.value() << endl;  // 1
     }
 
-    // value_or로 간결하게
-    int idx = findIndex(v, 99).value_or(-1);   // -1 (찾지 못함)
+    // Shorthand with value_or
+    int idx = findIndex(v, 99).value_or(-1);   // -1 (not found)
 
     return 0;
 }
@@ -1545,15 +1545,15 @@ T gcd(T a, T b) {
     return a;
 }
 
-// 더 짧은 문법:
+// Shorter syntax:
 template <std::integral T>
 T gcd2(T a, T b) { /* ... */ }
 
-// auto를 사용한 더 짧은 형태:
+// Even shorter with auto:
 auto gcd3(std::integral auto a, std::integral auto b) { /* ... */ }
 
-gcd(12, 8);     // OK: int는 integral
-// gcd(3.14, 2.0); // 컴파일 오류: double은 integral이 아님 (명확한 메시지!)
+gcd(12, 8);     // OK: int is integral
+// gcd(3.14, 2.0); // compile error: double is not integral (clear message!)
 ```
 
 ### 8.7 std::ranges (C++20)
@@ -1570,20 +1570,20 @@ using namespace std;
 
 vector<int> v = {5, 3, 1, 4, 2};
 
-// 기존 방식: sort(v.begin(), v.end());
+// Instead of: sort(v.begin(), v.end());
 ranges::sort(v);                    // {1, 2, 3, 4, 5}
 
-// Views: 지연 평가, 조합 가능한 변환
+// Views: lazy, composable transformations
 auto even = v | views::filter([](int x) { return x % 2 == 0; });
-// even은 지연 평가로 생성: 2, 4
+// even lazily produces: 2, 4
 
 auto squared = v | views::transform([](int x) { return x * x; });
-// squared는 지연 평가로 생성: 1, 4, 9, 16, 25
+// squared lazily produces: 1, 4, 9, 16, 25
 
-// 뷰 조합
+// Compose views
 auto result = v | views::filter([](int x) { return x > 2; })
                 | views::transform([](int x) { return x * 10; });
-// result는 지연 평가로 생성: 30, 40, 50
+// result lazily produces: 30, 40, 50
 ```
 
 ### 8.8 std::print (C++23)
@@ -1597,7 +1597,7 @@ auto result = v | views::filter([](int x) { return x > 2; })
 
 std::print("Hello, {}!\n", "World");           // Hello, World!
 std::print("x = {}, y = {}\n", 3, 4);         // x = 3, y = 4
-std::println("No need for \\n with println");  // 자동으로 개행 추가
+std::println("No need for \\n with println");  // adds newline automatically
 ```
 
 최신 GCC, Clang, MSVC의 표준 라이브러리는 `std::print`를 지원하지만, 많은 코딩 테스트 채점 환경은 아직 C++23 기능을 지원하지 않는다.
@@ -1616,23 +1616,23 @@ using namespace std;
 
 int main() {
     int x;
-    // 방법 1: while (cin >> x)
+    // Method 1: while (cin >> x)
     while (cin >> x) {
         cout << x * 2 << endl;
     }
 
-    // 방법 2: 줄 단위 읽기
+    // Method 2: reading lines
     string line;
     while (getline(cin, line)) {
         cout << line << endl;
     }
 
-    // 방법 3: 개수가 주어진 경우
+    // Method 3: known count
     int n;
     cin >> n;
     for (int i = 0; i < n; i++) {
         cin >> x;
-        // x 처리
+        // process x
     }
 
     return 0;
@@ -1655,13 +1655,13 @@ struct Person {
 int main() {
     vector<Person> people = {{"Alice", 30}, {"Bob", 25}, {"Charlie", 30}};
 
-    // 방법 1: 람다 비교자 (가장 유연함)
+    // Method 1: Lambda comparator (most flexible)
     sort(people.begin(), people.end(), [](const Person& a, const Person& b) {
         if (a.age != b.age) return a.age < b.age;
         return a.name < b.name;
     });
 
-    // 방법 2: 구조체에 operator< 중복
+    // Method 2: Overload operator< in the struct
     // struct Person {
     //     ...
     //     bool operator<(const Person& other) const {
@@ -1669,7 +1669,7 @@ int main() {
     //         return name < other.name;
     //     }
     // };
-    // sort(people.begin(), people.end());  // operator< 사용
+    // sort(people.begin(), people.end());  // uses operator<
 
     return 0;
 }
@@ -1690,9 +1690,9 @@ for (int x : nums) {
 }
 // freq = {1: 3, 2: 2, 3: 2, 4: 1}
 
-// 가장 많이 나온 원소 찾기
+// Find the most frequent element
 int maxVal = 0, maxKey = 0;
-for (const auto& [key, val] : freq) {   // C++17 구조적 바인딩
+for (const auto& [key, val] : freq) {   // C++17 structured bindings
     if (val > maxVal) {
         maxVal = val;
         maxKey = key;
@@ -1710,11 +1710,11 @@ using namespace std;
 
 vector<int> nums = {1, 3, 2, 3, 1, 1, 2, 4};
 
-// 방법 1: set
+// Method 1: set
 set<int> unique_nums(nums.begin(), nums.end());
 // unique_nums = {1, 2, 3, 4}
 
-// 방법 2: sort + unique + erase (제자리 수정, 벡터 타입 유지)
+// Method 2: sort + unique + erase (in-place, preserves vector type)
 sort(nums.begin(), nums.end());
 nums.erase(unique(nums.begin(), nums.end()), nums.end());
 // nums = {1, 2, 3, 4}
@@ -1729,25 +1729,25 @@ nums.erase(unique(nums.begin(), nums.end()), nums.end());
 #include <queue>
 using namespace std;
 
-// Stack: LIFO (Last In, First Out, 후입선출)
+// Stack: LIFO (Last In, First Out)
 stack<int> st;
 st.push(10);
 st.push(20);
 st.push(30);
 cout << st.top() << endl;    // 30
-st.pop();                     // 30 제거
+st.pop();                     // removes 30
 cout << st.top() << endl;    // 20
 cout << st.size() << endl;   // 2
 cout << st.empty() << endl;  // false
 
-// Queue: FIFO (First In, First Out, 선입선출)
+// Queue: FIFO (First In, First Out)
 queue<int> q;
 q.push(10);
 q.push(20);
 q.push(30);
 cout << q.front() << endl;   // 10
 cout << q.back() << endl;    // 30
-q.pop();                      // 10 제거
+q.pop();                      // removes 10
 cout << q.front() << endl;   // 20
 ```
 
@@ -1771,25 +1771,25 @@ cout << q.front() << endl;   // 20
 #include <vector>
 using namespace std;
 
-// 최대 힙 (기본)
+// Max-heap (default)
 priority_queue<int> maxPQ;
 maxPQ.push(30);
 maxPQ.push(10);
 maxPQ.push(50);
 maxPQ.push(20);
-cout << maxPQ.top() << endl;   // 50 (최댓값)
+cout << maxPQ.top() << endl;   // 50 (largest)
 maxPQ.pop();
 cout << maxPQ.top() << endl;   // 30
 
-// 최소 힙
+// Min-heap
 priority_queue<int, vector<int>, greater<int>> minPQ;
 minPQ.push(30);
 minPQ.push(10);
 minPQ.push(50);
 minPQ.push(20);
-cout << minPQ.top() << endl;   // 10 (최솟값)
+cout << minPQ.top() << endl;   // 10 (smallest)
 
-// 크기 K의 최대 힙을 사용하여 Top-K 최솟값 구하기
+// Top-K smallest elements using max-heap of size K
 vector<int> data = {7, 3, 9, 1, 5, 8, 2, 6, 4, 10};
 int k = 3;
 priority_queue<int> topK;
@@ -1797,10 +1797,10 @@ priority_queue<int> topK;
 for (int x : data) {
     topK.push(x);
     if (topK.size() > k) {
-        topK.pop();             // 최댓값 제거: K개의 최솟값만 유지
+        topK.pop();             // remove the largest: keep only K smallest
     }
 }
-// topK에는 {3, 2, 1}: 가장 작은 3개 원소
+// topK contains: {3, 2, 1}, the 3 smallest elements
 ```
 
 ### 9.7 pair와 make_pair
@@ -1814,17 +1814,17 @@ for (int x : data) {
 using namespace std;
 
 pair<int, string> p1 = {42, "answer"};
-pair<int, string> p2 = make_pair(42, "answer");  // 동일
+pair<int, string> p2 = make_pair(42, "answer");  // equivalent
 
 cout << p1.first << endl;     // 42
 cout << p1.second << endl;    // "answer"
 
-// pair는 사전순으로 비교됨: 먼저 .first로, 같으면 .second로
+// Pairs are compared lexicographically: first by .first, then by .second
 pair<int, int> a = {1, 5};
 pair<int, int> b = {1, 3};
-cout << (a > b) << endl;      // true (first가 같고, 5 > 3)
+cout << (a > b) << endl;      // true (same first, 5 > 3)
 
-// 일반적 패턴: 정렬 시 원래 인덱스를 보존하기 위해 (값, 인덱스) 쌍 저장
+// Common pattern: store (value, index) pairs for sorting with original indices
 vector<pair<int, int>> indexed;
 vector<int> nums = {30, 10, 50, 20};
 for (int i = 0; i < nums.size(); i++) {
@@ -1832,7 +1832,7 @@ for (int i = 0; i < nums.size(); i++) {
 }
 sort(indexed.begin(), indexed.end());
 // indexed = {{10,1}, {20,3}, {30,0}, {50,2}}
-// 최솟값 10은 원래 인덱스 1에 있었음을 알 수 있다
+// Now you know: smallest value 10 was originally at index 1
 ```
 
 ---
@@ -1846,7 +1846,7 @@ sort(indexed.begin(), indexed.end());
 일반 클래스와 달리, **템플릿 정의는 보통의 방식으로 `.h`와 `.cpp` 파일에 나눌 수 없다**. 컴파일러가 구체 코드를 생성하려면 구체화 시점에 완전한 템플릿 정의를 볼 수 있어야 한다.
 
 ```cpp
-// MyTemplate.h: 올바른 방법: 모든 것을 헤더에 작성
+// MyTemplate.h, CORRECT: put everything in the header
 template <typename T>
 class MyTemplate {
     T data;
@@ -1857,19 +1857,19 @@ public:
 
 template <typename T>
 T MyTemplate<T>::getData() {
-    return data;     // 정의도 헤더에 있어야 함
+    return data;     // definition must also be in the header
 }
 ```
 
 템플릿 멤버함수 정의를 `.cpp` 파일에 넣으면, 다른 번역 단위에서 템플릿을 구체화할 수 없어 링커가 **"undefined reference"** 오류를 발생시킨다.
 
 ```cpp
-// 잘못된 방법: MyTemplate.cpp, 링커 오류 발생
+// BAD: MyTemplate.cpp, will cause linker error
 template <typename T>
 T MyTemplate<T>::getData() {
     return data;
 }
-// MyTemplate<int>를 사용하는 다른 .cpp 파일에서 링크 실패!
+// Other .cpp files using MyTemplate<int> will fail to link!
 ```
 
 > **참고:** **원칙.** 특별한 이유가 없으면 템플릿 클래스 선언과 멤버함수 정의를 모두 **헤더 파일**에 두어야 한다.
@@ -1878,15 +1878,15 @@ T MyTemplate<T>::getData() {
 
 ```cpp
 // MyTemplate.cpp
-#include "MyTemplate.h"   // 클래스 선언만 있는 헤더
+#include "MyTemplate.h"   // header with the class declaration only
 
 template <typename T>
 T MyTemplate<T>::getData() {
     return data;
 }
 
-template class MyTemplate<int>;      // MyTemplate<int>의 모든 멤버를 여기서 생성
-template class MyTemplate<double>;   // MyTemplate<double>도 생성
+template class MyTemplate<int>;      // generate all members of MyTemplate<int> here
+template class MyTemplate<double>;   // also generate MyTemplate<double>
 ```
 
 이 경우 명시적으로 구체화한 `int`와 `double` 이외의 타입으로 `MyTemplate`을 사용하면 다시 링크 오류가 난다.
@@ -1898,7 +1898,7 @@ template class MyTemplate<double>;   // MyTemplate<double>도 생성
 ```cpp
 template <typename T>
 T bigger(T a, T b) {
-    if (a > b) return a;   // 타입 T에 operator>가 필요
+    if (a > b) return a;   // requires operator> for type T
     else return b;
 }
 
@@ -1909,7 +1909,7 @@ public:
 };
 
 Point p1(1, 2), p2(3, 4);
-// bigger(p1, p2);   // 컴파일 오류: Point에 operator>가 없음
+// bigger(p1, p2);   // compile error: Point has no operator>
 ```
 
 해결하려면 `Point` 클래스에 `operator>`를 중복한다:
@@ -1925,7 +1925,7 @@ public:
 };
 
 Point p1(1, 2), p2(3, 4);
-Point p3 = bigger(p1, p2);  // 이제 동작: operator> 사용
+Point p3 = bigger(p1, p2);  // now works: uses operator>
 ```
 
 **타입 불일치:**
@@ -1936,8 +1936,8 @@ T myMax(T a, T b) {
     return (a > b) ? a : b;
 }
 
-// myMax(3, 7.5);    // 컴파일 오류: T가 int와 double 동시에 될 수 없음
-myMax<double>(3, 7.5);  // OK: T를 명시적으로 double로 지정
+// myMax(3, 7.5);    // compile error: T cannot be both int and double
+myMax<double>(3, 7.5);  // OK: explicitly set T to double
 ```
 
 > **참고:** **팁.** 단일 타입 매개변수 템플릿 함수에 서로 다른 타입의 인자를 전달하면 컴파일러가 `T`를 추론할 수 없다. `myMax<double>`처럼 템플릿 인자를 명시하거나 두 번째 템플릿 매개변수를 추가해야 한다.
@@ -1955,17 +1955,17 @@ myMax<double>(3, 7.5);  // OK: T를 명시적으로 double로 지정
 ```cpp
 vector<int> v = {1, 2, 3, 4, 5};
 
-// 잘못된 방법: erase 후 반복자가 무효화됨
+// WRONG: iterator invalidated after erase
 for (auto it = v.begin(); it != v.end(); it++) {
     if (*it % 2 == 0) {
-        v.erase(it);   // 나쁨: 'it'이 무효화되고, 다음 it++은 정의되지 않은 동작
+        v.erase(it);   // BAD: 'it' is now invalid, and the next it++ is undefined
     }
 }
 
-// 올바른 방법: erase가 다음 유효한 반복자를 반환
+// CORRECT: erase returns the next valid iterator
 for (auto it = v.begin(); it != v.end(); ) {
     if (*it % 2 == 0) {
-        it = v.erase(it);   // erase가 다음 원소의 반복자를 반환
+        it = v.erase(it);   // erase returns iterator to next element
     } else {
         it++;
     }
@@ -1980,17 +1980,17 @@ map의 `[]` 연산자는 키가 존재하지 않으면 **기본 생성된 값으
 ```cpp
 map<string, int> m;
 
-// 잘못된 방법: 확인만 하려 했는데 {"Alice", 0} 항목이 생성됨!
+// WRONG: this creates an entry {"Alice", 0} even though we just wanted to check!
 if (m["Alice"] == 0) {
     cout << "Alice not found" << endl;
 }
-// m에 이제 {"Alice": 0}이 존재, 의도하지 않은 부작용!
+// m now contains {"Alice": 0}, unintended side effect!
 
-// 올바른 방법: find()나 count()로 존재 여부 확인
+// CORRECT: use find() or count() to check existence
 if (m.find("Alice") == m.end()) {
     cout << "Alice not found" << endl;
 }
-// 또는
+// or
 if (m.count("Alice") == 0) {
     cout << "Alice not found" << endl;
 }
@@ -2001,15 +2001,15 @@ if (m.count("Alice") == 0) {
 각 STL 컴포넌트는 자체 헤더가 필요하다. C++20까지는 일부 언어처럼 표준 라이브러리 전체를 한 번에 가져오는 문장이 없다. C++23에서는 `import std;`로 표준 라이브러리 전체를 모듈로 가져올 수 있지만, 컴파일러와 빌드 도구의 지원이 아직 고르지 않다.
 
 ```cpp
-// 각각 별도의 #include가 필요
+// Each needs its own #include
 #include <vector>           // vector
 #include <string>           // string
 #include <map>              // map
 #include <unordered_map>    // unordered_map
 #include <set>              // set
 #include <unordered_set>    // unordered_set
-#include <algorithm>        // sort, find, reverse 등
-#include <numeric>          // accumulate, iota 등
+#include <algorithm>        // sort, find, reverse, etc.
+#include <numeric>          // accumulate, iota, etc.
 #include <stack>            // stack
 #include <queue>            // queue, priority_queue
 #include <utility>          // pair, make_pair
@@ -2023,22 +2023,22 @@ if (m.count("Alice") == 0) {
 ```cpp
 vector<string> names = {"Alice", "Bob", "Charlie"};
 
-// 복사: 반복마다 문자열을 복사 (큰 객체에 비용이 큼!)
+// COPY: each iteration copies the string (expensive for large objects!)
 for (auto x : names) {
-    x = "Modified";       // 복사본만 수정, 원본은 변경 안 됨
+    x = "Modified";       // modifies the copy, not the original
 }
-// names는 변경 없음: {"Alice", "Bob", "Charlie"}
+// names is unchanged: {"Alice", "Bob", "Charlie"}
 
-// 참조: 복사 없음, 원본 수정
+// REFERENCE: no copy, modifies the original
 for (auto& x : names) {
-    x = "Modified";       // 원본 벡터가 수정됨
+    x = "Modified";       // modifies the original vector
 }
-// names는 이제: {"Modified", "Modified", "Modified"}
+// names is now: {"Modified", "Modified", "Modified"}
 
-// const 참조: 복사 없음, 읽기 전용 (읽기 접근에 최적)
+// CONST REFERENCE: no copy, read-only (BEST for read access)
 for (const auto& x : names) {
-    cout << x << endl;    // 효율적이고 안전
-    // x = "change";      // 컴파일 오류: const
+    cout << x << endl;    // efficient, safe
+    // x = "change";      // compile error: const
 }
 ```
 

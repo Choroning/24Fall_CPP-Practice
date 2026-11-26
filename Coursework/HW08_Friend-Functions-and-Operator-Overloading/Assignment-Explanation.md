@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -104,7 +104,7 @@ The following four points are properties of this design.
 
 ### 2.3 Output and Review
 
-```text
+```text wide-ok
 radius = 5 인 원
 radius = 6 인 원
 ```
@@ -149,7 +149,7 @@ Returning `Circle` by value from the postfix function is correct. The state befo
 
 ### 3.3 Output and Review
 
-```text
+```text wide-ok
 radius = 7 인 원
 radius = 6 인 원
 ```

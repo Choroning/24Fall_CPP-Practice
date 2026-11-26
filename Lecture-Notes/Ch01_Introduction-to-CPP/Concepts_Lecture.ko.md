@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 1
 
@@ -174,24 +174,24 @@ C++은 Bell 연구소의 **Bjarne Stroustrup**이 만들었다. 그는 **1979년
 핵심 아이디어: **C++ = C + 객체 지향 프로그래밍(OOP)**.
 
 ```text
-C++ 언어의 역사
+Timeline of C++
 ──────────────────────────────────────────────────────────────
-1967    BCPL (Martin Richards): 컴파일러 작성을 위한 간략화된 CPL
-1969    B (Ken Thompson): 초기 UNIX용으로 간략화된 BCPL
-1972    C (Dennis Ritchie): 타입이 추가된 B; UNIX 재작성
-1979    C with Classes (Bjarne Stroustrup): C + OOP 기능
-1983    C++: 이름 변경; 최초 공개 배포
-1998    C++98: 최초의 ISO 표준 (ISO/IEC 14882:1998)
-2003    C++03: C++98 버그 수정
-2011    C++11: 대규모 현대화 (auto, 람다, 이동 의미론,
-               스마트 포인터, 범위 기반 for, nullptr)
-2014    C++14: C++11의 소규모 개선
-2017    C++17: 구조화된 바인딩, std::optional, 파일시스템
-2020    C++20: 개념(concepts), 코루틴, 범위(ranges), 모듈,
-               3방향 비교 (<=>)
+1967    BCPL (Martin Richards): simplified CPL for compiler writing
+1969    B (Ken Thompson): stripped-down BCPL for early UNIX
+1972    C (Dennis Ritchie): B with types; rewrote UNIX
+1979    C with Classes (Bjarne Stroustrup): C + OOP features
+1983    C++: renamed; first public release
+1998    C++98: first ISO standard (ISO/IEC 14882:1998)
+2003    C++03: bug fixes for C++98
+2011    C++11: major modernization (auto, lambda, move semantics,
+               smart pointers, range-based for, nullptr)
+2014    C++14: minor improvements to C++11
+2017    C++17: structured bindings, std::optional, filesystem
+2020    C++20: concepts, coroutines, ranges, modules, three-way
+               comparison (<=>)
 2023    C++23: std::print, deducing this, std::expected,
-               std::flat_map, 다차원 첨자 연산자
-2026    C++26: 계약(contracts), constexpr 컨테이너, std::execution
+               std::flat_map, multidimensional subscript operator
+2026    C++26: contracts, constexpr containers, std::execution
 ──────────────────────────────────────────────────────────────
 ```
 
@@ -242,7 +242,7 @@ graph TD
 ```cpp
 class Circle {
 private:
-    int radius;   // 반지름 값
+    int radius;   // radius value
 public:
     Circle(int r) { radius = r; }
     double getArea() { return 3.14 * radius * radius; }
@@ -275,7 +275,7 @@ public:
 
 int main() {
     Animal* pet = new Dog();
-    pet->speak();   // 출력: Woof!  (다형성)
+    pet->speak();   // Output: Woof!  (polymorphism)
     delete pet;
     return 0;
 }
@@ -293,7 +293,7 @@ C++이 객체 지향을 도입한 목적은 두 가지이다. 첫째는 **소프
 
 ```cpp
 template <typename T>
-T bigger(T a, T b) {              // 어떤 타입 T에도 적용되는 제네릭 함수
+T bigger(T a, T b) {              // generic function that works for any type T
     return (a > b) ? a : b;
 }
 
@@ -328,7 +328,7 @@ C++ 표준은 1998년에 ISO와 미국 표준 협회(ANSI, American National Sta
 예를 들어 표준 규칙대로 작성한 프로그램은 Visual C++, GNU C++, 볼랜드 C++ 같은 모든 표준 컴파일러에서 컴파일되어 운영체제와 컴파일러에 관계없이 같은 실행 결과를 낸다. 반면 `int __cdecl main()`처럼 Visual C++ 전용 키워드를 쓴 프로그램은 Visual C++ 컴파일러에서만 컴파일된다.
 
 ```cpp
-// 표준 C++: 이식 가능
+// Standard C++: portable
 #include <iostream>
 int main() {
     std::cout << "Hello" << std::endl;
@@ -337,8 +337,8 @@ int main() {
 ```
 
 ```cpp
-// 비표준: 컴파일러별 확장 기능 (MSVC)
-void __cdecl myFunc();   // __cdecl은 MSVC 전용 호출 규약
+// Non-standard: compiler-specific extension (MSVC)
+void __cdecl myFunc();   // __cdecl is MSVC-specific calling convention
 ```
 
 > **주의:** 반드시 필요한 경우가 아니라면 컴파일러별 확장 기능의 사용을 피한다. 사용해야 한다면 플랫폼별 `#ifdef` 가드 뒤에 격리하여 나머지 코드의 이식성을 유지한다.
@@ -397,8 +397,8 @@ C 프로그램은 대부분 그대로 C++ 컴파일러로도 컴파일되지만,
 ```c
 #include <stdlib.h>
 int main(void) {
-    int new = 5;                        /* C에서는 보통 식별자 */
-    int *p = malloc(sizeof(int) * new); /* void*가 int*로 묵시적 변환 */
+    int new = 5;                        /* an ordinary identifier in C */
+    int *p = malloc(sizeof(int) * new); /* void* converted implicitly to int* */
     free(p);
     return 0;
 }
@@ -436,7 +436,7 @@ int main(void) {
 #include <utility>
 int main() {
     std::pair<int, int> p(3, 4);
-    auto [a, b] = p;                  // 구조적 바인딩
+    auto [a, b] = p;                  // structured binding
     std::cout << a + b << std::endl;
     return 0;
 }
@@ -484,10 +484,10 @@ C++은 풍부한 표준 라이브러리를 제공한다. 헤더 형식에 따라
 3. **C 헤더의 `<cXXX>` 형태:** C의 `<string.h>`는 C++에서 `<cstring>`이 되며, 함수들이 `std::`에 배치된다.
 
 ```cpp
-#include <iostream>    // C++ 입출력 스트림 라이브러리
-#include <string>      // C++ 문자열 클래스
-#include <vector>      // C++ 동적 배열
-#include <cmath>       // C 수학 함수 (sqrt, pow 등), std:: 내
+#include <iostream>    // C++ I/O stream library
+#include <string>      // C++ string class
+#include <vector>      // C++ dynamic array
+#include <cmath>       // C math functions (sqrt, pow, etc.) in std::
 
 int main() {
     std::string name = "C++";
@@ -506,12 +506,12 @@ int main() {
 
 C++20에서는 기존의 `#include`와 헤더 파일 모델을 대체하는 **모듈(modules)** 이 도입되었다. 모듈은 헤더의 오랜 문제점인 중복 파싱, 매크로 누출, 불안정한 include 순서 의존성을 해소한다.
 
-```cpp
-// 기존 방식 (헤더)
+```cpp wide-ok
+// Traditional approach (headers)
 #include <iostream>
 
-// 현대적 방식 (모듈, C++20)
-import std;           // 표준 라이브러리 전체를 모듈로 import
+// Modern approach (modules, C++20)
+import std;           // import the entire standard library as a module
 
 int main() {
     std::cout << "모듈에서 Hello!" << std::endl;
@@ -633,17 +633,17 @@ C++ 프로그램의 오류는 **감지 시점**에 따라 세 가지로 분류�
 using namespace std;
 
 int main() {
-    cout << "Hello" << endl  // 세미콜론 누락 → 컴파일 오류
+    cout << "Hello" << endl  // missing semicolon → compile error
     return 0;
 }
 ```
 
 **링크 오류:**
 ```cpp
-void myFunction();   // 선언만 하고 정의하지 않음
+void myFunction();   // declared but never defined
 
 int main() {
-    myFunction();    // 링커가 정의를 찾을 수 없음 → 링크 오류
+    myFunction();    // linker cannot find the definition → link error
     return 0;
 }
 ```
@@ -655,7 +655,7 @@ using namespace std;
 
 int main() {
     int a = 10, b = 0;
-    cout << a / b << endl;  // 0으로 나누기 → 런타임 오류
+    cout << a / b << endl;  // division by zero → runtime error
     return 0;
 }
 ```
@@ -676,11 +676,11 @@ int main() {
 
 ```cpp
 // util.h
-int square(int n);            // 함수의 선언(원형)
+int square(int n);            // declaration (prototype) of the function
 
 // util.cpp
 #include "util.h"
-int square(int n) { return n * n; }   // 함수의 정의
+int square(int n) { return n * n; }   // definition of the function
 
 // main.cpp
 #include <iostream>

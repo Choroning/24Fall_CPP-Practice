@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Write a derived class that inherits a base class `public`ly and adds members
@@ -52,7 +52,7 @@ All code is compiled and run with the C++17 standard (for example, `g++ -std=c++
 
 **Problem:** Inherit the following `Circle` class `public`ly and write a `NamedCircle` class with a `private` member variable `name` (`string`), a constructor, and `show()`. `main()` prints as in the sample run.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -89,7 +89,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 반지름이 3인 waffle
 ```
 
@@ -104,7 +104,7 @@ int main() {
 
 **Problem:** Inherit the following `Point` class `public`ly and write a `ColorPoint` class with a `private` member variable `color` (`string`), a constructor, `show()`, `setPoint()`, and `setColor()`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -146,7 +146,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 BLUE색으로 (10,20)에 위치한 점입니다.
 ```
 
@@ -161,7 +161,7 @@ BLUE색으로 (10,20)에 위치한 점입니다.
 
 **Problem:** Write a `MyQueue` class that inherits `BaseArray`, which manages an integer array, and behaves as a queue. `MyQueue` is used as in the following `main()`.
 
-```cpp
+```cpp wide-ok
 int main() {
     MyQueue mQ(100);
     int n;
@@ -271,7 +271,7 @@ public:
 
 Running `main()` with the integers 1, 3, -5, 7, and 9 as input gives the following.
 
-```text
+```text wide-ok
 큐에 삽입할 5개의 정수를 입력하라>> 1 3 -5 7 9
 큐의 용량:100, 큐의 크기:5
 큐의 원소를 순서대로 제거하여 출력한다>> 1 3 -5 7 9 

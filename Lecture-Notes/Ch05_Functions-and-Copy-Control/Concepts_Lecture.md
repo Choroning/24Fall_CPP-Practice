@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -69,7 +69,7 @@
 
 The function receives a **copy** of the argument. When the function is called, the parameter is created on the stack and the value passed by the caller is copied into it. Modifying the parameter inside the function does **not** affect the original variable. This mechanism is the same as in C.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -86,7 +86,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 Inside: x = 11
 Outside: a = 10
@@ -252,7 +252,7 @@ References are **safer** and **simpler** than pointers.
 
 The following is a complete, runnable program comparing all three parameter-passing methods.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -307,7 +307,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 Before swapByValue:     x=10, y=20
   Inside swapByValue: a=20, b=10
@@ -348,7 +348,7 @@ When the parameter is an object passed by value, the caller writes only the obje
 
 The ordinary constructors of the parameter object (`Circle()`, `Circle(int)`) are not executed at this point, because the state of the argument object at the moment of the call must be passed to the parameter object unchanged. When the function ends, however, the parameter object is destroyed and its destructor is executed. The constructor and destructor of the parameter object thus run asymmetrically.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -377,9 +377,9 @@ Circle::~Circle() {
     cout << "소멸자 실행 radius = " << radius << endl;
 }
 
-void increase(Circle c) {      // 값에 의한 호출: c는 waffle의 복사본
+void increase(Circle c) {      // call by value: c is a copy of waffle
     int r = c.getRadius();
-    c.setRadius(r + 1);        // 복사본만 31이 된다
+    c.setRadius(r + 1);        // only the copy becomes 31
 }
 
 int main() {
@@ -389,7 +389,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 생성자 실행 radius = 30
 소멸자 실행 radius = 31
@@ -417,7 +417,7 @@ The first line ("생성자 실행" means "constructor executed") is the construc
 
 With call by address, only the address of the object is passed, and the parameter is declared as a pointer to the object. No parameter object is created, so neither the constructor nor the destructor runs, and changes made through the pointer inside the function are reflected in the original object. With call by reference, the parameter is only an alias of the original object and no new object is created either, so it has the same properties.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -430,11 +430,11 @@ public:
     void setRadius(int radius) { this->radius = radius; }
 };
 
-void increaseByPointer(Circle *p) {   // 주소에 의한 호출
+void increaseByPointer(Circle *p) {   // call by address
     p->setRadius(p->getRadius() + 1);
 }
 
-void increaseCircle(Circle &c) {      // 참조에 의한 호출
+void increaseCircle(Circle &c) {      // call by reference
     c.setRadius(c.getRadius() + 1);
 }
 
@@ -446,7 +446,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 생성자 실행 radius = 30
 32
@@ -472,8 +472,8 @@ The two objects only have the same contents at that moment and keep their own in
 ```cpp
 Circle c1(5);
 Circle c2(30);
-c1 = c2;            // c2의 멤버가 c1에 복사된다. c1의 반지름은 30이 된다
-c2.setRadius(10);   // c2만 바뀌고 c1은 그대로 30이다
+c1 = c2;            // the members of c2 are copied into c1. The radius of c1 becomes 30
+c2.setRadius(10);   // only c2 changes; c1 stays 30
 cout << c1.getArea() << " " << c2.getArea() << endl;   // 2826 314
 ```
 
@@ -498,13 +498,13 @@ public:
 
 Circle getCircle() {
     Circle tmp(30);
-    return tmp;            // tmp 객체를 리턴한다
+    return tmp;            // return the tmp object
 }
 
 int main() {
-    Circle c;              // radius = 1로 초기화된다
+    Circle c;              // initialized with radius = 1
     cout << c.getArea() << endl;
-    c = getCircle();       // 리턴된 객체가 c에 치환된다. c의 반지름은 30이 된다
+    c = getCircle();       // the returned object is assigned to c. The radius of c becomes 30
     cout << c.getArea() << endl;
 }
 ```
@@ -517,7 +517,7 @@ Output:
 
 Running the same `main()` with the `Circle` class of Section 2.1, whose constructors and destructor print messages (Apple clang, C++17), gives the following output.
 
-```text
+```text wide-ok
 Output:
 생성자 실행 radius = 1
 3.14
@@ -597,16 +597,16 @@ int main() {
     cout << "i" << '\t' << "n" << '\t' << "refn" << endl;
     int i = 1;
     int n = 2;
-    int &refn = n;     // refn은 n의 별명 (새 공간이 생기지 않음)
+    int &refn = n;     // refn is an alias of n (no new storage is created)
     n = 4;
     refn++;            // refn = 5, n = 5
     cout << i << '\t' << n << '\t' << refn << endl;
 
-    refn = i;          // refn = 1, n = 1 (재바인딩이 아니라 값 대입)
+    refn = i;          // refn = 1, n = 1 (value assignment, not rebinding)
     refn++;            // refn = 2, n = 2
     cout << i << '\t' << n << '\t' << refn << endl;
 
-    int *p = &refn;    // p는 n의 주소를 가진다
+    int *p = &refn;    // p holds the address of n
     *p = 20;           // refn = 20, n = 20
     cout << i << '\t' << n << '\t' << refn << endl;
 }
@@ -624,8 +624,8 @@ i	n	refn
 
 ```cpp
 Circle circle;
-Circle &refc = circle;     // refc는 circle 객체의 별명
-refc.setRadius(10);        // 점(.)으로 멤버에 접근한다
+Circle &refc = circle;     // refc is an alias of the circle object
+refc.setRadius(10);        // access members with the dot (.)
 cout << refc.getArea() << " " << circle.getArea() << endl;   // 314 314
 ```
 
@@ -657,7 +657,7 @@ int main() {
 
 ```cpp
 int average(int a[], int size) {
-    if (size <= 0) return 0;     // 오류
+    if (size <= 0) return 0;     // error
     int sum = 0;
     for (int i = 0; i < size; i++) sum += a[i];
     return sum / size;
@@ -666,18 +666,18 @@ int average(int a[], int size) {
 
 If this function returns 0, the caller cannot tell whether the average is 0 or an error occurred. Returning the average through a reference parameter and using the return value only to report success solves the problem.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
 bool average(int a[], int size, int &avg) {
     if (size <= 0)
-        return false;          // 실패: avg는 바꾸지 않는다
+        return false;          // failure: avg is left unchanged
     int sum = 0;
     for (int i = 0; i < size; i++)
         sum += a[i];
-    avg = sum / size;          // 참조 매개변수로 평균을 돌려준다
-    return true;               // 성공
+    avg = sum / size;          // return the average through a reference parameter
+    return true;               // success
 }
 
 int main() {
@@ -691,7 +691,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 평균은 2
 매개 변수 오류
@@ -701,7 +701,7 @@ The integer division of the sum 15 by 6 gives 2, so the first call returns the a
 
 **Taking an object as a reference parameter:** `readRadius()`, which sets the radius read from the keyboard into a `Circle` object, must take the object by reference so that the caller's object changes.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -717,8 +717,8 @@ public:
 void readRadius(Circle &c) {
     int r;
     cout << "정수 값으로 반지름을 입력하세요>>";
-    cin >> r;                  // 반지름 값 입력
-    c.setRadius(r);            // 객체 c(= donut)에 반지름 설정
+    cin >> r;                  // read the radius value
+    c.setRadius(r);            // set the radius of the object c (= donut)
 }
 
 int main() {
@@ -728,7 +728,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output (input 3):
 정수 값으로 반지름을 입력하세요>>3
 donut의 면적 = 28.26
@@ -744,21 +744,21 @@ using namespace std;
 
 char c = 'a';
 
-char get() {              // 문자 값을 리턴
+char get() {              // return the character value
     return c;
 }
 
-char& find() {            // c에 대한 참조를 리턴
+char& find() {            // return a reference to c
     return c;
 }
 
 int main() {
     char a = get();       // a = 'a'
-    // get() = 'b';       // 컴파일 오류: 리턴된 값에는 대입할 수 없다
-    char b = find();      // b = 'a' (참조가 가리키는 값이 복사된다)
-    char &ref = find();   // ref는 c에 대한 참조
+    // get() = 'b';       // compile error: cannot assign to a returned value
+    char b = find();      // b = 'a' (the value the reference refers to is copied)
+    char &ref = find();   // ref is a reference to c
     ref = 'M';            // c = 'M'
-    find() = 'b';         // find()가 리턴한 공간에 'b' 저장, c = 'b'
+    find() = 'b';         // store 'b' in the space returned by find(), c = 'b'
     cout << a << ' ' << b << ' ' << c << endl;   // a a b
 }
 ```
@@ -806,7 +806,7 @@ int main() {
 
 A complete, runnable program demonstrating reference return. The function returns a reference to an array element, and the caller modifies the original array through the returned reference.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -848,7 +848,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 Scores: 90, 85, 78, 92, 88
 Scores: 90, 100, 78, 92, 88
@@ -947,7 +947,7 @@ ClassName(const ClassName &other);
 
 - The parameter must be a **reference** to its own class, and it is usually a `const` reference because the source is not modified. Writing it without `const`, as the textbook does with `Circle(Circle &c)`, is also a copy constructor. A by-value form `ClassName(ClassName other)` would have to call itself to copy the argument, causing infinite recursion, so C++ rejects such a declaration with a compile error (Section 5.3).
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -997,7 +997,7 @@ int main() {
 The default copy constructor inserted by the compiler does the same work as the following code, copying each member of the source object into the copy (`this`) as is. If there is a pointer member, the pointer value (the address) is copied as is too.
 
 ```cpp
-Point(const Point &p) {   // 컴파일러가 삽입하는 디폴트 복사 생성자와 같은 동작
+Point(const Point &p) {   // same behavior as the default copy constructor the compiler inserts
     this->x = p.x;
     this->y = p.y;
 }
@@ -1135,7 +1135,7 @@ copy.name[0] = 'B';  →  copy is "Blice", original is still "Alice"
 
 To fix the shallow copy problem, write a **custom copy constructor** that **allocates new memory** of the same size as the source's and **copies the contents** of the source. The result is a complete copy in which the copy and the original share no memory, called a **deep copy**.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1206,7 +1206,7 @@ Each destructor frees its own memory: no conflict.
 
 A complete, runnable program with a `Person` class that has a dynamically allocated `name` (`char*`). It demonstrates what goes wrong with shallow copy and how deep copy fixes it, with output traces.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1274,7 +1274,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Output:
 === Creating alice ===
   [Constructor] Created: Alice (age 25)
@@ -1306,7 +1306,7 @@ Destructors run in reverse order of construction, so `bob` is destroyed first an
 
 Even without being called explicitly in the code, the copy constructor is called automatically by the compiler in the three cases of Table 8. The following example contains all three cases.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1320,7 +1320,7 @@ public:
         this->name = new char[strlen(name) + 1];
         strcpy(this->name, name);
     }
-    Person(const Person &person) {          // 깊은 복사 생성자
+    Person(const Person &person) {          // deep-copy constructor
         id = person.id;
         name = new char[strlen(person.name) + 1];
         strcpy(name, person.name);
@@ -1333,24 +1333,24 @@ public:
     }
 };
 
-void f(Person person) {        // (2) 값에 의한 호출: person이 복사 생성된다
+void f(Person person) {        // (2) call by value: person is copy-constructed
     person.changeName("dummy");
 }
 
 Person g() {
     Person mother(2, "Jane");
-    return mother;             // (3) 리턴: mother의 복사본이 생성될 수 있다
+    return mother;             // (3) return: a copy of mother may be created
 }
 
 int main() {
     Person father(1, "Kitae");
-    Person son = father;       // (1) 객체로 초기화: son이 복사 생성된다
+    Person son = father;       // (1) initialization from an object: son is copy-constructed
     f(father);
     g();
 }
 ```
 
-```text
+```text wide-ok
 Output (Apple clang, C++17):
 복사 생성자 실행. 원본 객체의 이름 Kitae
 복사 생성자 실행. 원본 객체의 이름 Kitae
@@ -1486,7 +1486,7 @@ The three functions are needed together because they all deal with the same reso
 
 The following `MyString` writes all three functions and prints a message whenever each function runs, showing which function each statement calls.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -1542,7 +1542,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 [1] MyString a("apple");
   constructor(apple)
 [2] MyString b = a;

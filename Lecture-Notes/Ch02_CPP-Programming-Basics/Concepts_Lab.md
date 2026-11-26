@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Distinguish literals from variables and the left side from the right side of the assignment operator, and explain the input and output of `bool` values
@@ -336,7 +336,7 @@ A loop repeats statements zero or more times until its termination condition bec
 
 `for (①; ②; ③) { body; }` is the same as `①; while (②) { body; ③; }`. `do-while` tests its condition at the end, so its body runs at least once. The following code computes the sum of all integers between two integers with both `for` and `do-while`.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -362,7 +362,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Please enter two integers >> 7 3
 3에서 7까지 합은 25
 do-while: 25

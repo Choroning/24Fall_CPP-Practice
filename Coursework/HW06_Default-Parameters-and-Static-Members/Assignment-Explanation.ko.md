@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -51,13 +51,13 @@
 ```text
 Coursework/HW06_Default-Parameters-and-Static-Members/
 ├── Original/
-│   ├── Assignment.md        # 과제 안내문 (영어)
-│   └── Assignment.ko.md     # 과제 안내문 (한국어)
+│   ├── Assignment.md        # assignment handout (English)
+│   └── Assignment.ko.md     # assignment handout (Korean)
 └── Solution/
-    ├── Q1.cpp               # 디폴트 매개변수를 갖는 Person 생성자
-    ├── Q2.cpp               # static 멤버로 회원 수를 세는 Person 클래스
-    ├── Q3.cpp               # static 멤버로 이루어진 Random 클래스
-    └── Q4.cpp               # static 멤버로 객체 수를 세는 Circle 클래스
+    ├── Q1.cpp               # a Person constructor with default parameters
+    ├── Q2.cpp               # a Person class that counts its members with a static member
+    ├── Q3.cpp               # a Random class made of static members
+    └── Q4.cpp               # a Circle class that counts its objects with a static member
 ```
 
 *그림 1. HW6 과제의 디렉토리 구성*
@@ -207,7 +207,7 @@ static 멤버 함수만 가진 `Random` 클래스를 완성하고, 1에서 100 �
 
 macOS에서 실행한 결과의 한 예는 다음과 같다.
 
-```text
+```text wide-ok
 1에서 100까지 랜덤한 정수 10개를 출력합니다
 87 54 47 27 17 69 51 41 28 6 
 랜덤한 알파벳 10개를 출력합니다

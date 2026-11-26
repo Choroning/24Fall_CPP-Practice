@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 리턴값으로 오류를 알리는 방법의 한계와 예외 처리가 필요한 이유를 설명할 수 있다
@@ -79,7 +79,7 @@ C에서 이어진 전통적인 방법은 함수의 리턴값으로 성공과 실
 ```cpp
 double average(const int* a, int n) {
     if (n <= 0)
-        return -1;                          // 오류를 뜻하는 특별한 값
+        return -1;                          // a special value that means an error
     int sum = 0;
     for (int i = 0; i < n; i++)
         sum += a[i];
@@ -132,14 +132,14 @@ flowchart LR
 
 ```cpp
 try {
-    // 예외가 발생할 수 있는 문장 (try 블록)
-    throw 식;                  // 예외를 던진다
+    // statements that may raise an exception (the try block)
+    throw expression;          // throws an exception
 }
-catch (타입1 매개변수) {
-    // 타입1의 예외를 처리한다 (처리기)
+catch (Type1 parameter) {
+    // handles exceptions of Type1 (a handler)
 }
-catch (타입2 매개변수) {
-    // 타입2의 예외를 처리한다
+catch (Type2 parameter) {
+    // handles exceptions of Type2
 }
 ```
 
@@ -164,7 +164,7 @@ catch (타입2 매개변수) {
 ```cpp
 int divide(int a, int b) {
     if (b == 0)
-        throw b;                                 // divide()를 즉시 떠나며 int 0을 던진다
+        throw b;                                 // leaves divide() at once; the int 0 is thrown
     return a / b;
 }
 
@@ -174,8 +174,8 @@ int main() {
         cout << "try " << p[0] << " / " << p[1] << endl;
         try {
             int q = divide(p[0], p[1]);
-            cout << "  quotient " << q << endl;  // divide()가 던지면 건너뛴다
-        } catch (int divisor) {                  // 던진 int의 복사본을 받는다
+            cout << "  quotient " << q << endl;  // skipped when divide() throws
+        } catch (int divisor) {                  // receives a copy of the thrown int
             cout << "  caught: divisor " << divisor << endl;
         }
         cout << "  after the try-catch" << endl;
@@ -212,7 +212,7 @@ try 9 / 3
 
 ```cpp
 int main() {
-    throw std::runtime_error("disk full");      // 받는 처리기가 없다
+    throw std::runtime_error("disk full");      // no handler receives it
 }
 ```
 
@@ -238,10 +238,10 @@ macOS에서 이 프로그램은 위 메시지를 출력하고 `abort()`로 끝�
 void inner() {
     try {
         throw out_of_range("index 9");
-    } catch (const invalid_argument&) {          // out_of_range와 맞지 않는다
+    } catch (const invalid_argument&) {          // does not match out_of_range
         cout << "inner handler" << endl;
     }
-    cout << "inner end" << endl;                 // 건너뛴다: 예외가 inner()를 떠났다
+    cout << "inner end" << endl;                 // skipped: the exception left inner()
 }
 
 void middle() {
@@ -249,8 +249,8 @@ void middle() {
         inner();
     } catch (const out_of_range& e) {
         cout << "middle caught: " << e.what() << endl;
-        throw runtime_error("middle gave up");   // 처리기 안에서 던진 새 예외
-    } catch (const runtime_error& e) {           // 같은 try의 다른 처리기는 이 예외를 보지 못한다
+        throw runtime_error("middle gave up");   // a new exception from inside a handler
+    } catch (const runtime_error& e) {           // a sibling handler never sees it
         cout << "middle sibling: " << e.what() << endl;
     }
 }
@@ -304,10 +304,10 @@ main caught: middle gave up
 ```cpp
 switch (kind) {
 case 0: throw 42;                        // int
-case 1: throw 3.5f;                      // float: double로 변환되지 않는다
+case 1: throw 3.5f;                      // float: no conversion to double
 case 2: throw "message";                 // const char*
-case 3: throw Derived();                 // const Base&에 맞는다
-case 4: throw string("text");            // 아래 처리기 중 std::string에 맞는 것이 없다
+case 3: throw Derived();                 // matches const Base&
+case 4: throw string("text");            // no handler below matches std::string
 }
 // catch (int) → catch (double) → catch (const char*) → catch (const Base&) → catch (...)
 ```
@@ -337,7 +337,7 @@ void level3(int n) {
     Tracer t("t3");
     if (n < 0)
         throw invalid_argument("negative input");
-    cout << "  level3 finished" << endl;          // n < 0이면 건너뛴다
+    cout << "  level3 finished" << endl;          // skipped when n < 0
 }
 
 void level2(int n) {
@@ -393,14 +393,14 @@ void rethrowSame() {
     try { open(); }
     catch (const exception& e) {
         cout << "  log: " << e.what() << endl;
-        throw;                                   // 원래의 FileError 객체를 다시 던진다
+        throw;                                   // rethrows the original FileError object
     }
 }
 
 void rethrowCopy() {
     try { open(); }
     catch (const exception& e) {
-        throw e;                                 // exception 부분만 복사한다: 슬라이싱
+        throw e;                                 // copies only the exception part: slicing
     }
 }
 ```
@@ -422,14 +422,14 @@ by value  -> std::exception
 
 ```cpp
 struct Car {
-    Part body;                                   // 멤버는 선언 순서로 만들어진다
+    Part body;                                   // members are built in declaration order
     Engine engine;
     Part wheels;
     Car() try : body("body"), engine(), wheels("wheels") {
         cout << "  Car built" << endl;
-    } catch (const exception& e) {               // 함수 try 블록은 초기화 목록의 예외도 받는다
+    } catch (const exception& e) {               // a function-try-block sees initializer exceptions
         cout << "  Car's handler: " << e.what() << endl;
-    }                                            // 여기서 예외가 자동으로 다시 던져진다
+    }                                            // the exception is rethrown automatically here
     ~Car() { cout << "  ~Car" << endl; }
 };
 ```
@@ -473,10 +473,10 @@ int parse(int x) { if (x < 0) throw invalid_argument("negative"); return x; }
 
 void careless(int x) noexcept {
     cout << "careless(" << x << ")" << endl;
-    parse(x);                                    // noexcept 함수 안에서 예외가 날 수 있다
+    parse(x);                                    // may throw inside a noexcept function
 }
 
-struct Quiet { ~Quiet() {} };                    // 소멸자는 기본으로 noexcept이다
+struct Quiet { ~Quiet() {} };                    // destructors are noexcept by default
 ```
 
 ```text
@@ -568,7 +568,7 @@ bad_alloc
 사용자 정의 예외 클래스는 표준 예외 클래스 가운데 의미가 맞는 것을 상속하여 만든다. 그러면 `catch (const std::exception& e)` 하나로 표준 예외와 사용자 예외를 모두 받을 수 있고, `what()`도 그대로 쓸 수 있다. 같은 예제의 `InsufficientFunds`는 잔액이 부족할 때 던지며, 모자란 금액을 멤버로 담는다.
 
 ```cpp
-class InsufficientFunds : public runtime_error {   // 사용자 정의 예외 클래스
+class InsufficientFunds : public runtime_error {   // a user-defined exception class
     double shortage;
 public:
     InsufficientFunds(double need, double have)
@@ -586,11 +586,11 @@ void withdraw(double amount) {
 ```
 
 ```cpp
-for (double r : requests) {                      // requests = {30, -5, 200}, 잔액 100에서 시작
+for (double r : requests) {                      // requests = {30, -5, 200}, starting from a balance of 100
     try {
         acc.withdraw(r);
         cout << "withdrew " << r << ", balance " << acc.get() << endl;
-    } catch (const InsufficientFunds& e) {       // 가장 구체적인 클래스를 먼저 둔다
+    } catch (const InsufficientFunds& e) {       // the most derived class comes first
         cout << e.what() << ": short by " << e.amount() << endl;
     } catch (const logic_error& e) {
         cout << "logic_error: " << e.what() << endl;
@@ -652,12 +652,12 @@ insufficient funds: short by 130
 ```cpp
 void rawVersion(bool fail) {
     Resource* r = new Resource(1);
-    work(fail);                                  // 여기서 던지면 아래의 delete를 건너뛴다
+    work(fail);                                  // if this throws, the delete below is skipped
     delete r;
 }
 
 void raiiVersion(bool fail) {
-    auto r = make_unique<Resource>(2);           // 되감기 중에 r의 소멸자가 실행된다
+    auto r = make_unique<Resource>(2);           // the destructor of r runs during unwinding
     work(fail);
 }
 ```
@@ -685,18 +685,18 @@ caught: work failed
 [Example_StrongGuarantee.cpp](Example_StrongGuarantee.cpp)는 문자열 두 개를 동적으로 가지는 `Pair`의 대입을 두 가지로 구현하고, 전역 변수 `budget`으로 할당 한도를 흉내 내어 큰 할당을 실패하게 한다.
 
 ```cpp
-void assignUnsafe(const Pair& o) {           // 많아야 기본 보장
+void assignUnsafe(const Pair& o) {           // basic guarantee at best
     delete first;
-    first = allocate(*o.first);              // 성공한다
+    first = allocate(*o.first);              // succeeds
     delete second;
     second = nullptr;
-    second = allocate(*o.second);            // 던질 수 있다: *this는 반은 새 값, 반은 빈 상태가 된다
+    second = allocate(*o.second);            // may throw: *this is now half new, half empty
 }
-void assignStrong(const Pair& o) {           // 강한 보장
-    Pair temp(o);                            // 던질 수 있는 단계는 모두 여기서 일어난다
-    swap(first, temp.first);                 // 포인터 교환은 던지지 않는다
+void assignStrong(const Pair& o) {           // strong guarantee
+    Pair temp(o);                            // every step that may throw happens here
+    swap(first, temp.first);                 // swapping pointers cannot throw
     swap(second, temp.second);
-}                                            // temp가 이전 내용을 해제한다
+}                                            // temp releases the old contents
 ```
 
 ```text
@@ -817,9 +817,9 @@ ld: symbol(s) not found for architecture arm64
 링커는 장식된 이름을 사람이 읽는 형태 `add(int, int)`로 보여 주며, 비슷한 C 심볼 `_add`를 찾았다는 안내까지 준다. 해결 방법은 C++ 컴파일러에게 그 함수가 C의 이름 규칙을 따른다고 알리는 링크 지정이다.
 
 ```cpp
-extern "C" int add(int a, int b);        // 선언 하나에 지정
+extern "C" int add(int a, int b);        // applied to one declaration
 
-extern "C" {                             // 여러 선언을 묶어 지정
+extern "C" {                             // applied to a group of declarations
     int add(int a, int b);
     double average(const int* values, int count);
 }
@@ -844,7 +844,7 @@ C 언어 링크에는 C의 제약이 따른다.
 #define EXAMPLE_CMATH_H
 
 #ifdef __cplusplus
-extern "C" {                 /* C++ 컴파일러만 보는 부분: 이름에 C 언어 링크를 준다 */
+extern "C" {                 /* seen only by a C++ compiler: give the names C language linkage */
 #endif
 
 int add(int a, int b);
@@ -879,12 +879,12 @@ __cplusplus = 201703
 반대로 C 코드가 C++로 작성한 함수를 호출하게 하려면, C++ 파일에서 그 함수를 `extern "C"`로 정의한다. 함수 안에서는 클래스와 표준 라이브러리를 자유롭게 쓸 수 있지만, 매개변수와 리턴 타입은 C가 이해하는 타입이어야 한다. [Example_CppGreet.cpp](Example_CppGreet.cpp)와 [Example_CCaller.c](Example_CCaller.c)가 그 예이다.
 
 ```cpp
-extern "C" int greet_length(const char* name) {   // C에서 호출할 수 있다
+extern "C" int greet_length(const char* name) {   // callable from C
     try {
         std::string s = std::string("Hello, ") + name;
         std::printf("%s\n", s.c_str());
         return static_cast<int>(s.size());
-    } catch (...) {                                // 예외가 C 쪽으로 넘어가지 않게 한다
+    } catch (...) {                                // keeps exceptions from crossing into C
         return -1;
     }
 }
@@ -1024,7 +1024,7 @@ length 8
    ```cpp
    void process() {
        int* buf = new int[1000];
-       compute(buf);            // 예외를 던질 수 있다
+       compute(buf);            // may throw
        delete[] buf;
    }
    ```

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Traverse the elements of an object array with an object pointer and explain the relationship between `p[i]` and `*(p + i)`
@@ -319,7 +319,7 @@ int main() {
 
 ### 5.1 Moving the First Character to the End
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -336,7 +336,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 문자열을 입력하세요(한글 안됨) 
 You
 ouY
@@ -450,7 +450,7 @@ int main() {
 
 `Family` lacks the `setName(int, string)` that `main()` uses, a member variable to store the family name, and functions to change and read a `Person`'s name. The complete code with these added is as follows.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -502,7 +502,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Simpson 가족은 다음과 같이 3명입니다.
 Mr. Simpson	Mrs. Simpson	Bart Simpson	
 ```

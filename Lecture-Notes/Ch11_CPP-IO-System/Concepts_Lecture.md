@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-11-27
 
 > **Learning Objectives:**
 > 1. Explain the concepts of streams and buffers, and distinguish the standard stream objects `cin`, `cout`, `cerr`, and `clog`
@@ -1116,7 +1116,7 @@ in >> name >> score;                         // Lee 100
 
 5. **Infinite loop:** Entering `abc` into the following code causes an infinite loop. Write the cause and the fix.
 
-   ```cpp
+   ```cpp wide-ok
    int n;
    do {
        cout << "Enter a positive number: ";

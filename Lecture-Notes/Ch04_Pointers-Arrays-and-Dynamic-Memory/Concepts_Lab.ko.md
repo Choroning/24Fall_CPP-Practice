@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-18
+> **최종 수정일:** 2026-11-27
 
 > **학습 목표:**
 > 1. 객체 포인터로 객체 배열의 원소를 차례로 다루고 `p[i]`와 `*(p + i)`의 관계를 설명할 수 있다
@@ -77,16 +77,16 @@ public:
 };
 
 int main() {
-    Circle circleArray[3] = { Circle(10), Circle(20), Circle() };  // 원소마다 생성자 지정
+    Circle circleArray[3] = { Circle(10), Circle(20), Circle() };  // A constructor for each element
 
-    Circle* p = circleArray;            // 배열 이름은 첫 원소의 주소
+    Circle* p = circleArray;            // The array name is the address of the first element
     for (int i = 0; i < 3; i++) {
         cout << "Circle " << i << ": " << p->getArea() << endl;
-        p++;                            // 다음 원소로 이동
+        p++;                            // Move to the next element
     }
 
     p = circleArray;
-    p[2].setRadius(30);                 // p[i]는 *(p + i)와 같음
+    p[2].setRadius(30);                 // p[i] is the same as *(p + i)
     cout << "Circle 2: " << (*(p + 2)).getArea() << endl;
 }
 ```
@@ -129,15 +129,15 @@ public:
 };
 
 int main() {
-    Complex vx;                         // 기본 생성자: 1 + 1i
+    Complex vx;                         // Default constructor: 1 + 1i
     Complex vy(-3, 2);
-    Complex* p = &vy;                   // vy의 주소를 가리키는 포인터
+    Complex* p = &vy;                   // Pointer to the address of vy
 
     vx.showC();
     vy.showC();
     cout << "--------------" << endl;
     vx.setReal(4);
-    p->setImage(9);                     // 포인터로 vy의 image 갱신
+    p->setImage(9);                     // Update the image of vy through the pointer
     vx.showC();
     p->showC();
 }
@@ -171,7 +171,7 @@ int main() {
     int size;
     cout << "input size: ";
     cin >> size;
-    int data[size];                     // 실행 중에 정해지는 크기의 배열
+    int data[size];                     // An array whose size is determined at run time
     for (int i = 0; i < size; i++)
         cin >> data[i];
 }
@@ -205,7 +205,7 @@ int main() {
     int size;
     cout << "input size: ";
     cin >> size;
-    int* p = new int[size];             // 힙에서 size개의 int 할당
+    int* p = new int[size];             // Allocate size ints on the heap
     for (int i = 0; i < size; i++) {
         cout << i + 1 << " data input: ";
         cin >> p[i];
@@ -213,7 +213,7 @@ int main() {
     cout << "=== DATA ===" << endl;
     for (int i = 0; i < size; i++)
         cout << p[i] << endl;
-    delete[] p;                         // 배열로 할당한 메모리는 delete[]로 반환
+    delete[] p;                         // Memory allocated as an array is released with delete[]
     p = nullptr;
 }
 ```
@@ -253,8 +253,8 @@ class Circle {
     int radius;
 public:
     Circle() { radius = 1; }
-    Circle(int radius) { radius = radius; }               // 매개변수에 자기 자신을 대입
-    void setRadius(int radius) { radius = radius; }       // 멤버는 바뀌지 않음
+    Circle(int radius) { radius = radius; }               // Assigns the parameter to itself
+    void setRadius(int radius) { radius = radius; }       // The member does not change
     int getRadius() { return radius; }
 };
 
@@ -287,7 +287,7 @@ class Circle {
     int radius;
 public:
     Circle() { this->radius = 1; }
-    Circle(int radius) { this->radius = radius; }         // 멤버 = 매개변수
+    Circle(int radius) { this->radius = radius; }         // Member = parameter
     void setRadius(int radius) { this->radius = radius; }
     int getRadius() { return radius; }
 };
@@ -319,7 +319,7 @@ int main() {
 
 ### 5.1 첫 글자를 맨 뒤로 보내기
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -327,16 +327,16 @@ using namespace std;
 int main() {
     string s;
     cout << "문자열을 입력하세요(한글 안됨) " << endl;
-    getline(cin, s, '\n');              // 공백까지 포함하여 한 줄 입력
+    getline(cin, s, '\n');              // Read a whole line, spaces included
     int len = s.length();
-    string first = s.substr(0, 1);      // 맨 앞의 문자 1개
-    string sub = s.substr(1, len - 1);  // 나머지 문자들
-    s = sub + first;                    // 앞 문자를 맨 뒤로 보냄
+    string first = s.substr(0, 1);      // The first character
+    string sub = s.substr(1, len - 1);  // The remaining characters
+    s = sub + first;                    // Move the first character to the end
     cout << s << endl;
 }
 ```
 
-```text
+```text wide-ok
 문자열을 입력하세요(한글 안됨) 
 You
 ouY
@@ -366,17 +366,17 @@ int main() {
     cout << "Length of sFirst: " << sFirst.length() << endl;
     cout << "string - integers method:" << stoi(data) + 100 << endl;
 
-    sSnd = sFirst.substr(0, 2);         // 0번부터 2개: "He"
+    sSnd = sFirst.substr(0, 2);         // Two characters from position 0: "He"
     cout << "1: " << sSnd << endl;
-    sSnd.append("~!");                  // 끝에 덧붙임: "He~!"
+    sSnd.append("~!");                  // Append at the end: "He~!"
     cout << "2: " << sSnd << endl;
-    sSnd.insert(1, "i!");               // 1번 위치에 삽입: "Hi!e~!"
+    sSnd.insert(1, "i!");               // Insert at position 1: "Hi!e~!"
     cout << "3: " << sSnd << endl;
-    sSnd.erase(3, 2);                   // 3번부터 2개 삭제: "Hi!!"
+    sSnd.erase(3, 2);                   // Delete two characters from position 3: "Hi!!"
     cout << "4: " << sSnd << endl;
-    int n = sSnd.find("Hi");            // 처음 나타나는 위치: 0
+    int n = sSnd.find("Hi");            // Position of the first occurrence: 0
     cout << n << endl;
-    sSnd.replace(n, 3, sFirst);         // n번부터 3개를 "Hello"로 바꿈: "Hello!"
+    sSnd.replace(n, 3, sFirst);         // Replace three characters from n with "Hello": "Hello!"
     cout << "5: " << sSnd << endl;
 }
 ```
@@ -428,11 +428,11 @@ public:
 };
 
 class Family {
-    Person* p;                          // Person 배열 포인터
-    int size;                           // 가족 구성원 수
+    Person* p;                          // Pointer to a Person array
+    int size;                           // Number of family members
 public:
-    Family(string name, int size);      // size개의 Person 배열 동적 생성
-    void show();                        // 모든 가족 구성원 출력
+    Family(string name, int size);      // Dynamically creates a Person array of size elements
+    void show();                        // Prints all family members
     ~Family();
 };
 ```
@@ -450,7 +450,7 @@ int main() {
 
 `main()`이 쓰는 `setName(int, string)`이 `Family`에 없고, 가족 이름을 저장할 멤버 변수와 `Person`의 이름을 바꾸고 읽을 함수도 없다. 이를 추가한 전체 코드는 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -460,14 +460,14 @@ class Person {
 public:
     Person() { name = ""; }
     Person(string name) { this->name = name; }
-    void setName(string name) { this->name = name; }     // 추가한 멤버 함수
-    string getName() { return name; }                     // 추가한 멤버 함수
+    void setName(string name) { this->name = name; }     // Added member function
+    string getName() { return name; }                     // Added member function
 };
 
 class Family {
-    string name;                        // 추가한 멤버 변수: 가족 이름
-    Person* p;                          // Person 배열 포인터
-    int size;                           // 가족 구성원 수
+    string name;                        // Added member variable: family name
+    Person* p;                          // Pointer to a Person array
+    int size;                           // Number of family members
 public:
     Family(string name, int size);
     void setName(int index, string name) { p[index].setName(name); }
@@ -478,7 +478,7 @@ public:
 Family::Family(string name, int size) {
     this->name = name;
     this->size = size;
-    p = new Person[size];               // size개의 Person을 동적 생성
+    p = new Person[size];               // Dynamically create size Persons
 }
 
 void Family::show() {
@@ -489,7 +489,7 @@ void Family::show() {
 }
 
 Family::~Family() {
-    delete[] p;                         // 동적 배열 반환
+    delete[] p;                         // Release the dynamic array
 }
 
 int main() {
@@ -502,7 +502,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 Simpson 가족은 다음과 같이 3명입니다.
 Mr. Simpson	Mrs. Simpson	Bart Simpson	
 ```

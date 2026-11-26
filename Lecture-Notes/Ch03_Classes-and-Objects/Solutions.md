@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -49,11 +49,11 @@ The class declaration contains only the member variable and the member function 
 
 **Code:** [Lab_Q1.cpp](../../Coursework/Lab03_Classes-and-Objects/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C03Q1.cpp
- * @brief   Q1. 클래스 연습
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Class practice
+ * @author  Cheolwon Park
  * @date    2024-09-26
  */
 
@@ -81,8 +81,8 @@ int Tower::getHeight() {
 
 
 int main() {
-    Tower myTower;          // 1미터
-    Tower seoulTower(100);  // 100미터
+    Tower myTower;          // 1 meter
+    Tower seoulTower(100);  // 100 meters
     cout << "높이는 " << myTower.getHeight() << "미터" << endl;
     cout << "높이는 " << seoulTower.getHeight() << "미터" << endl;
     
@@ -92,7 +92,7 @@ int main() {
 
 **Output:**
 
-```text
+```text wide-ok
 높이는 1미터
 높이는 100미터
 ```
@@ -134,11 +134,11 @@ The amounts change as follows with the calls in `main()`.
 
 **Code:** [Lab_Q2.cpp](../../Coursework/Lab03_Classes-and-Objects/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C03Q2.cpp
- * @brief   Q2. 커피 머신
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Coffee machine
+ * @author  Cheolwon Park
  * @date    2024-09-26
  */
 
@@ -208,7 +208,7 @@ void CoffeeMachine::fill() {
 
 
 int main() {
-    CoffeeMachine java(5, 8, 2);  // 커피 5, 물 8, 설탕 2로 초기화
+    CoffeeMachine java(5, 8, 2);  // initialize with coffee 5, water 8, sugar 2
     
     java.drinkAmericano();
     java.show();
@@ -235,7 +235,7 @@ int main() {
 
 **Output:**
 
-```text
+```text wide-ok
 커피머신 상태: 커피 = 4   물 = 6   설탕 = 2
 커피머신 상태: 커피 = 3   물 = 4   설탕 = 1
 커피머신 상태: 커피 = 2   물 = 3   설탕 = 1
@@ -454,9 +454,9 @@ int main() {
 
 ### Solution
 
-**Answer:** ①
+**Answer:** (1)
 
-**Explanation:** Inline expansion suits functions whose code is short and which are called often. `big()` in ① is a short function made of a single conditional operator, so it is the most suitable. ② is a recursive function that calls itself, so its body cannot be expanded endlessly at the call site, and ③ has a loop, so its body is long and the call overhead is small compared with the execution time. ④ has a `static` local variable; such a function can be declared inline under the standard, but every call must share the same variable, so expansion gains little. `inline` is only a request to the compiler, so the compiler may decline to handle functions such as ②-④ inline.
+**Explanation:** Inline expansion suits functions whose code is short and which are called often. `big()` in (1) is a short function made of a single conditional operator, so it is the most suitable. (2) is a recursive function that calls itself, so its body cannot be expanded endlessly at the call site, and (3) has a loop, so its body is long and the call overhead is small compared with the execution time. (4) has a `static` local variable; such a function can be declared inline under the standard, but every call must share the same variable, so expansion gains little. `inline` is only a request to the compiler, so the compiler may decline to handle functions such as (2)-(4) inline.
 
 ---
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -53,8 +53,8 @@ Each of the four solutions puts, in one file, the header includes, the class dec
 ```cpp
 /**
  * @file    A6Q1.cpp
- * @brief   Q1. 디폴트 매개변수를 갖는 Person 생성자 (11주차 실습 2-2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The Person constructor with default parameters (Week 11, Lab 2-2)
+ * @author  Cheolwon Park
  * @date    2024-11-15
  */
 
@@ -112,8 +112,8 @@ int main() {
 ```cpp
 /**
  * @file    A6Q2.cpp
- * @brief   Q2. static 멤버로 회원 수를 세는 Person 클래스 (11주차 실습 2-3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. The Person class that counts members with a static member (Week 11, Lab 2-3)
+ * @author  Cheolwon Park
  * @date    2024-11-15
  */
 
@@ -217,11 +217,11 @@ int main() {
 
 ## 4. Q3.cpp: A Random Class Made of Static Member Functions
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A6Q3.cpp
- * @brief   Q3. static 멤버로 이루어진 Random 클래스 (11주차 실습 3)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. The Random class made of static members (Week 11, Lab 3)
+ * @author  Cheolwon Park
  * @date    2024-11-15
  */
 
@@ -232,17 +232,17 @@ using namespace std;
 
 class Random {
 public:
-    // 항상 다른 랜덤수를 발생시키기
-    // 위한 seed를 설정하는 함수
+    // to always generate different random numbers,
+    // the function that sets the seed
     static void seed() {
         srand((unsigned)time(0));
     }
     
-    //min과 max 사이의 랜덤 정수 리턴
+    // return a random integer between min and max
     static int nextInt(int min = 0, int max = 32767);
     static char nextAlphabet();
 
-    // 0보다 크거나 같고 1보다 적은 실수 리턴
+    // return a real number >= 0 and < 1
     static double nextDouble();
 };
 
@@ -308,8 +308,8 @@ In `nextAlphabet()`, if the first `rand()` returns 7 and the second returns 30, 
 ```cpp
 /**
  * @file    A6Q4.cpp
- * @brief   Q4. static 멤버로 객체 수를 세는 Circle 클래스 (11주차 실습 4)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q4. The Circle class that counts objects with a static member (Week 11, Lab 4)
+ * @author  Cheolwon Park
  * @date    2024-11-15
  */
 

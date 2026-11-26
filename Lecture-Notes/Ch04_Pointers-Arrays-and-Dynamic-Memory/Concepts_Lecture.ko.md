@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -70,16 +70,16 @@
 Circle c(10);
 Circle *p = &c;
 
-p->getArea();      // 화살표 연산자
-(*p).getArea();    // 역참조 + 점 연산자 (결과 동일)
+p->getArea();      // arrow operator
+(*p).getArea();    // dereference + dot operator (same result)
 ```
 
 ```text
-스택
-┌──────────┐      ┌──────────────┐
-│  p ──────┼─────►│  Circle c    │
-│ (포인터)   │      │  radius = 10 │
-└──────────┘      └──────────────┘
+Stack
+┌───────────┐      ┌──────────────┐
+│  p ───────┼─────►│  Circle c    │
+│ (pointer) │      │  radius = 10 │
+└───────────┘      └──────────────┘
 ```
 
 *그림 1. 포인터 p가 객체 c를 가리키는 모습*
@@ -97,7 +97,7 @@ class Circle {
     int radius;
 public:
     Circle(int radius) {
-        this->radius = radius;   // 매개변수와 멤버 변수 이름이 같을 때 구분
+        this->radius = radius;   // disambiguate: parameter vs member
     }
 };
 ```
@@ -112,11 +112,11 @@ class Counter {
     int count;
 public:
     Counter(int count) {
-        this->count = count;       // this->count = 멤버, count = 매개변수
+        this->count = count;       // this->count = member, count = parameter
     }
     Counter& increment() {
         count++;
-        return *this;              // 현재 객체 반환
+        return *this;              // return current object
     }
 };
 ```
@@ -126,7 +126,7 @@ public:
 `this`는 개발자가 선언하는 변수가 아니라 컴파일러가 멤버 함수에 묵시적으로 삽입하는 매개변수이다. 따라서 객체마다 `this`의 값이 다르다. `c1.setRadius(4)`를 호출하면 `setRadius()` 안의 `this`는 `c1`을, `c2.setRadius(5)`를 호출하면 `c2`를 가리킨다. 컴파일러는 멤버 함수와 그 호출을 개념적으로 다음과 같이 변환한다.
 
 ```cpp
-// 개발자가 작성한 코드
+// Code written by the programmer
 class Sample {
     int a;
 public:
@@ -135,9 +135,9 @@ public:
 Sample ob;
 ob.setA(5);
 
-// 컴파일러가 변환한 모습 (개념적인 표현)
+// Form after the compiler transforms it (conceptual)
 void setA(Sample* this, int x) { this->a = x; }
-setA(&ob, 5);    // ob의 주소가 this 매개변수로 전달된다
+setA(&ob, 5);    // the address of ob is passed as the this parameter
 ```
 
 `this`에는 다음 제약이 있다.
@@ -156,17 +156,17 @@ using namespace std;
 class Point {
     int x = 0, y = 0;
 public:
-    Point &setX(int x) { this->x = x; return *this; }   // 자기 자신의 참조를 리턴
+    Point &setX(int x) { this->x = x; return *this; }   // returns a reference to itself
     Point &setY(int y) { this->y = y; return *this; }
-    Point moveBy(int d) { x += d; y += d; return *this; } // 자기 자신의 복사본을 리턴
+    Point moveBy(int d) { x += d; y += d; return *this; } // returns a copy of itself
     void show() const { cout << "(" << x << ", " << y << ")" << endl; }
 };
 
 int main() {
     Point p;
-    p.setX(3).setY(4);          // p.setX(3)의 결과가 p 자신이므로 이어서 p.setY(4)
+    p.setX(3).setY(4);          // p.setX(3) yields p itself, so p.setY(4) follows
     p.show();
-    p.moveBy(1).moveBy(1);      // 두 번째 moveBy()는 첫 번째가 리턴한 복사본에 적용
+    p.moveBy(1).moveBy(1);      // the second moveBy() applies to the copy returned by the first
     p.show();
     return 0;
 }
@@ -201,19 +201,19 @@ class Circle {
     int radius;
 public:
     Circle(int r) : radius(r) { }
-    int getRadius() const { return radius; }     // const 멤버 함수
+    int getRadius() const { return radius; }     // const member function
     void setRadius(int r) { radius = r; }
 };
 
 int main() {
     Circle a(1), b(2);
-    const Circle *p = &a;      // 가리키는 객체를 바꿀 수 없는 포인터
-    Circle *const q = &a;      // 포인터 자체를 바꿀 수 없는 포인터
+    const Circle *p = &a;      // pointer that cannot change the object it points to
+    Circle *const q = &a;      // pointer that cannot itself be changed
     cout << p->getRadius() << endl;
-    p = &b;                    // 가능: p가 다른 객체를 가리키게 한다
-    q->setRadius(10);          // 가능: q가 가리키는 a를 바꾼다
-    // p->setRadius(5);        // 오류: const Circle에 비const 멤버 함수
-    // q = &b;                 // 오류: q는 다른 객체를 가리킬 수 없다
+    p = &b;                    // allowed: makes p point to another object
+    q->setRadius(10);          // allowed: changes a, which q points to
+    // p->setRadius(5);        // error: non-const member function on a const Circle
+    // q = &b;                 // error: q cannot point to another object
     cout << p->getRadius() << ' ' << a.getRadius() << endl;
     return 0;
 }
@@ -249,13 +249,13 @@ int main() {
 C++에서는 `new`로 **힙(heap)** 에 메모리를 할당하고, `delete`로 해제한다. 스택에 할당된 변수와 달리, 힙 메모리는 명시적으로 해제할 때까지 유지된다.
 
 ```cpp
-int *p = new int;        // 힙에 int 하나 할당
+int *p = new int;        // allocate one int on the heap
 *p = 42;
-delete p;                // 해제
+delete p;                // deallocate
 
-int *arr = new int[100]; // int 100개 배열 할당
+int *arr = new int[100]; // allocate array of 100 ints
 arr[0] = 1;
-delete[] arr;            // 배열 해제 (delete가 아닌 delete[] 사용!)
+delete[] arr;            // deallocate array (note: delete[], not delete)
 ```
 
 | C (malloc/free) | C++ (new/delete) |
@@ -275,8 +275,8 @@ delete[] arr;            // 배열 해제 (delete가 아닌 delete[] 사용!)
 할당과 동시에 괄호 안의 값으로 초기화할 수 있다.
 
 ```cpp
-int *pInt = new int(20);        // 20으로 초기화된 int 할당
-char *pChar = new char('a');    // 'a'로 초기화된 char 할당
+int *pInt = new int(20);        // allocate an int initialized to 20
+char *pChar = new char('a');    // allocate a char initialized to 'a'
 ```
 
 `delete`에는 `new`로 받은 주소만 한 번 전달해야 한다. 다음 두 경우는 정의되지 않은 동작이며 대개 실행 시간 오류로 나타난다.
@@ -284,11 +284,11 @@ char *pChar = new char('a');    // 'a'로 초기화된 char 할당
 ```cpp
 int n;
 int *p = &n;
-delete p;      // 오류: p가 가리키는 메모리는 동적으로 할당받은 것이 아니다
+delete p;      // error: the memory p points to was not dynamically allocated
 
 int *q = new int;
-delete q;      // 정상적인 반환
-delete q;      // 오류: 이미 반환한 메모리를 다시 반환할 수 없다
+delete q;      // normal deallocation
+delete q;      // error: memory that was already freed cannot be freed again
 ```
 
 > **[시스템프로그래밍]** 시스템프로그래밍에서 배우는 프로세스의 주소 공간은 코드, 전역 데이터, 힙, 스택 영역으로 나뉘며, 힙의 블록은 동적 메모리 할당기가 관리한다. `new`는 보통 이 할당기(C 런타임의 `malloc()` 구현)에서 블록을 받고 `delete`는 블록을 돌려주는데, 할당기는 블록마다 크기와 사용 여부 같은 관리 정보를 두고 반환된 블록을 다시 내주므로, 위 코드처럼 할당받지 않은 주소나 이미 반환한 주소를 넘기면 그 관리 정보가 깨질 수 있다.
@@ -298,33 +298,33 @@ delete q;      // 오류: 이미 반환한 메모리를 다시 반환할 수 없
 객체를 힙에 동적으로 생성할 수 있다. `new`가 생성자를 호출하고, `delete`가 소멸자를 호출한다.
 
 ```cpp
-Circle *p = new Circle(10);   // 힙 할당 + 생성자 Circle(10) 호출
-cout << p->getArea();          // 화살표 연산자로 접근
-delete p;                      // 소멸자 호출 + 메모리 해제
+Circle *p = new Circle(10);   // heap allocation + constructor Circle(10)
+cout << p->getArea();          // access via arrow operator
+delete p;                      // destructor called + memory freed
 ```
 
 ```text
-스택                  힙
-┌──────────┐         ┌──────────────┐
-│  p ──────┼────────►│  Circle      │
-│ (포인터)   │         │  radius = 10 │
-└──────────┘         └──────────────┘
-                    ↑ new로 할당 / delete로 해제
+Stack                 Heap
+┌───────────┐         ┌──────────────┐
+│  p ───────┼────────►│ Circle       │
+│ (pointer) │         │ radius = 10  │
+└───────────┘         └──────────────┘
+                      ↑ new allocates / delete frees
 ```
 
 *그림 2. 스택의 포인터 p와 힙에 생성된 Circle 객체*
 
 `new Circle`처럼 인자 없이 쓰면 기본 생성자가, `new Circle(30)`처럼 인자를 주면 매개변수가 있는 생성자가 호출된다. 여러 객체를 동적으로 생성했을 때 `delete`의 순서는 생성 순서와 관계없이 원하는 대로 정할 수 있다. 반복문 안에서 객체를 생성하고 사용한 뒤 바로 `delete`하는 다음 예에서 `delete p;`를 빠뜨리면 반복할 때마다 메모리 누수가 생긴다(4.1절).
 
-```cpp
+```cpp wide-ok
 int radius;
 while (true) {
     cout << "정수 반지름 입력(음수이면 종료)>> ";
     cin >> radius;
-    if (radius < 0) break;              // 음수가 입력되면 종료
-    Circle *p = new Circle(radius);     // 동적 객체 생성
+    if (radius < 0) break;              // stop when a negative number is entered
+    Circle *p = new Circle(radius);     // create a dynamic object
     cout << "원의 면적은 " << p->getArea() << endl;
-    delete p;                           // 객체 반환
+    delete p;                           // free the object
 }
 ```
 
@@ -335,10 +335,10 @@ while (true) {
 **기본 타입 배열:**
 
 ```cpp
-int *arr = new int[5];     // 초기화되지 않은 int 5개
+int *arr = new int[5];     // 5 uninitialized ints
 arr[0] = 10;
 arr[1] = 20;
-delete[] arr;              // 전체 배열 해제
+delete[] arr;              // free the entire array
 ```
 
 배열 크기는 실행 중에 정할 수 있다. 예를 들어 `cin >> n;`으로 개수를 입력받은 뒤 `int *p = new int[n];`으로 정확히 그만큼의 배열을 할당할 수 있다.
@@ -346,11 +346,11 @@ delete[] arr;              // 전체 배열 해제
 **객체 배열:**
 
 ```cpp
-Circle *circles = new Circle[3];   // 기본 생성자 3번 호출
+Circle *circles = new Circle[3];   // default constructor called 3 times
 circles[0].setRadius(1);
 circles[1].setRadius(2);
 circles[2].setRadius(3);
-delete[] circles;                  // 소멸자 3번 호출 후 메모리 해제
+delete[] circles;                  // destructor called 3 times, then memory freed
 ```
 
 > **주의:** `new`는 `delete`와, `new[]`는 `delete[]`와 반드시 짝을 맞춰야 한다. `new[]`로 할당한 메모리에 `delete`를 사용하면 **정의되지 않은 동작**이 발생한다.
@@ -358,8 +358,8 @@ delete[] circles;                  // 소멸자 3번 호출 후 메모리 해제
 배열을 할당하면서 `new int[10](20)`처럼 모든 원소를 한 값으로 초기화하는 문법은 없다. 이 식과 `new int(20)[10]`은 C++17까지 컴파일 오류이다(C++20부터는 `new int[10](20)`이 허용되지만 첫 원소만 20이 되고 나머지는 0이 된다). C++11부터는 중괄호로 원소별 초기값을 줄 수 있다.
 
 ```cpp
-int *a = new int[3]{1, 2, 3};   // C++11: 1, 2, 3으로 초기화
-int *b = new int[5]{};          // 모든 원소를 0으로 초기화
+int *a = new int[3]{1, 2, 3};   // C++11: initialized to 1, 2, 3
+int *b = new int[5]{};          // all elements initialized to 0
 delete[] a;
 delete[] b;
 ```
@@ -368,7 +368,7 @@ delete[] b;
 
 표 3에서 `new`는 생성자를 호출하고 `malloc()`은 호출하지 않는다고 했다. 생성자와 소멸자가 메시지를 출력하는 클래스로 두 방법을 비교하면 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <cstdlib>
 using namespace std;
@@ -382,18 +382,18 @@ public:
 
 int main() {
     cout << "[new / delete]" << endl;
-    Counter *p = new Counter;                          // 메모리 할당 + 생성자
-    delete p;                                          // 소멸자 + 메모리 반환
+    Counter *p = new Counter;                          // allocate memory + constructor
+    delete p;                                          // destructor + release memory
 
     cout << "[malloc / free]" << endl;
-    Counter *q = (Counter *)malloc(sizeof(Counter));   // 메모리 할당만
-    free(q);                                           // 메모리 반환만
+    Counter *q = (Counter *)malloc(sizeof(Counter));   // allocate memory only
+    free(q);                                           // release memory only
     cout << "끝" << endl;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 [new / delete]
 생성자 실행, value=100
 소멸자 실행
@@ -426,7 +426,7 @@ int main() {
 정적(스택) 객체 배열은 각 원소에 대해 **기본 생성자**를 호출한다.
 
 ```cpp
-Circle arr[3];    // 3개 원소 각각에 기본 생성자 호출
+Circle arr[3];    // default constructor called for each of the 3 elements
 ```
 
 객체 배열을 선언하면 배열 전체를 위한 공간이 할당된 뒤 `arr[0]`, `arr[1]`, `arr[2]`의 순서로 각 원소의 생성자가 실행된다. 배열이 소멸할 때는 생성의 반대 순서인 `arr[2]`, `arr[1]`, `arr[0]`의 순서로 소멸자가 실행된다. `Circle circleArray[3](5);`처럼 모든 원소에 같은 인자를 주는 선언은 C++17까지 컴파일 오류이다.
@@ -442,7 +442,7 @@ Circle arr[3] = { Circle(1), Circle(2), Circle(3) };
 배열의 각 원소는 독립적인 객체이다:
 
 ```cpp
-arr[0].setRadius(10);   // arr[0]만 영향을 받음
+arr[0].setRadius(10);   // only arr[0] is affected
 cout << arr[1].getArea();
 ```
 
@@ -452,8 +452,8 @@ cout << arr[1].getArea();
 
 객체 배열도 2차원으로 선언할 수 있다. `Circle circles[2][3];`은 2행 3열, 6개의 `Circle` 객체를 만들고 각 원소에 기본 생성자를 호출한다.
 
-```cpp
-Circle circles[2][3];          // 기본 생성자 6번 호출
+```cpp wide-ok
+Circle circles[2][3];          // default constructor called 6 times
 circles[0][0].setRadius(1);
 circles[0][1].setRadius(2);
 circles[0][2].setRadius(3);
@@ -467,10 +467,10 @@ for (int i = 0; i < 2; i++)
 ```
 
 ```text
-           열 0              열 1              열 2
-행 0   circles[0][0]    circles[0][1]    circles[0][2]
+           Column 0         Column 1         Column 2
+Row 0  circles[0][0]    circles[0][1]    circles[0][2]
        radius = 1       radius = 2       radius = 3
-행 1   circles[1][0]    circles[1][1]    circles[1][2]
+Row 1  circles[1][0]    circles[1][1]    circles[1][2]
        radius = 4       radius = 5       radius = 6
 ```
 
@@ -488,10 +488,10 @@ Circle circles[2][3] = { { Circle(1), Circle(2), Circle(3) },
 동적 객체 배열은 `new[]`로 할당한다. 초기화 목록 없이 `new Circle[n]`으로 할당하면 각 원소에 **기본 생성자**가 호출되며, 이 형식으로는 원소마다 인자를 전달할 수 없다. C++11부터는 `new Circle[3]{ Circle(1), Circle(2), Circle(3) }`처럼 중괄호 초기화 목록으로 원소별 생성자를 지정할 수 있다.
 
 ```cpp
-Circle *p = new Circle[4];    // 기본 생성자 4번 호출
-p[0].setRadius(5);            // 첨자 연산자로 접근
+Circle *p = new Circle[4];    // default constructor called 4 times
+p[0].setRadius(5);            // access with subscript operator
 p[1].setRadius(10);
-delete[] p;                   // 소멸자 4번 호출
+delete[] p;                   // destructor called 4 times
 ```
 
 > **핵심:** 초기화 목록 없는 `new ClassName[n]`은 클래스에 **기본 생성자**가 있어야 한다 (명시적으로 정의하거나 컴파일러가 제공). 매개변수가 있는 생성자만 존재하면 컴파일 오류가 발생한다.
@@ -502,7 +502,7 @@ delete[] p;                   // 소멸자 4번 호출
 
 3.1절과 3.3절의 규칙, 곧 원소는 첨자 순서대로 생성되고 그 역순으로 소멸한다는 규칙을 생성자와 소멸자가 메시지를 출력하는 `Circle`로 확인하면 다음과 같다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -517,16 +517,16 @@ public:
 int main() {
     cout << "[정적 배열]" << endl;
     {
-        Circle arr[3] = { Circle(10), Circle(20) };   // arr[2]는 기본 생성자
-    }                                                 // 블록이 끝나면 arr가 소멸한다
+        Circle arr[3] = { Circle(10), Circle(20) };   // arr[2] uses the default constructor
+    }                                                 // arr is destroyed when the block ends
     cout << "[동적 배열]" << endl;
-    Circle *p = new Circle[2];                        // 두 원소 모두 기본 생성자
+    Circle *p = new Circle[2];                        // both elements use the default constructor
     delete[] p;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 [정적 배열]
 생성 10
 생성 20
@@ -549,7 +549,7 @@ int main() {
 
 객체 배열의 원소는 메모리에 빈틈없이 연속으로 놓이며, 각 원소는 `sizeof(Circle)` 바이트를 차지한다. 3장 2.6절에서 본 것처럼 객체에는 멤버 변수만 들어가므로, `int` 하나를 가진 `Circle`의 원소는 4바이트씩 떨어져 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 using namespace std;
 
@@ -562,7 +562,7 @@ public:
 
 int main() {
     Circle arr[3] = { Circle(10), Circle(20), Circle(30) };
-    Circle *p = arr;                                     // 배열 이름은 첫 원소의 주소
+    Circle *p = arr;                                     // the array name is the address of the first element
     for (int i = 0; i < 3; i++) {
         cout << "arr[" << i << "]: 시작 위치 +" << (char *)&arr[i] - (char *)arr
              << "바이트, radius=" << (p + i)->getRadius() << endl;
@@ -572,7 +572,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 arr[0]: 시작 위치 +0바이트, radius=10
 arr[1]: 시작 위치 +4바이트, radius=20
 arr[2]: 시작 위치 +8바이트, radius=30
@@ -580,7 +580,7 @@ sizeof(arr)=12, 원소 수=3
 ```
 
 ```text
- arr (Circle 3개, 12바이트)
+ arr (3 Circles, 12 bytes)
    +0        +4        +8        +12
    ┌─────────┬─────────┬─────────┐
    │ arr[0]  │ arr[1]  │ arr[2]  │
@@ -609,14 +609,14 @@ sizeof(arr)=12, 원소 수=3
 ```cpp
 void leak() {
     int *p = new int[1000];
-    // ... delete[] p를 잊음
-}   // p가 스코프를 벗어남: 메모리 누수!
+    // ... forgot to delete[] p
+}   // p goes out of scope: memory is leaked!
 ```
 
 ```cpp
 int *p = new int(10);
-p = new int(20);        // ❌ 원래 메모리(10)가 누수됨: 가리키는 포인터 없음
-delete p;               // 두 번째 할당만 해제
+p = new int(20);        // [X] original memory (10) is leaked: no pointer to it
+delete p;               // only frees the second allocation
 ```
 
 > **주의:** 모든 `new`에는 대응하는 `delete`가 있어야 한다. 포인터를 잃으면 프로그램 종료 시까지 해당 메모리를 회수할 수 없다.
@@ -629,8 +629,8 @@ delete p;               // 두 번째 할당만 해제
 
 ```cpp
 int *p = new int(42);
-delete p;             // 메모리 해제
-cout << *p;           // ❌ 정의되지 않은 동작: 댕글링 포인터!
+delete p;             // memory freed
+cout << *p;           // [X] undefined behavior: dangling pointer!
 ```
 
 **예방법:** `delete` 후 포인터를 `nullptr`로 설정한다. 다만 같은 메모리를 가리키던 다른 포인터는 여전히 댕글링 포인터로 남으므로, 이 방법은 `nullptr`를 대입한 그 포인터만 보호한다.
@@ -638,10 +638,10 @@ cout << *p;           // ❌ 정의되지 않은 동작: 댕글링 포인터!
 ```cpp
 int *p = new int(42);
 delete p;
-p = nullptr;          // 안전: "유효한 대상 없음"을 명확히 표시
+p = nullptr;          // safe: clearly indicates "no valid target"
 
 if (p != nullptr) {
-    cout << *p;       // 이 블록은 건너뜀
+    cout << *p;       // this block is skipped
 }
 ```
 
@@ -656,23 +656,23 @@ class String {
 public:
     String(const char *s) {
         length = strlen(s);
-        buf = new char[length + 1];    // 생성자에서 할당
+        buf = new char[length + 1];    // allocate in constructor
         strcpy(buf, s);
     }
     ~String() {
-        delete[] buf;                  // 소멸자에서 해제
+        delete[] buf;                  // free in destructor
     }
 };
 ```
 
 ```text
-   생성자 (new)                소멸자 (delete)
+Constructor (new)          Destructor (delete)
        │                           │
        ▼                           ▼
-┌─ String obj ─┐    ──►    ┌─ String obj ─┐
-│ buf ──► 힙    │           │ buf ──► 해제  │
-│ length = 5   │           │ length = 5   │
-└──────────────┘           └──────────────┘
+┌─ String obj ─┐    ──►    ┌─ String obj ──┐
+│ buf ──► heap │           │ buf ──► freed │
+│ length = 5   │           │ length = 5    │
+└──────────────┘           └───────────────┘
 ```
 
 *그림 5. 생성자에서 할당하고 소멸자에서 해제하는 String 객체의 버퍼*
@@ -705,10 +705,10 @@ public:
 
 C++는 실행 중에 발생한 예외 상황을 처리하기 위해 `try`-`catch`를 제공한다. 입력 검증과 동적 할당 실패 처리에 유용하다.
 
-```cpp
+```cpp wide-ok
 try {
-    // 예외가 발생할 수 있는 코드
-    int *p = new int[1000000000];   // 실패할 수 있음
+    // code that might throw
+    int *p = new int[1000000000];   // might fail
 }
 catch (bad_alloc &e) {
     cout << "메모리 할당 실패: " << e.what() << endl;
@@ -721,20 +721,20 @@ catch (bad_alloc &e) {
 
 ```cpp
 try {
-    // 위험한 코드
-    throw exception_value;    // 명시적으로 예외 발생
+    // risky code
+    throw exception_value;    // explicitly throw an exception
 }
 catch (type1 e1) {
-    // type1 예외 처리
+    // handle type1 exceptions
 }
 catch (type2 e2) {
-    // type2 예외 처리
+    // handle type2 exceptions
 }
 ```
 
 **입력 검증 예시:**
 
-```cpp
+```cpp wide-ok
 int divide(int a, int b) {
     if (b == 0)
         throw "Division by zero!";
@@ -746,7 +746,7 @@ int main() {
         cout << divide(10, 0) << endl;
     }
     catch (const char *msg) {
-        cout << "오류: " << msg << endl;   // "오류: Division by zero!"
+        cout << "오류: " << msg << endl;   // "Error: Division by zero!"
     }
     return 0;
 }
@@ -775,13 +775,13 @@ C++11부터 표준 라이브러리의 `<memory>` 헤더에서 **스마트 포인
 **RAII**란 자원을 객체의 생성자에서 획득하고 소멸자에서 해제하도록 하여 자원의 수명을 객체의 수명에 묶는 기법이다. 그 객체가 스택에 할당된 지역 객체이면 스코프를 벗어날 때 소멸자가 자동으로 호출되므로, 예외가 발생하더라도 정리가 보장된다.
 
 ```text
-           직접 포인터 (레거시)                 스마트 포인터 (현대)
-        ─────────────────────           ─────────────────────
-할당:    int *p = new int(42);           auto p = make_unique<int>(42);
-사용:    *p = 100;                       *p = 100;
-해제:    delete p;  ← 직접 기억해야 함       // p가 스코프를 벗어나면 자동 해제
-위험:    delete 잊음 → 누수                누수 위험 없음
-        delete 후 사용 → UB              소유권이 명확
+                Raw pointer (legacy)              Smart pointer (modern)
+                ─────────────────────             ─────────────────────
+Allocation:     int *p = new int(42);             auto p = make_unique<int>(42);
+Usage:          *p = 100;                         *p = 100;
+Deallocation:   delete p;  ← YOU must remember    // automatic when p goes out of scope
+Risk:           forget delete → leak              no risk of leak
+                use after delete → UB             ownership is clear
 ```
 
 *그림 6. 직접 포인터와 스마트 포인터의 자원 관리 비교*
@@ -796,17 +796,17 @@ C++11부터 표준 라이브러리의 `<memory>` 헤더에서 **스마트 포인
 using namespace std;
 
 int main() {
-    // C++14: make_unique 사용 (권장)
+    // C++14: use make_unique (preferred)
     unique_ptr<int> p = make_unique<int>(42);
     cout << *p << endl;   // 42
 
-    // unique_ptr은 복사 불가
-    // unique_ptr<int> q = p;          // 오류: 복사 불가
-    unique_ptr<int> q = move(p);       // OK: 소유권 이전
-    // p는 이제 nullptr; q가 int를 소유
+    // unique_ptr cannot be copied
+    // unique_ptr<int> q = p;          // ERROR: copy not allowed
+    unique_ptr<int> q = move(p);       // OK: transfer ownership
+    // p is now nullptr; q owns the int
 
     cout << *q << endl;   // 42
-    // q가 스코프를 벗어남 → 메모리 자동 해제
+    // q goes out of scope here → memory is automatically freed
     return 0;
 }
 ```
@@ -815,8 +815,8 @@ int main() {
 
 ```cpp
 unique_ptr<Circle> c = make_unique<Circle>(10);
-cout << c->getArea() << endl;    // 직접 포인터처럼 -> 사용
-// c가 스코프를 벗어나면 delete가 자동 호출됨
+cout << c->getArea() << endl;    // use -> just like a raw pointer
+// delete is called automatically when c goes out of scope
 ```
 
 ### 6.3 `std::shared_ptr`: 공유 소유
@@ -829,18 +829,18 @@ cout << c->getArea() << endl;    // 직접 포인터처럼 -> 사용
 using namespace std;
 
 int main() {
-    // C++11: make_shared 사용 (권장)
+    // C++11: use make_shared (preferred)
     shared_ptr<int> a = make_shared<int>(100);
     cout << a.use_count() << endl;   // 1
 
     {
-        shared_ptr<int> b = a;       // 소유권 공유
+        shared_ptr<int> b = a;       // shared ownership
         cout << a.use_count() << endl;   // 2
         cout << *b << endl;              // 100
-    }   // b가 스코프를 벗어남 → 참조 카운트가 1로 감소
+    }   // b goes out of scope → reference count drops to 1
 
     cout << a.use_count() << endl;   // 1
-    // a가 스코프를 벗어남 → 참조 카운트 0 → 메모리 해제
+    // a goes out of scope → reference count drops to 0 → memory freed
     return 0;
 }
 ```
@@ -860,10 +860,10 @@ int main() {
 3. `make_shared`는 더 효율적이다 (단일 메모리 할당).
 
 ```cpp
-// 레거시 스타일 (지양)
+// Legacy style (avoid)
 unique_ptr<Circle> p(new Circle(10));
 
-// 현대적 스타일 (권장)
+// Modern style (preferred)
 auto p = make_unique<Circle>(10);     // C++14
 auto q = make_shared<Circle>(20);     // C++11
 ```
@@ -893,8 +893,8 @@ C++에서 문자열은 두 가지 방법으로 다룬다. 하나는 C 언어와 
 #include <string>
 using namespace std;
 
-string str = "I love ";   // 'I', ' ', 'l', 'o', 'v', 'e', ' '의 7개 문자
-str.append("C++.");       // str은 "I love C++."이 된다. 11개 문자
+string str = "I love ";   // 7 characters: 'I', ' ', 'l', 'o', 'v', 'e', ' '
+str.append("C++.");       // str becomes "I love C++.", 11 characters
 ```
 
 ### 7.1 string 객체의 생성과 입출력
@@ -908,29 +908,29 @@ str.append("C++.");       // str은 "I love C++."이 된다. 11개 문자
 
 *표 9. string 클래스의 주요 생성자*
 
-```cpp
-string str;                            // 빈 문자열
-string address("서울시 성북구 삼선동 389");  // 문자열 리터럴로 초기화
-string copyAddress(address);           // address를 복사
-char text[] = {'L', 'o', 'v', 'e', ' ', 'C', '+', '+', '\0'};  // C-스트링
+```cpp wide-ok
+string str;                            // empty string
+string address("서울시 성북구 삼선동 389");  // initialized from a string literal
+string copyAddress(address);           // copy of address
+char text[] = {'L', 'o', 'v', 'e', ' ', 'C', '+', '+', '\0'};  // C-string
 string title(text);                    // "Love C++"
 
-cout << str << endl;                   // 빈 문자열이므로 빈 줄만 출력
-cout << address << endl;               // 서울시 성북구 삼선동 389
+cout << str << endl;                   // empty string, so only an empty line
+cout << address << endl;               // 389 Samseon-dong, Seongbuk-gu, Seoul
 cout << title << endl;                 // Love C++
 ```
 
 `string` 객체는 `cout <<`으로 출력하고 `cin >>`으로 입력한다. `cin >>`은 공백 문자에서 입력을 끊으므로 `Han Hong Jin`을 입력하면 `Han`만 저장된다. 공백을 포함한 한 줄을 입력받으려면 `<string>` 헤더의 `getline(cin, name, '\n')`을 쓴다. 세 번째 인자는 입력의 끝으로 삼을 문자이며 생략하면 `'\n'`이다.
 
-```cpp
+```cpp wide-ok
 string names[5];
 for (int i = 0; i < 5; i++) {
     cout << "이름 >> ";
-    getline(cin, names[i], '\n');      // 공백을 포함한 한 줄 입력
+    getline(cin, names[i], '\n');      // read a whole line including spaces
 }
 string latter = names[0];
 for (int i = 1; i < 5; i++)
-    if (latter < names[i])             // 사전 순으로 비교
+    if (latter < names[i])             // compare in dictionary order
         latter = names[i];
 cout << "사전에서 가장 뒤에 나오는 문자열은 " << latter << endl;
 ```
@@ -971,23 +971,23 @@ cout << "사전에서 가장 뒤에 나오는 문자열은 " << latter << endl;
 `string` 객체도 `new`와 `delete`로 동적으로 생성하고 반환할 수 있다.
 
 ```cpp
-string *p = new string("C++");   // string 객체 동적 생성
-cout << *p;                      // "C++" 출력
-p->append(" Great!!");           // p가 가리키는 문자열이 "C++ Great!!"이 됨
-cout << *p;                      // "C++ Great!!" 출력
-delete p;                        // string 객체 반환
+string *p = new string("C++");   // create a string object dynamically
+cout << *p;                      // prints "C++"
+p->append(" Great!!");           // the string p points to becomes "C++ Great!!"
+cout << *p;                      // prints "C++ Great!!"
+delete p;                        // free the string object
 ```
 
 다음은 공백을 포함한 문자열을 입력받아 한 문자씩 왼쪽으로 회전시키며 출력하는 예이다. 맨 앞 문자 하나를 `substr(0, 1)`로, 나머지를 `substr(1, len-1)`로 분리한 뒤 `+`로 이어 붙인다.
 
 ```cpp
 string s;
-getline(cin, s, '\n');                    // 예: I love you
+getline(cin, s, '\n');                    // e.g., I love you
 int len = s.length();
 for (int i = 0; i < len; i++) {
-    string first = s.substr(0, 1);        // 맨 앞의 문자 1개
-    string sub = s.substr(1, len - 1);    // 나머지 문자들
-    s = sub + first;                      // 두 문자열을 연결
+    string first = s.substr(0, 1);        // first character
+    string sub = s.substr(1, len - 1);    // remaining characters
+    s = sub + first;                      // join the two strings
     cout << s << endl;                    // " love youI", "love youI ", ...
 }
 ```
@@ -998,7 +998,7 @@ for (int i = 0; i < len; i++) {
 
 `find()`와 `substr()`, 문자열을 정수로 바꾸는 `stoi()`를 함께 쓰면 `66+2+8+55+100`처럼 입력된 덧셈식을 계산할 수 있다. 프로그램은 `+`를 찾을 때마다 바로 앞까지를 잘라 정수로 바꾸어 더한다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1006,30 +1006,30 @@ using namespace std;
 int main() {
     string s;
     cout << "7+23+5+100+25와 같이 덧셈 문자열을 입력하세요." << endl;
-    getline(cin, s, '\n');                     // 문자열 입력
+    getline(cin, s, '\n');                     // read the string
     int sum = 0;
-    int startIndex = 0;                        // 문자열 내에 검색할 시작 인덱스
+    int startIndex = 0;                        // index in the string where the search starts
     while (true) {
         int fIndex = s.find('+', startIndex);
-        if (fIndex == -1) {                    // '+' 문자를 발견할 수 없음
+        if (fIndex == -1) {                    // no '+' character found
             string part = s.substr(startIndex);
-            if (part == "") break;             // "2+3+", 즉 +로 끝나는 경우
+            if (part == "") break;             // the case "2+3+", that is, ending with +
             cout << part << endl;
-            sum += stoi(part);                 // 문자열을 수로 변환하여 더하기
+            sum += stoi(part);                 // convert the string to a number and add it
             break;
         }
-        int count = fIndex - startIndex;       // 서브스트링으로 자를 문자 개수
-        string part = s.substr(startIndex, count);   // startIndex부터 count개의 문자로 서브스트링 만들기
+        int count = fIndex - startIndex;       // number of characters to cut as a substring
+        string part = s.substr(startIndex, count);   // substring of count characters from startIndex
         cout << part << endl;
-        sum += stoi(part);                     // 문자열을 수로 변환하여 더하기
-        startIndex = fIndex + 1;               // 검색을 시작할 인덱스 전진
+        sum += stoi(part);                     // convert the string to a number and add it
+        startIndex = fIndex + 1;               // advance the index where the search starts
     }
     cout << "숫자들의 합은 " << sum << endl;
     return 0;
 }
 ```
 
-```text
+```text wide-ok
 7+23+5+100+25와 같이 덧셈 문자열을 입력하세요.
 66+2+8+55+100
 66
@@ -1060,7 +1060,7 @@ int main() {
 
 `find()`와 `replace()`를 반복하면 문자열 안에 나타나는 모든 단어를 다른 단어로 바꿀 수 있다. 다음 프로그램은 `&`가 입력될 때까지 여러 줄을 입력받은 뒤, 찾을 문자열과 바꿀 문자열을 입력받아 모두 바꾼다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1068,19 +1068,19 @@ using namespace std;
 int main() {
     string s;
     cout << "여러 줄의 문자열을 입력하세요. 입력의 끝은 &문자입니다." << endl;
-    getline(cin, s, '&');                      // &가 나올 때까지 여러 줄을 입력
-    cin.ignore();                              // & 뒤에 따라오는 <Enter> 키를 제거
+    getline(cin, s, '&');                      // read several lines until & appears
+    cin.ignore();                              // discard the <Enter> key that follows &
     string f, r;
     cout << endl << "find: ";
-    getline(cin, f, '\n');                     // 검색할 문자열 입력
+    getline(cin, f, '\n');                     // read the string to search for
     cout << "replace: ";
-    getline(cin, r, '\n');                     // 대치할 문자열 입력
+    getline(cin, r, '\n');                     // read the replacement string
     int startIndex = 0;
     while (true) {
-        int fIndex = s.find(f, startIndex);    // startIndex부터 문자열 f 검색
+        int fIndex = s.find(f, startIndex);    // search for string f from startIndex
         if (fIndex == -1)
-            break;                             // 문자열 s의 끝까지 변경하였음
-        s.replace(fIndex, f.length(), r);      // fIndex부터 f의 길이만큼을 r로 변경
+            break;                             // string s has been changed to the end
+        s.replace(fIndex, f.length(), r);      // replace f.length() characters from fIndex with r
         startIndex = fIndex + r.length();
     }
     cout << s << endl;
@@ -1088,7 +1088,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 여러 줄의 문자열을 입력하세요. 입력의 끝은 &문자입니다.
 It's now or never, come hold me tight. Kiss me my darling, be mine tonight
 Tomorrow will be too late. It's now or never, my love won't wait&
@@ -1122,7 +1122,7 @@ C 스트링의 `strlen()`은 널 문자를 찾을 때까지 문자를 하나씩 
 
 `+=`가 덧붙일 공간을 어떻게 마련하는지는 용량 `capacity()`의 변화로 볼 수 있다.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 #include <string>
 using namespace std;
@@ -1132,8 +1132,8 @@ int main() {
     size_t lastCap = s.capacity();
     cout << "처음: size=" << s.size() << " capacity=" << lastCap << endl;
     for (int i = 0; i < 100; i++) {
-        s += 'x';                                        // 한 글자씩 덧붙인다
-        if (s.capacity() != lastCap) {                   // 용량이 바뀐 순간만 출력
+        s += 'x';                                        // append one character at a time
+        if (s.capacity() != lastCap) {                   // print only when the capacity changes
             lastCap = s.capacity();
             cout << "size=" << s.size() << "에서 capacity=" << lastCap << endl;
         }
@@ -1142,7 +1142,7 @@ int main() {
 }
 ```
 
-```text
+```text wide-ok
 처음: size=0 capacity=22
 size=23에서 capacity=47
 size=48에서 capacity=95

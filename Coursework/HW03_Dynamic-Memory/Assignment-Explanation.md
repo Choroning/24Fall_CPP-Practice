@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -200,7 +200,7 @@ The following three points are worth noting when reading the code.
 
 With the input `1 2 4 5 10`, the program prints the following.
 
-```text
+```text wide-ok
 정수 5개 입력 >> 1 2 4 5 10
 평균 4.4
 ```
@@ -234,7 +234,7 @@ Two more points can be noted.
 
 With 5 as the number of circles and 3, 7, 2, 9, and 1 as the radii, the program prints the following.
 
-```text
+```text wide-ok
 원의 개수 >> 5
 원 1의 반지름 >> 3
 원 2의 반지름 >> 7

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-16
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -48,11 +48,11 @@
 
 ## 2. Q1.cpp: MyIntStack 클래스
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A4Q1.cpp
- * @brief   Q1. 참조 매개변수로 값을 꺼내는 MyIntStack 클래스 (9주차 문제 2)
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. The MyIntStack class that pops a value through a reference parameter (Week 9, Problem 2)
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
@@ -62,13 +62,13 @@ using namespace std;
 
 class MyIntStack {
     int p[MAX];
-    int tos; // 스택의 꼭대기를 가리키는 인덱스
+    int tos; // index of the top of the stack
 public:
     MyIntStack();
     bool push(int n);
-    // 정수n푸시, 꽉차있으면 false, 아니면 true 리턴
+    // push the integer n; return false if the stack is full, otherwise true
     bool pop(int &n);
-    // 팝하여 n에 저장, 스택이 비어 있으면 false, 아니면 true 리턴
+    // pop into n; return false if the stack is empty, otherwise true
 };
 
 MyIntStack::MyIntStack() {
@@ -98,7 +98,7 @@ int main() {
     MyIntStack a;
     for (int i = 0; i < MAX + 1; i++) {
         if(a.push(i))
-            cout << i << ' '; // 푸시된 값 에코
+            cout << i << ' '; // echo the pushed value
         else
             cout << endl << i + 1 << "번째 시도 stack full" << endl;
     }
@@ -154,8 +154,8 @@ int main() {
 ```cpp
 /**
  * @file    A4Q2.cpp
- * @brief   Q2. 참조와 관련한 자유 문제 1
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Free-form problem 1 on references
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 
@@ -235,8 +235,8 @@ int main() {
 ```cpp
 /**
  * @file    A4Q3.cpp
- * @brief   Q3. 참조를 클래스와 연계한 자유 문제 2
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q3. Free-form problem 2 that combines references with a class
+ * @author  Cheolwon Park
  * @date    2024-10-30
  */
 

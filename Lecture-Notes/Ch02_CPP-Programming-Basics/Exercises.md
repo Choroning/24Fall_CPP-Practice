@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Exercises.md) | [한국어](Exercises.ko.md)
 
-> **Last Updated:** 2026-10-27
+> **Last Updated:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -148,7 +148,7 @@ int main() {
 
 **Problem:** Consider the following program.
 
-```cpp
+```cpp wide-ok
 #include <iostream>
 int main() {
    char name[20];
@@ -161,13 +161,13 @@ int main() {
 
 (1) What is the result when the program is run and Kitae is entered from the keyboard as follows? The prompt reads "Enter your name?" in Korean.
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae
 ```
 
 (2) What is the result when the program is run and Kitae Hwang is entered from the keyboard as follows?
 
-```text
+```text wide-ok
 이름을 입력하세요?Kitae Hwang
 ```
 

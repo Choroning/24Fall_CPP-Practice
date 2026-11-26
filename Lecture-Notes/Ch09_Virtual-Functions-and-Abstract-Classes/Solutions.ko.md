@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-17
+> **최종 수정일:** 2026-11-27
 >
 > 명품 C++ Programming, 황기태, Ch 9
 
@@ -46,11 +46,11 @@
 
 **코드:** [`Lab_Q1.cpp`](../../Coursework/Lab09_Virtual-Functions-and-Abstract-Classes/Lab_Q1.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C09Q1.cpp
- * @brief   Q1. 가상함수를 사용한 학생 성적 관리
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q1. Student grade management using virtual functions
+ * @author  Cheolwon Park
  * @date    2024-11-27
  */
 
@@ -146,11 +146,11 @@ int main() {
     p[3] = new SecondGrade("도우너", 80, 90, 60, 100);
     
     for (int i = 0; i < 4; i++) {
-        // 기본 클래스 포인터 p를 사용하여 displayGrade()를 올바르게 구현하시오.
+        // Implement displayGrade() correctly using the base class pointer p.
         p[i]->displayGrade();
     }
 
-    // delete 연산자를 사용해 동적할당 영역에 대한 반환 코드를 작성하시오.
+    // Write code that releases the dynamically allocated area using the delete operator.
     for (int i = 0; i < 4; i++) {
         delete p[i];
     }
@@ -161,7 +161,7 @@ int main() {
 
 **실행 결과:** 실행하면 다음과 같이 출력된다. 실행 예시의 마지막 줄 `Program ended with exit code: 0`은 프로그램이 출력한 것이 아니라 개발 환경(Xcode)이 프로그램 종료 후 표시하는 메시지이다.
 
-```text
+```text wide-ok
 [1학년]
 이름: 고길동
 국어: 80
@@ -222,11 +222,11 @@ int main() {
 
 **코드:** [`Lab_Q2.cpp`](../../Coursework/Lab09_Virtual-Functions-and-Abstract-Classes/Lab_Q2.cpp)
 
-```cpp
+```cpp wide-ok
 /**
  * @file    A10204-1_C09Q2.cpp
- * @brief   Q2. 가상함수를 사용한 단위 변환
- * @author  박철원 (Cheolwon Park)
+ * @brief   Q2. Unit conversion using virtual functions
+ * @author  Cheolwon Park
  * @date    2024-11-27
  */
 
@@ -287,14 +287,14 @@ int main() {
     };
     
     for (int i = 0; i < 3; i++) {
-        // 기본 클래스 포인터 p를 사용하여 단위 변환을 수행하시오.
+        // Perform the unit conversion using the base class pointer p.
         p[i]->compute();
 
-        // 기본 클래스 포인터 p를 사용하여 변환 결과를 출력하시오.
+        // Print the conversion result using the base class pointer p.
         p[i]->display();
     }
 
-    // delete 연산자를 사용해 동적할당 영역에 대한 반환 코드를 작성하시오.
+    // Write code that releases the dynamically allocated area using the delete operator.
     for (int i = 0; i < 3; i++) {
         delete p[i];
     }
@@ -305,7 +305,7 @@ int main() {
 
 **실행 결과:** 실행하면 다음과 같이 출력된다. 연습 문제 1과 같이 실행 예시의 마지막 줄 `Program ended with exit code: 0`은 개발 환경(Xcode)이 표시하는 메시지이다.
 
-```text
+```text wide-ok
 23.2 마일 = 37.3368 킬로미터
 10.3 리터 = 2.72098 갤런
 섭씨 24.5도 = 화씨 76.1도
@@ -440,7 +440,7 @@ virtual ~Person() { cout << "id=" << id << endl; }
 
 (2) `Circle`에 `draw()`를 구현한다.
 
-```cpp
+```cpp wide-ok
 class Circle : public Shape {
     int radius;
 public:
