@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-26
 
 > **Learning Objectives:**
 > 1. Explain the difference between text files and binary files and the newline translation of text mode
@@ -55,7 +55,6 @@
   - [9.1 Working with Paths](#91-working-with-paths)
   - [9.2 Operating on Files and Directories](#92-operating-on-files-and-directories)
 - [Concept Applications](#concept-applications)
-- [Glossary](#glossary)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
 - [References](#references)
@@ -87,10 +86,17 @@ Even the same integer 1000 has different bytes depending on how it is stored. St
 
 ### 1.2 Text Mode and Binary Mode
 
-Operating systems mark the end of a line differently. Unix-like systems (Linux, macOS) end a line with the single newline character `LF` (`0x0A`), and Windows ends it with the two bytes carriage return and line feed, `CR LF` (`0x0D 0x0A`). Inside a C++ program, the end of a line is handled as the single `'\n'` on every operating system, and the **mode** in which a file is opened bridges this difference.
+Operating systems mark the end of a line differently. Inside a C++ program, the end of a line is handled as the single `'\n'` on every operating system, and the mode in which a file is opened bridges this difference.
 
-- A file opened in **text mode** (the default) may translate between the operating system's line-ending convention and `'\n'`. In text mode, the Windows C runtime turns `LF` into `CR LF` on writing and `CR LF` into `LF` on reading, and treats `Ctrl+Z` (`0x1A`) met while reading as the end of the file[1].
-- A file opened in **binary mode** (`ios::binary`) reads and writes bytes as they are, without translation.
+> **Definition:** A **line ending** is the byte sequence that marks the end of a line in a text file, and it differs between operating systems. Unix-like systems (Linux, macOS) use the single newline character `LF` (`0x0A`), and Windows uses the two bytes carriage return and line feed, `CR LF` (`0x0D 0x0A`).
+
+> **Definition:** The **open mode** is the way a file is opened, decided by combining the flags `ios::in`, `ios::out`, `ios::app`, `ios::ate`, `ios::trunc`, and `ios::binary` with `|` (Section 4).
+
+> **Definition:** **Text mode** is the default way of opening a file, in which the translation between the operating system's line-ending convention and `'\n'` may take place.
+
+> **Definition:** **Binary mode** is the way of opening a file with the `ios::binary` flag, in which bytes are read and written as they are, without translation.
+
+- In text mode, the Windows C runtime turns `LF` into `CR LF` on writing and `CR LF` into `LF` on reading, and treats `Ctrl+Z` (`0x1A`) met while reading as the end of the file[1].
 - On POSIX systems, the two modes are the same. POSIX specifies that the `b` in an `fopen` mode has no effect[2].
 
 [Example_HexDump.cpp](Example_HexDump.cpp) writes the same string in text mode and in binary mode, then reopens both files in binary mode and prints their bytes. The result on macOS is as follows.
@@ -161,6 +167,8 @@ if (!fin) {                           // failbit is set when opening fails
 }
 ```
 
+> **Definition:** A **path** is a name that gives the location of a file or directory in the file system, written as directory names joined by separators, as in `/data/scores.txt` or `C:\data\scores.txt`.
+
 **Closing.** `close()` flushes the output buffer and closes the file. When a file stream is destroyed, the destructor of its file buffer (`filebuf`) calls `close()`[3], so a file stream that is a local variable closes automatically when control leaves its block. This way of tying a resource to the lifetime of an object is RAII from Chapter 13. `close()` must be called explicitly in the following cases.
 
 - When a file just written is reopened for reading in the same function. Without closing, the buffered contents may not yet be in the file.
@@ -171,7 +179,9 @@ if (!fin) {                           // failbit is set when opening fails
 
 ### 2.3 File Paths
 
-If a file name has no path, the file is looked up in the program's **working directory**. The working directory is not the location of the source file or the executable but the location from which the program was run. In a terminal it is the current directory, and in Visual Studio or Xcode it is the directory set in the project settings. It is the first thing to check when a program cannot find a file in an IDE. The example programs of this chapter also create files under names without a path, so running them creates files such as `scores.txt` and `records.bin` in the working directory.
+If a file name has no path, the file is looked up in the program's working directory. In a terminal it is the current directory, and in Visual Studio or Xcode it is the directory set in the project settings. It is the first thing to check when a program cannot find a file in an IDE. The example programs of this chapter also create files under names without a path, so running them creates files such as `scores.txt` and `records.bin` in the working directory.
+
+> **Definition:** The **working directory** is the process's current directory, in which file names without a path are looked up; it is not the location of the source file or the executable, and it is usually the location from which the program was run.
 
 The `\` of a Windows path is an escape character in a C++ string, so it is written twice, as in `"C:\\data\\scores.txt"`, or a raw string literal `R"(C:\data\scores.txt)"` is used. Windows file APIs also accept `/` as a path separator, so `"C:/data/scores.txt"` can be used too. Since C++17, the constructors and `open()` of the file streams also accept the `std::filesystem::path` of Section 9[3].
 
@@ -322,6 +332,10 @@ How a file is opened is decided by combining flags of type `ios_base::openmode` 
 | `ios::noreplace` (C++23) | Fail to open if the file already exists (exclusive creation) |
 
 *Table 5. File mode flags*
+
+> **Definition:** The **file position** is the position of the next byte a stream will read or write, given as the number of bytes counted from the beginning of the file; it moves forward by as much as is read or written (Section 8.1).
+
+> **Definition:** **Truncate** means discarding all of the existing contents of a file when it is opened, making its length 0; opening with the `ios::trunc` flag, or with `ios::out` alone, does this.
 
 The first six flags are defined in the C++17 standard[3], and `noreplace` was added in C++23[4]. `app` and `ate` have similar names but differ. `app` performs every write at the end of the file, so even if the position is moved with `seekp()`, writes still go to the end. `ate` only moves the initial position to the end, so afterward the program can move to any position to read or write.
 
@@ -552,7 +566,11 @@ struct Record {
 sizeof(Record) = 24, offsets: id 0, name 4, score 16
 ```
 
-The sizes of the members add up to 4 + 10 + 8 = 22 bytes, but in this environment (macOS, arm64) `sizeof(Record)` is 24. In this environment a `double` must be placed at an address that is a multiple of 8, so the compiler inserts 2 bytes of **padding** after `name` and places `score` at offset 16. The bytes stored in the file for the first record, `{101, "Kim", 93.5}`, are as follows.
+The sizes of the members add up to 4 + 10 + 8 = 22 bytes, but in this environment (macOS, arm64) `sizeof(Record)` is 24. In this environment a `double` must be placed at an address that is a multiple of 8, so the compiler inserts 2 bytes of padding after `name` and places `score` at offset 16.
+
+> **Definition:** **Padding** is the bytes the compiler inserts between the members of a structure or at its end so that each member is placed at an address that meets its alignment requirement; their values are unspecified.
+
+The bytes stored in the file for the first record, `{101, "Kim", 93.5}`, are as follows.
 
 ```text
 Offset   Contents                            Bytes (hexadecimal, from the low address)
@@ -570,9 +588,13 @@ The `id` 101 is `0x65` in hexadecimal, so it is `65 00 00 00`, and the `score` 9
 
 Storing a whole structure with `write()` is simple, but the following conditions must hold.
 
-- **Every member must hold its value itself.** Members of type `std::string`, `std::vector`, or pointer hold not the actual data but an address on the heap, so when the stored bytes are read back, they become an address that has already been freed or that means nothing in another process. Such members must have their length and contents stored separately. The standard calls a type that may be stored by copying its bytes a **trivially copyable type**, which can be checked with `std::is_trivially_copyable<T>::value`[3].
-- **Read it only on the same environment.** Padding, byte order, and the sizes of `int` and `long` can differ between compilers and processors, so a file to be read on another environment is stored by **serialization**, writing the members one by one with fixed sizes and a fixed byte order.
+- **Every member must hold its value itself.** Members of type `std::string`, `std::vector`, or pointer hold not the actual data but an address on the heap, so when the stored bytes are read back, they become an address that has already been freed or that means nothing in another process. Such members must have their length and contents stored separately. Whether a type may be copied byte by byte can be checked with `std::is_trivially_copyable<T>::value`[3], but a type with pointer members also passes this check, so it is not sufficient on its own.
+- **Read it only on the same environment.** Padding, byte order, and the sizes of `int` and `long` can differ between compilers and processors, so a file to be read on another environment is stored by serialization.
 - **The values of padding are not specified.** Comparing structures as bytes or hashing them can give different results for records with the same values.
+
+> **Definition:** A **trivially copyable type** is a type whose objects get the same value when their bytes are simply copied into another object of the same type.
+
+> **Definition:** **Serialization** is converting data, member by member, into a byte sequence with fixed sizes and a fixed byte order for storage or transmission.
 
 ---
 
@@ -684,7 +706,7 @@ The second part of the example reads three times from `7 8` on a stream with onl
 
 ### 8.1 File Position
 
-A stream remembers the position of the next byte to read or write. This position is the number of bytes counted from the beginning of the file, and it moves forward by as much as is read or written. Processing in order from the beginning is called **sequential access**, and processing after moving the position to a desired place is called **random access**.
+A stream remembers its file position (Section 4.1). Processing in order from the beginning is called **sequential access**, and processing after moving the position to a desired place is called random access.
 
 > **Definition:** **Random access** is a way of reading or writing directly at a desired byte by moving the file position there, instead of reading the file in order from the beginning.
 
@@ -702,7 +724,7 @@ A stream remembers the position of the next byte to read or write. This position
 
 *Table 10. Member functions that work with the file position*
 
-The reference point `dir` is `ios::beg` (the beginning of the file), `ios::cur` (the current position), or `ios::end` (the end of the file)[3]. `off` has the signed integer type `streamoff`, so `seekg(-4, ios::end)` moves 4 bytes before the end, and `seekg(8, ios::cur)` moves 8 bytes past the current position. `seekg()` clears `eofbit` and moves if only `eofbit` is set, but it fails without moving if `failbit` is set[3]. To move the position of a stream that tried to read past the end and has `failbit` set as well, call `clear()` first.
+The **seek direction** (reference point) `dir` is `ios::beg` (the beginning of the file), `ios::cur` (the current position), or `ios::end` (the end of the file)[3]. `off` has the signed integer type `streamoff`, so `seekg(-4, ios::end)` moves 4 bytes before the end, and `seekg(8, ios::cur)` moves 8 bytes past the current position. `seekg()` clears `eofbit` and moves if only `eofbit` is set, but it fails without moving if `failbit` is set[3]. To move the position of a stream that tried to read past the end and has `failbit` set as well, call `clear()` first.
 
 **File size.** Moving the position to the end and calling `tellg()` gives the number of bytes in the file.
 
@@ -860,29 +882,6 @@ exists after remove_all: 0
 
 <br>
 
-## Glossary
-
-| English | Korean | One-Line Definition |
-|:-----|:-----|:-----|
-| text mode / binary mode | 텍스트 모드 / 바이너리 모드 | A way of opening that may translate line endings, and a way of opening that handles bytes as they are |
-| line ending (LF, CR LF) | 줄 끝 표기 | The bytes an operating system uses to mark the end of a line in a text file (`0A` on Unix, `0D 0A` on Windows) |
-| working directory | 작업 디렉터리 | The directory in which file names without a path are looked up |
-| open mode | 파일 모드 | The combination of `ios::in`, `out`, `app`, `ate`, `trunc`, and `binary` that decides how a file is opened |
-| truncate | 내용 지우기 | Removing the existing contents of a file when opening it, making its length 0 |
-| padding | 패딩 | Bytes the compiler inserts between or after structure members to meet alignment requirements |
-| trivially copyable type | 트리비얼하게 복사 가능한 타입 | A type whose value is copied completely by copying its bytes |
-| serialization | 직렬화 | Turning data into a byte sequence with fixed sizes and byte order for storage or transmission |
-| sequential access | 순차 접근 | Reading or writing a file in order from the beginning |
-| file position | 파일 위치 | The position of the next byte to read or write, counted from the beginning |
-| seek direction | 위치 기준 | The reference points of positioning, `ios::beg`, `ios::cur`, `ios::end` |
-| path | 경로 | A name that indicates the location of a file or directory in the file system |
-
-*Table 13. Glossary*
-
----
-
-<br>
-
 ## Summary
 
 | Concept | Key Summary |
@@ -891,7 +890,7 @@ exists after remove_all: 0
 | Text mode | On Windows it translates `LF` and `CR LF` and treats `Ctrl+Z` as the end; on POSIX it is the same as binary mode. |
 | File stream classes | `ifstream`, `ofstream`, and `fstream` inherit `istream`, `ostream`, and `iostream`, and the first two always add `in` and `out` when opening. |
 | Opening and closing | Open with the constructor or `open()`, check with `if (!f)`, and the file closes when the stream is destroyed, so it closes when control leaves the block. |
-| Working directory | Relative paths are interpreted relative to the directory from which the program was run, not to the source file. |
+| Working directory | Relative paths are interpreted relative to the program's working directory (usually where it was run), not to the source file. |
 | Causes of open failure | The stream reports only failure; the cause is found with `std::filesystem`, or with `errno` on POSIX, and a successful open still requires checking each read. |
 | `<<` and `>>` | Write and read values as text; when writing, separate them with spaces or newlines so that they can be read back. |
 | File modes | `out` erases the contents, `app` appends at the end, `in \| out` keeps the contents but fails if the file does not exist, and combinations not in the table fail to open. |

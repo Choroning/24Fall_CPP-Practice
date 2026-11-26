@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-26
 
 > **Learning Objectives:**
 > 1. Explain the limits of reporting errors through return values and why exception handling is needed
@@ -50,7 +50,6 @@
   - [6.4 Headers Shared by C and C++](#64-headers-shared-by-c-and-c)
   - [6.5 Calling C++ Functions from C](#65-calling-c-functions-from-c)
 - [Concept Applications](#concept-applications)
-- [Glossary](#glossary)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
 - [References](#references)
@@ -65,7 +64,13 @@
 
 Errors in a program are classified by when they are found. The compiler reports wrong syntax, and the linker reports a function that is declared but never defined ([Chapter 1](../Ch01_Introduction-to-CPP/Concepts_Lecture.md)). This chapter deals with errors that arise **during execution**, after the program has passed both compilation and linking.
 
-Runtime errors can be seen in two kinds. One kind arises because the program's logic is wrong, such as an index outside the bounds of an array or a division by zero; in principle it can be removed by fixing the code. The other kind arises from circumstances outside the program, such as a missing file, insufficient memory, or a user entering a value with the wrong format; it can happen to even a correct program, so it must be prepared for. The exception classes of the C++ standard library follow this distinction as well, dividing errors into **logic errors** and **runtime errors** (Section 4.2)[1].
+> **Definition:** A **runtime error** is an error that a program meets during execution after it has passed both compilation and linking.
+
+Runtime errors can be seen in two kinds, and the exception classes of the C++ standard library follow this distinction as well (Section 4.2)[1].
+
+> **Definition:** A **logic error** is a runtime error that arises because the program's logic is wrong, such as an index outside the bounds of an array or a division by zero; in principle it can be removed by fixing the code. The standard library's `logic_error` is this category.
+
+> **Definition:** The **runtime error category** is the kind of runtime error that arises from circumstances outside the program, such as a missing file or a user entering a value with the wrong format; it can happen to even a correct program, so it must be prepared for. The standard library's `runtime_error` represents it.
 
 ### 1.2 Reporting Errors through Return Values
 
@@ -138,9 +143,13 @@ catch (Type2 parameter) {
 }
 ```
 
-- **`throw` expression:** Creates an exception object from the value of the expression and throws it. The statements after `throw` are not executed.
-- **`try` block:** The region in which exceptions are watched. An exception thrown inside this block, or inside a function called from this block, is delivered to the handlers that follow.
-- **`catch` handler:** The parameter declaration in parentheses specifies the type of exception it receives. A `try` block can have several handlers and must have at least one.
+> **Definition:** A **`throw` expression** is an expression that creates a new object from the value of its operand and throws it as an exception; the statements after `throw` are not executed. `throw;` without an operand creates no new object and rethrows the current exception (Section 3.3).
+
+> **Definition:** A **`try` block** is the region in which exceptions are watched; an exception thrown inside it, or inside a function called from it, is delivered to the `catch` clauses that follow.
+
+In a `catch` handler, the parameter declaration in parentheses specifies the type of exception it receives. A `try` block can have several handlers and must have at least one.
+
+> **Definition:** An **exception object** is the object a `throw` expression newly creates from the value of the expression; it is placed in memory managed by the implementation, separate from the local variables of the throwing function, and lives until the last `catch` clause that receives the exception ends.
 
 > **Definition:** An **exception handler** is a `catch` clause after a `try` block; when an exception matching the declared type is thrown, it initializes its parameter with that exception object and executes its body.
 
@@ -215,7 +224,7 @@ On macOS this program prints the message above and ends through `abort()`, and t
 
 ### 2.4 The Exception Object
 
-`throw expression` creates a new **exception object** from the value of the expression. The exception object is placed in memory managed by the implementation, separate from the local variables of the throwing function, and it lives until the last handler that handles the exception ends. So even though `b` in `throw b` is a parameter of `divide()` and disappears when the function ends, the handler receives its value safely.
+The exception object that `throw expression` creates (Section 2.1) outlives the throwing function. So even though `b` in `throw b` is a parameter of `divide()` and disappears when the function ends, the handler receives its value safely.
 
 The handler's parameter is initialized from this exception object. If the parameter is a value (`catch (int divisor)`), it receives a copy of the exception object; if it is a reference (`catch (const Error& e)`), it refers to the exception object itself. Exceptions of class type are received by `const` reference, for the reasons in Section 4.1.
 
@@ -373,7 +382,9 @@ Thanks to stack unwinding, objects that release resources in their destructors d
 
 ### 3.3 Rethrowing
 
-To handle an exception only partly inside a handler (for example, by writing a log) and leave the rest of the handling to an outer level, **rethrow** it with `throw;`, which has no operand. `throw;` rethrows the exception object currently being handled as it is. Executing `throw;` when no exception is being handled calls `std::terminate()`[1].
+To handle an exception only partly inside a handler (for example, by writing a log) and leave the rest of the handling to an outer level, rethrow it with `throw;`, which has no operand. Executing `throw;` when no exception is being handled calls `std::terminate()`[1].
+
+> **Definition:** **Rethrowing** is sending the exception object currently being handled, as it is, to an outer level with `throw;`, which has no operand, inside a handler.
 
 [Example_Rethrow.cpp](Example_Rethrow.cpp) throws `FileError`, which inherits `runtime_error`; an intermediate function receives it as `const exception&` and rethrows it in two ways.
 
@@ -439,16 +450,22 @@ main caught: engine failure
 
 ### 3.5 Exception Specifications and `noexcept`
 
-**Removal of dynamic exception specifications.** Old C++ code and textbooks listed the types of exceptions a function could throw after its declaration, as in `int get() throw(char*)`. This **dynamic exception specification** was deprecated in C++11, and the form that states the function may throw was removed in C++17[1][2]. Compiling with C++17 or later gives an error like the following.
+> **Definition:** A **dynamic exception specification** is the syntax that listed the types of exceptions a function could throw after its declaration, as in `int get() throw(char*)`.
+
+**Removal of dynamic exception specifications.** The dynamic exception specification used in old C++ code and textbooks was deprecated in C++11, and the form that states the function may throw was removed in C++17[1][2]. Compiling with C++17 or later gives an error like the following.
 
 ```text
 error: ISO C++17 does not allow dynamic exception specifications [-Wdynamic-exception-spec]
 note: use 'noexcept(false)' instead
 ```
 
-**The `noexcept` specifier.** Since C++11, only the fact that a function does not throw is marked, with `noexcept`. `void f() noexcept;` is a promise not to throw exceptions, and `noexcept(condition)` makes that promise only when the compile-time constant condition is true. If an exception tries to leave a `noexcept` function, `std::terminate()` is called instead of a search for a handler[1].
+**The `noexcept` promise and its violation.** `void f() noexcept;` is a promise not to throw exceptions, and `noexcept(condition)` makes that promise only when the compile-time constant condition is true. If an exception tries to leave a `noexcept` function, `std::terminate()` is called instead of a search for a handler[1].
 
-**The `noexcept` operator.** `noexcept(expression)` computes at compile time whether the expression can throw an exception and yields a `bool`. The expression is not executed. [Example_Noexcept.cpp](Example_Noexcept.cpp) shows both features.
+> **Definition:** The **`noexcept` specifier** is the C++11 exception specification that states only whether a function may throw, without listing exception types; `noexcept` alone means that it does not throw.
+
+> **Definition:** The **`noexcept` operator** is the operator, written `noexcept(expression)`, that determines at compile time whether the expression can throw and yields a `bool`; the expression is not evaluated.
+
+[Example_Noexcept.cpp](Example_Noexcept.cpp) shows both the `noexcept` specifier and the operator.
 
 ```cpp
 int twice(int x) noexcept { return 2 * x; }
@@ -493,7 +510,7 @@ With exception classes, the type itself represents the kind of error, members ho
 
 ### 4.2 The Standard Exception Class Hierarchy
 
-Every exception thrown by the standard library has `std::exception` from `<exception>` as its base class[1]. `std::exception` has the virtual function `virtual const char* what() const noexcept`, which returns a string describing the error. `<stdexcept>` divides errors into **logic errors** (`logic_error`), which arise because the internal logic of the program is wrong, and **runtime errors** (`runtime_error`), which arise from circumstances outside the program and are hard to predict in advance[1].
+Every exception thrown by the standard library has `std::exception` from `<exception>` as its base class[1]. `std::exception` has the virtual function `virtual const char* what() const noexcept`, which returns a string describing the error. `<stdexcept>` divides errors into logic errors (`logic_error`), which arise because the internal logic of the program is wrong, and runtime errors (`runtime_error`), which arise from circumstances outside the program and are hard to predict in advance[1].
 
 ```mermaid
 flowchart TD
@@ -609,18 +626,22 @@ Follow these points when writing exception classes.
 
 ### 5.1 Levels of Exception Safety
 
-When an exception occurs, the rest of the function's statements are not executed, so the work the function was doing is cut off midway. **Exception safety** is the property that tells whether the program is left in a correct state even in that situation.
+When an exception occurs, the rest of the function's statements are not executed, so the work the function was doing is cut off midway.
 
 > **Definition:** **Exception safety** is the property that tells whether resources do not leak and objects are left in a correct state even when a function ends with an exception; it is divided into several levels by how much is guaranteed.
 
 | Level | What is guaranteed when the function ends with an exception | Example |
 |:-----|:-----|:-----|
 | No-throw guarantee | It does not throw | Destructors, `swap`, `noexcept` move constructors |
-| Strong guarantee | The state is the same as before the call (all or nothing) | `vector::push_back` (when copying or moving the element meets the conditions) |
-| Basic guarantee | No resources leak and objects are usable, but values may have changed | Most functions that change several elements in turn |
+| Strong guarantee | Same state as before the call | `vector::push_back` (when copying or moving the element meets the conditions) |
+| Basic guarantee | No leak; values may change | Most functions that change several elements in turn |
 | No guarantee | Resources may leak or objects may break | Code that uses `new` and `delete` directly without considering exceptions |
 
 *Table 4. Levels of exception safety*
+
+> **Definition:** The **strong guarantee** is the guarantee that if a function ends with an exception, the state is the same as before the call: all or nothing.
+
+> **Definition:** The **basic guarantee** is the guarantee that if a function ends with an exception, no resources leak and objects remain usable, though their values may have changed.
 
 The standard specifies that if an exception occurs while inserting a single element at the end of a `vector`, there is no effect (the strong guarantee), provided the element is copyable or its move constructor does not throw[1]. Functions that users write should provide at least the basic guarantee, and the strong guarantee where possible.
 
@@ -649,13 +670,19 @@ caught: work failed (resource 1 leaked)
 caught: work failed
 ```
 
-In `rawVersion`, the exception occurs after resource 1 is acquired, so `release 1` is not printed. In `raiiVersion`, the `unique_ptr` object `r` is a local object, so its destructor is called during unwinding, and that destructor releases resource 2. This technique of wrapping a resource in a class that acquires it in the constructor and releases it in the destructor, tying the resource's lifetime to the object's lifetime, is called **RAII** ([Chapter 4, Section 6](../Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.md#6-smart-pointers-modern-c)). If not only memory but also file streams (Chapter 12), locks, and network connections are managed the same way, resources are released wherever an exception occurs.
+In `rawVersion`, the exception occurs after resource 1 is acquired, so `release 1` is not printed. In `raiiVersion`, the `unique_ptr` object `r` is a local object, so its destructor is called during unwinding, and that destructor releases resource 2. This is the RAII technique ([Chapter 4, Section 6](../Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.md#6-smart-pointers-modern-c)). If not only memory but also file streams (Chapter 12), locks, and network connections are managed the same way, resources are released wherever an exception occurs.
+
+> **Definition:** **RAII (resource acquisition is initialization)** is the technique of wrapping a resource in a class that acquires it in the constructor and releases it in the destructor, tying the resource's lifetime to the object's lifetime.
 
 > **Key Point:** The foundation of exception-safe code is not using many `try` and `catch` blocks but entrusting resources to RAII objects. Then the functions an exception passes through need no cleanup code.
 
 ### 5.3 The Strong Guarantee and Copy-and-Swap
 
-A function that changes an object in several steps leaves the object half-changed if an exception occurs midway. **Copy-and-swap** is a technique that obtains the strong guarantee by first doing all the work that may throw on a temporary object and, after it succeeds, moving the result over with a swap that does not throw. [Example_StrongGuarantee.cpp](Example_StrongGuarantee.cpp) implements the assignment of `Pair`, which holds two strings dynamically, in two ways, and simulates an allocation limit with the global variable `budget` to make a large allocation fail.
+A function that changes an object in several steps leaves the object half-changed if an exception occurs midway.
+
+> **Definition:** **Copy-and-swap** is a technique that obtains the strong guarantee by first doing all the work that may throw on a temporary object and, after it succeeds, moving the result over with a swap that does not throw.
+
+[Example_StrongGuarantee.cpp](Example_StrongGuarantee.cpp) implements the assignment of `Pair`, which holds two strings dynamically, in two ways, and simulates an allocation limit with the global variable `budget` to make a large allocation fail.
 
 ```cpp
 void assignUnsafe(const Pair& o) {           // basic guarantee at best
@@ -717,7 +744,11 @@ For example, a function that reads a configuration file should throw an exceptio
 
 ### 6.1 Translation Units and Symbols
 
-C++ programs often use libraries written in C long ago (operating system APIs, numerical libraries, compression libraries, and so on) as they are. C source files are compiled into object files by a C compiler and C++ source files by a C++ compiler, and the linker combines them into one executable (the build process in [Chapter 1](../Ch01_Introduction-to-CPP/Concepts_Lecture.md)). An object file contains the names of the functions and global variables it defines and a list of the names that must be found in other files. These names are called **symbols**, and for each undefined symbol, the linker finds and connects a symbol defined with the same name.
+C++ programs often use libraries written in C long ago (operating system APIs, numerical libraries, compression libraries, and so on) as they are. C source files are compiled into object files by a C compiler and C++ source files by a C++ compiler, and the linker combines them into one executable (the build process in [Chapter 1](../Ch01_Introduction-to-CPP/Concepts_Lecture.md)). An object file contains the names of the functions and global variables it defines and a list of the names that must be found in other files.
+
+> **Definition:** A **symbol** is the name of a function or global variable recorded in an object file, which the linker connects.
+
+For each undefined symbol, the linker finds and connects a symbol defined with the same name.
 
 ```mermaid
 flowchart LR
@@ -768,6 +799,8 @@ $ nm cmath.o
 - The `c++filt` tool turns a mangled name back into the original declaration. `c++filt -_ __Z6squared` prints `square(double)`.
 - The C++ standard does not specify the mangling rules, and they differ between compilers. Microsoft's compiler mangles `int a(char)` as `?a@@YAHD@Z`[4]. That is why C++ object files built by different compilers generally cannot be linked together, and the unmangled names of C serve as the common meeting point between languages and compilers.
 
+> **Definition:** **Language linkage** is the set of language rules (`"C"` or `"C++"`) that function types and the names of functions and variables with external linkage follow; in practice it determines how a name becomes a symbol and which calling convention is used. The default is C++ language linkage[1].
+
 ### 6.3 The `extern "C"` Linkage Specification
 
 A C compiler does not mangle names, so the definition of `add` becomes the symbol `add` (`_add` on macOS). If a C++ file only declares `int add(int, int);` and calls it, the C++ compiler looks for the mangled name `_Z3addii`, and linking fails.
@@ -781,7 +814,7 @@ Undefined symbols for architecture arm64:
 ld: symbol(s) not found for architecture arm64
 ```
 
-The linker shows the mangled name in human-readable form, `add(int, int)`, and even notes that it found the similar C symbol `_add`. The solution is a **linkage specification**, which tells the C++ compiler that the function follows C's naming rules.
+The linker shows the mangled name in human-readable form, `add(int, int)`, and even notes that it found the similar C symbol `_add`. The solution is a linkage specification, which tells the C++ compiler that the function follows C's naming rules.
 
 ```cpp
 extern "C" int add(int a, int b);        // applied to one declaration
@@ -792,7 +825,9 @@ extern "C" {                             // applied to a group of declarations
 }
 ```
 
-The standard specifies that all function types and all names of functions and variables with external linkage have a **language linkage**, and that the default is C++ language linkage[1]. `extern "C"` gives the declaration C language linkage, and in practice the implementation represents the name the same way a C compiler does (an unmangled name) and calls it with the same calling convention as C. Every implementation must support the two linkages `"C"` and `"C++"`[1].
+> **Definition:** A **linkage specification** is the syntax, such as `extern "C"`, that states which language linkage a declaration follows.
+
+`extern "C"` gives the declaration C language linkage, and in practice the implementation represents the name the same way a C compiler does (an unmangled name) and calls it with the same calling convention as C. Every implementation must support the two linkages `"C"` and `"C++"`[1].
 
 C language linkage comes with C's restrictions.
 
@@ -885,30 +920,6 @@ length 8
 | If an exception leaves a `noexcept` function, an outer `catch (...)` receives it. | **F.** No handler is searched for; `std::terminate()` is called (Section 3.5). |
 | A function declared `extern "C"` cannot be overloaded. | **T.** Among functions with the same name, at most one can have C language linkage (Section 6.3). |
 | Linking C and C++ object files must be done with the C driver `cc`. | **F.** The C++ standard library is needed, so link with `c++` (Section 6.5). |
-
----
-
-<br>
-
-## Glossary
-
-| English | Korean | One-Line Definition |
-|:-----|:-----|:-----|
-| runtime error | 실행 오류 | An error that a program meets during execution after passing compilation and linking |
-| logic error / runtime error (category) | 논리 오류 / 실행 시간 오류 | An error caused by a mistake inside the program that can be prevented, and an error caused by outside circumstances that is hard to predict |
-| try block | `try` 블록 | The watched region that delivers thrown exceptions to the handlers that follow |
-| throw expression | `throw` 식 | The expression that creates and throws an exception object |
-| exception object | 예외 객체 | The object created by `throw` and kept until the last handler ends |
-| rethrow | 다시 던지기 | Sending the current exception outward again with `throw;` inside a handler |
-| function-try-block | 함수 try 블록 | A `try` block that encloses an entire function body (including a constructor's initializer list) |
-| dynamic exception specification | 동적 예외 지정 | The syntax, removed in C++17, that listed the exception types a function could throw with `throw(T)` |
-| noexcept specifier / operator | `noexcept` 지정자 / 연산자 | The mark that a function does not throw, and the operator that tells whether an expression can throw |
-| strong guarantee / basic guarantee | 강한 보장 / 기본 보장 | The guarantee that the state is unchanged on failure, and the guarantee that no resources leak and objects remain usable |
-| copy-and-swap | 복사 후 교환 | The technique of working on a temporary object and then moving the result over with a non-throwing swap |
-| symbol | 심볼 | A name of a function or variable recorded in an object file and connected by the linker |
-| language linkage | 언어 링크 | The language rules (`"C"` or `"C++"`) that a name and a function type follow |
-
-*Table 7. Glossary*
 
 ---
 

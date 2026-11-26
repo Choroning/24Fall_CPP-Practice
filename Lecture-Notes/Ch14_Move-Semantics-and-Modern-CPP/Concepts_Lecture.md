@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-26
 
 > **Learning Objectives:**
 > 1. Distinguish the value categories of expressions (lvalue, xvalue, prvalue) and determine which expressions an rvalue reference binds to
@@ -56,7 +56,6 @@
   - [9.3 Brace Initialization and `initializer_list`](#93-brace-initialization-and-initializer_list)
   - [9.4 `constexpr`](#94-constexpr)
 - [Concept Applications](#concept-applications)
-- [Glossary](#glossary)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
 - [References](#references)
@@ -104,6 +103,10 @@ new b:      data ──► [1][2][3]   (takes the array that a pointed to by mov
 
 Using moves takes two things. First, the compiler must be able to tell from the form of an expression that "this original is about to disappear, so its resources may be taken" (the value categories of Section 2). Second, the class must say how to take over its resources (the move constructor and move assignment operator of Section 3).
 
+> **Definition:** A **move constructor** is a constructor that receives an object of the same type that is about to disappear and initializes the new object by taking over that object's resources instead of copying them, leaving the source in a valid state in which it can be destroyed or assigned a new value (Sections 3.1, 3.4).
+
+> **Definition:** A **move assignment operator** is an assignment operator that receives an object of the same type that is about to disappear and assigns to an existing object by releasing the resources it held and taking over the source's resources (Section 3.2).
+
 ---
 
 <br>
@@ -112,9 +115,9 @@ Using moves takes two things. First, the compiler must be able to tell from the 
 
 ### 2.1 Value Categories
 
-Every expression in C++ has a **value category**. The value category tells whether the expression refers to an object with an identity and whether that object's resources may be taken.
+Every expression in C++ has a value category. The value category tells whether the expression refers to an object with an identity and whether that object's resources may be taken.
 
-> **Definition:** A **value category** is the property that classifies an expression as exactly one of lvalue, xvalue, or prvalue; lvalues and xvalues together are called glvalues, and xvalues and prvalues together are called rvalues[1].
+> **Definition:** A **value category** is the property that places every expression in exactly one of three basic categories; the standard also defines two categories that group them[1].
 
 ```mermaid
 flowchart TD
@@ -128,7 +131,19 @@ flowchart TD
 
 *Figure 2. The classification of value categories*
 
-The standard defines the three categories as follows[1]. A **glvalue** is an expression whose evaluation determines the identity of an object or function, and a **prvalue** is an expression whose evaluation initializes an object or computes the value of an operand of an operator. An **xvalue** is a glvalue that denotes an object whose resources can be reused (usually because it is near the end of its lifetime), and an **lvalue** is a glvalue that is not an xvalue. The l and r in the names come from being able to appear on the left and right of an assignment, but that criterion no longer fits exactly.
+The standard defines the three categories and the two grouping categories as follows[1].
+
+> **Definition:** A **glvalue** is an expression whose evaluation determines the identity of an object or function, the category that groups lvalues and xvalues.
+
+> **Definition:** A **prvalue** is an expression whose evaluation initializes an object or computes the value of an operand of an operator; it produces a new value.
+
+> **Definition:** An **xvalue** is a glvalue that denotes an object whose resources can be reused (usually because it is near the end of its lifetime).
+
+> **Definition:** An **lvalue** is a glvalue that is not an xvalue; the object it refers to can be used again after the expression ends.
+
+> **Definition:** An **rvalue** is the category that groups xvalues and prvalues, the expressions whose resources may be taken.
+
+The l and r in the names come from being able to appear on the left and right of an assignment, but that criterion no longer fits exactly.
 
 | Expression | Value category | Reason |
 |:-----|:-----|:-----|
@@ -146,7 +161,9 @@ An lvalue expression refers to an object that can be used again after the expres
 
 ### 2.2 Rvalue References and Overload Resolution
 
-C++11 introduced the **rvalue reference** `T&&`, a reference that binds only to rvalues. The reference `T&` used so far is called an lvalue reference to distinguish it.
+> **Definition:** An **rvalue reference** is the reference `T&&`, introduced in C++11, that binds only to rvalues.
+
+The reference `T&` used so far is called an lvalue reference to distinguish it from the rvalue reference.
 
 | Parameter | Expressions it binds to |
 |:-----|:-----|
@@ -201,6 +218,8 @@ In the output of the previous section, `s` is still `name` even after `take(std:
 ## 3. Move Constructors and Move Assignment Operators
 
 The `Buffer` of [Example_MoveTrace.cpp](Example_MoveTrace.cpp) has a size `n` and a pointer `data` to a heap array, and it prints its name whenever one of the five special member functions runs. The copy constructor and copy assignment operator work the same way as the deep copy of [Chapter 5, Section 4.8](../Ch05_Functions-and-Copy-Control/Concepts_Lecture.md#48-copy-assignment-operator).
+
+> **Definition:** A **special member function** is a member function that the compiler, under certain conditions, declares implicitly when the user does not (Section 4.1). The standard also counts the default constructor among them; this chapter deals with five: the destructor, copy constructor, copy assignment operator, move constructor, and move assignment operator.
 
 ### 3.1 The Move Constructor
 
@@ -312,7 +331,7 @@ Unless otherwise specified, types of the standard library are left in a **valid 
 
 ### 4.1 Functions the Compiler Generates
 
-The destructor, the copy constructor, the copy assignment operator, the move constructor, and the move assignment operator are called **special member functions**. If the user does not declare them, the compiler implicitly declares versions that perform the same operation member by member. The implicit declaration of the move functions has conditions. The standard implicitly declares a move constructor only when the class has no user-declared copy constructor, copy assignment operator, move assignment operator, or destructor[1], and in the same way implicitly declares a move assignment operator only when there is no user-declared copy function, move constructor, or destructor[1].
+If the user does not declare the five special member functions of Section 3, the compiler implicitly declares versions that perform the same operation member by member. The implicit declaration of the move functions has conditions. The standard implicitly declares a move constructor only when the class has no user-declared copy constructor, copy assignment operator, move assignment operator, or destructor[1], and in the same way implicitly declares a move assignment operator only when there is no user-declared copy function, move constructor, or destructor[1].
 
 | What the user declared | Implicit copy functions | Implicit move functions |
 |:-----|:-----|:-----|
@@ -329,13 +348,15 @@ The second and third rows matter. A class that writes its own destructor or copy
 
 The rule of three in [Chapter 5, Section 4.9](../Ch05_Functions-and-Copy-Control/Concepts_Lecture.md#49-rule-of-three) is the principle that a class that must define one of the destructor, copy constructor, and copy assignment operator must define all three. By Table 4, declaring any of these three makes the move functions disappear, so in C++11 the principle grows to five functions.
 
-> **Key Point:** **The rule of five.** A class that manages a resource directly and must define one of the destructor, copy constructor, copy assignment operator, move constructor, and move assignment operator defines all five, or marks the unneeded ones with `= delete`.
+> **Definition:** The **rule of five** is the principle that a class that manages a resource directly and must define one of the destructor, copy constructor, copy assignment operator, move constructor, and move assignment operator should define all five, or mark the unneeded ones with `= delete`.
 
 `Buffer` is an example that defines all five functions. Writing all five correctly every time is tedious and error-prone, so in practice the method of the next section is considered first.
 
 ### 4.3 The Rule of Zero
 
-If the work of managing resources is left to classes that do only that work (`string`, `vector`, `unique_ptr`, file streams), and other classes merely hold such classes as members, no special member function needs to be declared at all. The versions the compiler generates copy and move member by member, and each member handles its own resource correctly. This is called the **rule of zero**. The two classes of [Example_RuleOfZero.cpp](Example_RuleOfZero.cpp) declare no special member function.
+> **Definition:** The **rule of zero** is the principle of leaving the work of managing resources to classes that do only that work and having other classes merely hold such classes as members, so that they declare no special member function at all.
+
+When classes that only manage resources (`string`, `vector`, `unique_ptr`, file streams) are the members, the versions the compiler generates copy and move member by member, and each member handles its own resource correctly. The two classes of [Example_RuleOfZero.cpp](Example_RuleOfZero.cpp) declare no special member function.
 
 ```cpp
 class Playlist {                                 // declares none of the five special functions
@@ -394,10 +415,14 @@ public:
 
 ### 5.1 Copy Elision
 
-**Copy elision** is building an object that would be created by a copy or a move in its final place from the start, removing the call to the copy constructor or move constructor altogether. The standard distinguishes two cases.
+> **Definition:** **Copy elision** is building an object that would be created by a copy or a move in its final place from the start, removing the call to the copy constructor or move constructor altogether.
+
+The standard distinguishes two cases.
 
 - **Mandatory elision (C++17).** When an object is initialized from a prvalue of the same type, the prvalue initializes the target object directly[1]. `Buffer d = Buffer(7);` and `T x = T(T(T()));` call the constructor only once. In this case the code compiles even if the copy constructor and move constructor are missing or deleted.
-- **Permitted elision.** When a function returns the name of a local variable (`return local;`), the compiler may build that local variable directly in the place of the return value and omit the move[1]. This is called named return value optimization (NRVO), and the standard permits it but does not require it.
+- **Permitted elision.** When a function returns the name of a local variable (`return local;`), the compiler may omit the move by the NRVO below; the standard permits this but does not require it[1].
+
+> **Definition:** **NRVO (named return value optimization)** is the copy elision, permitted but not required by the standard, that builds the local variable a function returns directly in the place of the return value and so removes the move.
 
 Clang's `-fno-elide-constructors` option turns off permitted elision. Compiling the same `Example_MoveTrace` with this option changes the output of steps 3 and 4 as follows.
 
@@ -445,11 +470,11 @@ Reallocation happens when the third element is inserted; the type whose move con
 
 ### 6.1 Forwarding References and Reference Collapsing
 
-When a function template's parameter is written as `T&&` and `T` is deduced from the argument, the parameter is not an rvalue reference but a **forwarding reference**.
+When a function template's parameter is written as `T&&` and `T` is deduced from the argument, the parameter is not an rvalue reference but a forwarding reference.
 
 > **Definition:** A **forwarding reference** is a parameter of a function template declared as `T&&` for a template parameter `T` without `const`; it binds as an lvalue reference if the argument is an lvalue and as an rvalue reference if the argument is an rvalue[1].
 
-This behavior is the combined result of template argument deduction and the **reference collapsing** rules. Passing the lvalue `s` (of type `string`) deduces `T` as `string&`, so the parameter type `T&&` becomes `string& &&`; passing an rvalue deduces `T` as `string`, giving `string&&`. A reference to a reference collapses into a single reference by the following rules[1], so `string& &&` becomes `string&`.
+That a forwarding reference binds as an lvalue reference or an rvalue reference depending on the argument is the combined result of template argument deduction and the reference collapsing rules. Passing the lvalue `s` (of type `string`) deduces `T` as `string&`, so the parameter type `T&&` becomes `string& &&`; passing an rvalue deduces `T` as `string`, giving `string&&`. A reference to a reference collapses into a single reference by the following rules[1], so `string& &&` becomes `string&`.
 
 | Type that `T` denotes | Result of `T&` | Result of `T&&` |
 |:-----|:-----|:-----|
@@ -457,13 +482,17 @@ This behavior is the combined result of template argument deduction and the **re
 | `X&&` | `X&` | `X&&` |
 | `X` (not a reference) | `X&` | `X&&` |
 
-*Table 6. Reference collapsing rules (if either side is an lvalue reference, the result is an lvalue reference)*
+*Table 6. Reference collapsing rules*
+
+> **Definition:** **Reference collapsing** is the rule that reduces a reference to a reference to a single reference; if either one is an lvalue reference, the result is an lvalue reference.
 
 A variable declared with `auto&&` is also a forwarding reference that follows the same rules. In contrast, a type that is not a template parameter, as in `void f(string&& s)`, or a form with `const`, as in `void f(const T&& x)`, is an rvalue reference, not a forwarding reference.
 
 ### 6.2 `std::forward`
 
-When an argument received through a forwarding reference is passed to another function, it must be passed as an rvalue if the original argument was an rvalue and as an lvalue if it was an lvalue, so that the receiving function can choose correctly between moving and copying. This is called **perfect forwarding**. By the rule of Section 2.3, the parameter name `arg` is always an lvalue, so passing it as it is loses the original value category. [Example_Forwarding.cpp](Example_Forwarding.cpp) compares the two ways.
+> **Definition:** **Perfect forwarding** is passing an argument received through a forwarding reference on to another function with its original value category, an rvalue as an rvalue and an lvalue as an lvalue.
+
+Only then can the receiving function choose correctly between moving and copying. By the rule of Section 2.3, the parameter name `arg` is always an lvalue, so passing it as it is loses the original value category. [Example_Forwarding.cpp](Example_Forwarding.cpp) compares the two ways.
 
 ```cpp
 void sink(const string&) { cout << "copy path" << endl; }
@@ -514,6 +543,8 @@ emplace_back(3, 4):
 
 [Chapter 4, Section 6](../Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.md#6-smart-pointers-modern-c) covers the basic use of `unique_ptr`, `shared_ptr`, `make_unique`, and `make_shared`. This section covers the transfer of ownership, which move semantics explains, and reference cycles, which `shared_ptr` alone cannot solve.
 
+> **Definition:** A **reference cycle** is a structure in which objects own each other through `shared_ptr`s and form a loop, so that the number of `shared_ptr`s pointing to each object never reaches 0 and the objects are not released even after the program can no longer reach them.
+
 ### 7.1 Transferring `unique_ptr` Ownership
 
 `unique_ptr` is a class whose copy constructor is deleted and which has only a move constructor (the fourth row of Section 4.1). So the parameter and return types of a function alone show how ownership moves.
@@ -559,7 +590,9 @@ cout << "  after consume" << endl;
 
 ### 7.2 Custom Deleters
 
-The second template argument of `unique_ptr<T, D>` is a **deleter**, which is called instead of `delete` on destruction. With it, resources not obtained with `new` can also be managed with RAII. The example defines a deleter that closes a C `FILE*` with `fclose()`.
+> **Definition:** A **deleter** is the function (or object with an `operator()`) that a `unique_ptr` calls instead of `delete` on destruction, given as the second template argument of `unique_ptr<T, D>`.
+
+With a deleter, resources not obtained with `new` can also be managed with RAII. The example defines a deleter that closes a C `FILE*` with `fclose()`.
 
 ```cpp
 struct FileCloser {
@@ -580,7 +613,13 @@ When control leaves the block, `fclose called` is printed, and `first line` is r
 
 ### 7.3 Reference Cycles with `shared_ptr`
 
-`shared_ptr` records the number of `shared_ptr`s pointing to the same object (the reference count) in a **control block** and deletes the object when the count reaches 0. However, if two objects point to each other with `shared_ptr`, the counts can never reach 0. The first block of [Example_WeakPtr.cpp](Example_WeakPtr.cpp) links nodes A and B in both directions.
+`shared_ptr` records the reference count in a control block to decide when to delete the object.
+
+> **Definition:** The **reference count** is the number of `shared_ptr`s pointing to the same object; when it reaches 0, the object is deleted.
+
+> **Definition:** A **control block** is a memory area, separate from the object a `shared_ptr` manages (`make_shared` allocates both in one allocation), that records the reference count, the deleter, and related data; all `shared_ptr`s pointing to the same object share it (Section 7.4).
+
+However, if two objects point to each other with `shared_ptr`, the counts can never reach 0. The first block of [Example_WeakPtr.cpp](Example_WeakPtr.cpp) links nodes A and B in both directions.
 
 ```cpp
 struct Node {
@@ -609,7 +648,7 @@ flowchart LR
 
 *Figure 3. Two nodes pointing to each other with `shared_ptr`*
 
-Inside the block, the reference count of each node is 2 (one local variable and one member of the other node). When control leaves the block and the local variables `a` and `b` are destroyed, each count drops to 1, but the remaining 1 is held by the other node, so it never reaches 0. The two nodes are not released even though no variable in the program can reach them, and `destroy A` and `destroy B` never appear in the output. This is a memory leak caused by a **reference cycle**.
+Inside the block, the reference count of each node is 2 (one local variable and one member of the other node). When control leaves the block and the local variables `a` and `b` are destroyed, each count drops to 1, but the remaining 1 is held by the other node, so it never reaches 0. The two nodes are not released even though no variable in the program can reach them, and `destroy A` and `destroy B` never appear in the output. This is a memory leak caused by a reference cycle.
 
 ```text
 1. cycle with two shared_ptr links
@@ -673,7 +712,11 @@ cout << "  end of block 2, watcher expired = " << boolalpha << watcher.expired()
 
 ### 8.1 Function Objects
 
-Something that can be called with `()` like a function is called a **callable object**. Besides ordinary functions and function pointers, objects of a class that overloads the function call operator `operator()` can also be called; these are called **function objects** (functors).
+> **Definition:** A **function object** (functor) is an object of a class that overloads the function call operator `operator()`, so that it can be called with `()` like a function.
+
+> **Definition:** A **callable object** is anything that can be called with `()` like a function: an ordinary function, a function pointer, a function object, or a lambda.
+
+The following `Multiply` is a function object that multiplies two integers and counts its calls.
 
 ```cpp
 struct Multiply {                                // a function object: a class with operator()
@@ -749,8 +792,10 @@ generic: 8 abab
 ```
 
 - **`mutable`.** A variable captured by value cannot be changed inside the lambda by default, because the `operator()` the compiler creates is a `const` member function. Adding `mutable` allows the lambda to change its own copy. Calling `counter()` twice returns 1 and 2, but the outer `count` stays 0.
-- **Init capture (C++14).** `[q = std::move(p)]` creates a new member `q` inside the lambda and specifies its initial value. Even a `unique_ptr`, which cannot be copied, can be moved into a lambda, and after the move `p` is null.
+- **`[q = std::move(p)]` (C++14).** Even a `unique_ptr`, which cannot be copied, can be moved into a lambda as in `[q = std::move(p)]`, and after the move `p` is null.
 - **Generic lambda (C++14).** Declaring a parameter as `auto` makes `operator()` a template, so the lambda works with several types. `twice(4)` is 8, and `twice(string("ab"))` is `"abab"`.
+
+> **Definition:** An **init capture** is a lambda capture, available since C++14, that creates a new member inside the lambda and specifies its initial value with an expression, as in `[q = std::move(p)]`.
 
 ---
 
@@ -777,7 +822,9 @@ C++11's `nullptr` is a pointer literal, a prvalue of type `std::nullptr_t`[1]. I
 
 The enumeration `enum` inherited from C has two weaknesses. The names of its enumerators spread into the scope that encloses the enumeration, so a name clash with another enumeration gives `error: redefinition of enumerator 'Green'`, and enumerators convert implicitly to `int`, so they get mixed and compared with other enumerations or integers.
 
-C++11's **scoped enumeration**, `enum class`, removes both weaknesses.
+> **Definition:** A **scoped enumeration** is an enumeration declared with `enum class`; its enumerator names stay inside the scope of the enumeration and are written with the enumeration name, as in `Signal::Red`, and they do not convert implicitly to integers.
+
+C++11's scoped enumeration, `enum class`, removes both weaknesses.
 
 ```cpp
 enum Color { Red, Green };                       // unscoped: names leak into the enclosing scope
@@ -798,7 +845,9 @@ Green=1, Signal::Yellow=1, sizeof(Signal)=1
 
 ### 9.3 Brace Initialization and `initializer_list`
 
-Since C++11, almost every initialization can be written with braces. This is called **list initialization**, and because the same syntax is used for variables, arrays, structures, classes, and containers, it is also called uniform initialization.
+> **Definition:** **List initialization** is the C++11 initialization from a brace-enclosed initializer list, as in `T x{...}` or `T x = {...}`; it disallows conversions that lose information and considers constructors taking `std::initializer_list` first.
+
+Since C++11, almost every initialization can be written with braces. Because the same syntax is used for variables, arrays, structures, classes, and containers, it is also called uniform initialization.
 
 ```cpp
 int x{5};
@@ -807,7 +856,9 @@ double d{2.5};
 int y = static_cast<int>(d);                 // write an intended conversion explicitly
 ```
 
-**Narrowing conversions are prohibited.** In list initialization, **narrowing conversions** that can lose information about a value (from `double` to `int`, from a larger integer type to a smaller one, and so on) are not allowed[1]. `int y = d;` truncates 2.5 to 2 without a warning even with `-Wall -Wextra`, but `int y{d};` is a compile error, which prevents conversions that lose data from being written by accident.
+**Narrowing conversions are prohibited.** In list initialization, narrowing conversions are not allowed[1]. `int y = d;` truncates 2.5 to 2 without a warning even with `-Wall -Wextra`, but `int y{d};` is a compile error, which prevents conversions that lose data from being written by accident.
+
+> **Definition:** A **narrowing conversion** is a conversion that can lose information about a value, such as from `double` to `int` or from a larger integer type to a smaller one.
 
 **Priority of `initializer_list` constructors.** When a class that has a constructor taking `std::initializer_list<T>`, such as `vector`, is initialized with braces, that constructor becomes a candidate first[1]. So parentheses and braces mean different things.
 
@@ -878,33 +929,6 @@ Deleted functions still take part in overload resolution, so for `Meters(3)` the
 | The parameter `T&&` of a function template always receives only rvalues. | **F.** A deduced `T&&` is a forwarding reference and also receives lvalues (Section 6.1). |
 | Two objects pointing to each other with `shared_ptr` are released when all outside pointers disappear. | **F.** The reference counts they hold on each other never reach 0, so they leak (Section 7.3). |
 | `vector<int> v{3, 7};` initializes 3 elements to 7. | **F.** The `initializer_list` constructor takes priority and creates 2 elements, `3, 7` (Section 9.3). |
-
----
-
-<br>
-
-## Glossary
-
-| English | Korean | One-Line Definition |
-|:-----|:-----|:-----|
-| lvalue / xvalue / prvalue | lvalue / xvalue / prvalue | An expression referring to an object that can be used again after the expression, an expression referring to an object whose resources can be reused, and an expression creating a new value |
-| rvalue reference | rvalue 참조 | A reference declared as `T&&` that binds only to rvalues |
-| move constructor / move assignment operator | 이동 생성자 / 이동 대입 연산자 | Special member functions that initialize or assign an object by taking over the source's resources |
-| special member function | 특수 멤버 함수 | The destructor, copy constructor, copy assignment operator, move constructor, and move assignment operator |
-| rule of five / rule of zero | 5의 법칙 / 0의 법칙 | The principle of defining the five functions together, and the principle of defining none by leaving resource management to members |
-| copy elision | 복사 생략 | Building an object that would be created by a copy or move in its final place from the start, removing that call |
-| NRVO (named return value optimization) | 이름 있는 리턴값 최적화 | Permitted copy elision that builds a returned local variable directly in the place of the return value |
-| reference collapsing | 참조 축약 | The rules that reduce a reference to a reference to a single reference |
-| perfect forwarding | 완벽한 전달 | Passing a received argument to another function with its original value category |
-| deleter | 삭제자 | The callable object a `unique_ptr` calls instead of `delete` on destruction |
-| control block | 제어 블록 | The separate memory in which `shared_ptr` records the reference count and the deleter |
-| reference cycle | 순환 참조 | A structure in which objects own each other so that the reference counts never reach 0 |
-| function object (functor) | 함수 객체 | An object that overloads `operator()` so that it can be called like a function |
-| init capture | 초기화 캡처 | A capture that creates a new member in a lambda and specifies its initial value with an expression |
-| scoped enumeration | 범위 있는 열거형 | An `enum class` whose enumerators stay within the enumeration's name and do not convert implicitly to integers |
-| list initialization, narrowing conversion | 목록 초기화, 축소 변환 | Initialization with braces, and the information-losing conversions prohibited in it |
-
-*Table 10. Glossary*
 
 ---
 
