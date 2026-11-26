@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-11-26
 
 > **Learning Objectives:**
 > 1. Explain the concepts of streams and buffers, and distinguish the standard stream objects `cin`, `cout`, `cerr`, and `clog`
@@ -56,7 +56,6 @@
   - [8.1 `istringstream`, `ostringstream`, `stringstream`](#81-istringstream-ostringstream-stringstream)
   - [8.2 Uses of String Streams](#82-uses-of-string-streams)
 - [Concept Applications](#concept-applications)
-- [Glossary](#glossary)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
 - [References](#references)
@@ -69,11 +68,15 @@
 
 ### 1.1 Streams
 
-The I/O devices a program works with vary widely, from the keyboard and the screen to files on disk and network connections, and each device exchanges data in its own way. To hide these differences from the program, C++ treats all I/O through a single model called the **stream**. The program only puts bytes into a stream or takes bytes out of it; the stream object and the operating system handle which device the bytes actually come from or go to.
+The I/O devices a program works with vary widely, from the keyboard and the screen to files on disk and network connections, and each device exchanges data in its own way. To hide these differences from the program, C++ treats all I/O through a single model called the stream. The program only puts bytes into a stream or takes bytes out of it; the stream object and the operating system handle which device the bytes actually come from or go to.
 
 > **Definition:** A **stream** is a logical channel through which bytes flow in order between a program and an I/O device; in C++ it is represented by an object that controls that channel.
 
-A stream has a direction. A stream that comes from a device into the program is an **input stream**, and a stream that goes from the program to a device is an **output stream**. An input stream lets the program take bytes only in the order they arrived, and an output stream delivers bytes to the device in the order they were put in. Because of this property, a stream cannot skip earlier bytes to read later bytes first; only devices whose position can be moved, such as files, provide separate positioning functions (Chapter 12).
+A stream has a direction. An input stream lets the program take bytes only in the order they arrived, and an output stream delivers bytes to the device in the order they were put in. Because of this property, a stream cannot skip earlier bytes to read later bytes first; only devices whose position can be moved, such as files, provide separate positioning functions (Chapter 12).
+
+> **Definition:** An **input stream** is a stream that comes from a device into the program.
+
+> **Definition:** An **output stream** is a stream that goes from the program to a device.
 
 ```mermaid
 flowchart LR
@@ -97,7 +100,9 @@ If the program received each character as soon as it was typed on the keyboard, 
 
 On the input side, the buffer lets the user correct characters with `<Backspace>` while typing a line. Characters typed on the keyboard stay in the input buffer until `<Enter>` is pressed, and then the whole line including the newline character `'\n'` is delivered to the program. That is why `cin >> n` does not finish before `<Enter>` is pressed even after the number has been typed, and why typing several values at once, such as `10 20`, reads only the first value and leaves the rest in the buffer for the next input operation ([Chapter 2, Section 3.1](../Ch02_CPP-Programming-Basics/Concepts_Lecture.md#31-cin-and-)).
 
-On the output side, sending the bytes accumulated in the buffer to the device is called a **flush**. The output buffer is flushed in the following cases.
+> **Definition:** A **flush** is the transfer of the bytes accumulated in an output buffer to the device.
+
+The output buffer is flushed in the following cases.
 
 | Case | Example |
 |:-----|:-----|
@@ -108,6 +113,8 @@ On the output side, sending the bytes accumulated in the buffer to the device is
 | The program terminates normally | `return` from `main`, a call to `exit()` |
 
 *Table 1. Cases in which the output buffer is flushed*
+
+> **Definition:** A **tie** is a link from one stream to an output stream that makes the output stream be flushed just before any input or output on the first stream. The ties of the standard streams are covered in Section 1.4.
 
 `endl` outputs a newline character and then flushes the buffer, whereas `'\n'` outputs only the newline character ([Chapter 2, Section 2.2](../Ch02_CPP-Programming-Basics/Concepts_Lecture.md#22-endl-vs-n)). In a program that outputs many lines, using `endl` on every line communicates with the device on every line and slows the program down. Conversely, when a program ends without the normal termination procedure, as with `abort()`, output left in the buffer may be lost, so output that must appear, such as debugging messages, goes to `cerr`, whose flushing is guaranteed.
 
@@ -133,6 +140,8 @@ $ ./tie_order                to the terminal      $ ./tie_order 2>&1 | cat     t
 ```
 
 On a terminal, `cout` is delivered to the device line by line, so the five lines appear in the order of the code. When standard output is connected to a pipe, the bytes of `cout` collect until the buffer fills. By the standard, `clog` is a buffered stream, but in the default state synchronized with C standard I/O (Section 1.5) its output goes straight to the unbuffered C stream `stderr`, so `4 clog` appears before `3 cout`, which is still in the buffer of `cout`. On the other hand, `2 cerr` keeps its place even with the pipe, because `cerr` flushes `cout` before it outputs anything (Section 1.4). The order on the pipe side depends on the behavior of the buffers, so it may differ between implementations.
+
+> **Definition:** **Synchronization with stdio** is the default setting that keeps the C++ standard streams in step with the C standard streams (`stdin`, `stdout`, `stderr`), so that output appears in the order of the code even when `printf` and `cout` are mixed (Section 1.5).
 
 > **Note:** The run results in this chapter were obtained with Apple clang 21 and libc++ on macOS (arm64), compiled with `-std=c++17`. Parts that the standard leaves to the implementation (buffer sizes, some error messages) may differ with other compilers or standard libraries.
 
@@ -169,6 +178,14 @@ flowchart TD
 
 *Table 2. The I/O classes and their responsibilities*
 
+> **Definition:** A **format flag** is a bit of type `ios_base::fmtflags` that represents an I/O format of a stream; a flag that is set applies to every operation on that stream until it is cleared.
+
+> **Definition:** The **field width** is the minimum number of positions the next `<<` output occupies; if the value is shorter, the remaining positions are filled with a set character, and output that does not convert values, such as `put()` and `write()`, ignores it (Section 5.2).
+
+> **Definition:** The **precision** is the number of digits used to output a floating-point number: the maximum number of significant digits in general notation, and the number of digits after the decimal point under `fixed` and `scientific` (Section 5.2).
+
+> **Definition:** The **fill character** is the character that fills the remaining positions when an output is shorter than the field width; by default it is a space.
+
 `iostream` inherits from both `istream` and `ostream`, and since both of these inherit from `basic_ios`, `basic_ios` would otherwise be included twice. The standard has `istream` and `ostream` inherit `basic_ios` as a virtual base class, so that an `iostream` object contains only one state and one buffer[1]. Therefore, reading and writing through a single `fstream` object share the same state bits and the same buffer.
 
 Because the hierarchy is divided this way, a function that takes an `istream&` parameter accepts `cin`, a file stream, and a string stream alike. Upcasting ([Chapter 8](../Ch08_Inheritance/Concepts_Lecture.md)) applies to streams as it does to any class. The user-defined operators in Section 6 and the file I/O in Chapter 12 rely on this property.
@@ -185,6 +202,8 @@ Because the hierarchy is divided this way, a function that takes an `istream&` p
 
 *Table 3. The I/O headers and what they declare*
 
+> **Definition:** A **manipulator** is a function or object used as an operand of `<<` or `>>` that changes the format or state of a stream instead of reading or writing data.
+
 `<iostream>` declares the standard stream objects and includes `<ios>`, `<istream>`, and `<ostream>`, so a program that does only console I/O needs only `<iostream>`. Manipulators with parentheses, such as `setw`, require including `<iomanip>` separately.
 
 ### 1.4 Standard Stream Objects
@@ -200,17 +219,19 @@ When a program starts, the four `char` stream objects declared in `<iostream>` a
 
 *Table 4. Associations and buffering of the standard stream objects*
 
-**Tie.** If stream A is tied to output stream B, B is flushed just before any I/O on A. The standard specifies that `cin.tie()` returns `&cout`[1]. That is why, even when a prompt is printed without a newline, as in `cout << "Name: "; cin >> name;`, `cout` is flushed before `cin` reads and the prompt appears on the screen first. `cerr` is also tied to `cout` and has the `unitbuf` flag set[1], so whatever was written to `cout` earlier appears first and the error message appears immediately after. `clog` writes to the same device as `cerr` but uses a buffer, so it is used for diagnostic output that comes in large amounts, such as logs.
+**Ties of the standard streams.** The standard specifies that `cin.tie()` returns `&cout`[1]. That is why, even when a prompt is printed without a newline, as in `cout << "Name: "; cin >> name;`, `cout` is flushed before `cin` reads and the prompt appears on the screen first. `cerr` is also tied to `cout` and has the `unitbuf` flag set[1], so whatever was written to `cout` earlier appears first and the error message appears immediately after. `clog` writes to the same device as `cerr` but uses a buffer, so it is used for diagnostic output that comes in large amounts, such as logs.
 
 **Why standard error is used.** `cerr` and `clog` write to standard error, so even if only standard output is sent to a file in the shell, as in `./p > out.txt`, the error messages stay on the terminal. To keep error messages out of the result file, normal results go to `cout`, and error and diagnostic messages go to `cerr` or `clog`.
 
 **Default state.** Every stream, including the standard stream objects, is initialized with the format flags `skipws | dec`, a field width of 0, a precision of 6, and a space as the fill character[1]. That is, it skips leading whitespace on input, treats integers as decimal, outputs floating-point numbers with 6 significant digits, and outputs only as many characters as needed unless a field width is given. The formatting features of Section 5 change this default state.
 
+> **Definition:** A **whitespace character** is a character that shows no glyph but separates text into spaces or lines: space `' '`, tab `'\t'`, newline `'\n'`, vertical tab `'\v'`, form feed `'\f'`, and carriage return `'\r'`.
+
 `wcin`, `wcout`, `wcerr`, and `wclog` are `wchar_t` streams with the same roles. Mixing a `char` stream and a `wchar_t` stream on the same C stream in one program may corrupt the output, so only one kind is used.
 
 ### 1.5 Synchronization with C Standard I/O
 
-C++ programs can also use C standard I/O functions such as `printf` and `scanf`. By default, the C++ standard streams are **synchronized** with the C standard streams, so even when `printf` and `cout` are mixed, the output appears in the order of the code. This synchronization can be turned off with `ios_base::sync_with_stdio(false)`.
+C++ programs can also use C standard I/O functions such as `printf` and `scanf`. By default, the C++ standard streams are synchronized with the C standard streams, so even when `printf` and `cout` are mixed, the output appears in the order of the code. This synchronization can be turned off with `ios_base::sync_with_stdio(false)`.
 
 ```cpp
 int main() {
@@ -230,7 +251,11 @@ With synchronization off, the C++ streams use their own buffers, which makes lar
 
 ## 2. Character Output with ostream Member Functions
 
-The `<<` operator is a **formatted output** function that converts a value to text before output. Given the integer 65, it outputs the characters `'6'` and `'5'`, and it is affected by the field width and the format flags. In contrast, the `ostream` member functions `put()` and `write()` are **unformatted output** functions that send the bytes they receive without conversion, and they ignore the field width and the format flags.
+The `<<` operator is a formatted output function that converts a value to text before output. Given the integer 65, it outputs the characters `'6'` and `'5'`, and it is affected by the field width and the format flags. In contrast, the `ostream` member functions `put()` and `write()` are unformatted output functions that send the bytes they receive without conversion, and they ignore the field width and the format flags.
+
+> **Definition:** A **formatted I/O function** is an I/O function that converts between values and text and is affected by the field width and other format settings; `<<` and `>>` are formatted I/O functions.
+
+> **Definition:** An **unformatted I/O function** is an I/O function that handles bytes as they are, without converting them to or from text, and ignores the field width and other format settings; `put()`, `write()`, `get()`, `getline()`, `read()`, and `ignore()` are unformatted I/O functions.
 
 ### 2.1 `put()`
 
@@ -306,7 +331,7 @@ If `put()` returned an `ostream` by value instead of a reference, the second `pu
 
 ### 3.1 The `>>` Operator and Whitespace
 
-The `>>` operator is a formatted input function. In the default state it skips leading **whitespace characters** (space `' '`, tab `'\t'`, newline `'\n'`, vertical tab `'\v'`, form feed `'\f'`, carriage return `'\r'`) before reading, and it stops at a character that cannot be interpreted as the target data type. This behavior comes from the format flag `skipws` being set.
+The `>>` operator is a formatted input function. In the default state it skips leading whitespace characters (Section 1.4) before reading, and it stops at a character that cannot be interpreted as the target data type. This behavior comes from the format flag `skipws` being set.
 
 Whitespace is skipped even when reading into a `char` variable, so `>>` alone cannot read the whitespace in the input. When the input is `A B`, running `in >> c` twice reads `'A'` and `'B'`, and the space between them is discarded. If `skipws` is turned off with the manipulator `noskipws`, whitespace is also read as a character and the second value becomes `' '`.
 
@@ -330,6 +355,8 @@ To read every character including whitespace, using the unformatted input functi
 | `istream& get(char* s, streamsize n, char delim = '\n')` | The stream itself | Stores at most `n - 1` characters in `s` and appends `'\0'`. It stops before the delimiter `delim` and leaves `delim` in the stream |
 
 *Table 7. The three forms of `get()`*
+
+> **Definition:** A **delimiter** is the character at which `get(s, n, delim)` or `getline()` stops reading; by default it is the newline `'\n'`.
 
 **The return type of `int get()`.** The first form returns `int` rather than `char` so that the end-of-input value `EOF` (usually -1) can be distinguished from every character value. If the value read is stored in a `char` variable and then compared with `EOF`, on an environment where `char` is signed the byte `0xFF` becomes -1 and input ends early, and on an environment where `char` is unsigned the variable can never equal `EOF` and the loop never ends. The result must therefore be received in an `int` variable.
 
@@ -574,9 +601,7 @@ This condition puts the order "attempt a read, and run the body if the attempt s
 
 ### 5.1 Format Flags
 
-A stream remembers formats, such as the base in which to output integers and the notation in which to output floating-point numbers, as **format flags** of `ios_base`.
-
-> **Definition:** A **format flag** is a bit of type `ios_base::fmtflags` that represents an I/O format of a stream; a flag that is set applies to every operation on that stream until it is cleared.
+A stream remembers formats, such as the base in which to output integers and the notation in which to output floating-point numbers, as format flags of `ios_base`.
 
 | Flag | Effect when set |
 |:-----|:-----|
@@ -620,7 +645,7 @@ cout << 255 << endl;                         // 0XFF
 
 ### 5.2 `width()`, `fill()`, `precision()`
 
-**Field width.** `width(n)` makes the next formatted output occupy at least `n` positions. If the value is shorter than `n` positions, the remaining positions are filled with the fill character; if it is longer, it is output in full without being cut. The field width applies **only to the next single output**, and it returns to 0 after that output[1].
+**`width()`.** `width(n)` makes the next formatted output occupy at least `n` positions. If the value is shorter than `n` positions, the remaining positions are filled with the fill character; if it is longer, it is output in full without being cut. The field width applies **only to the next single output**, and it returns to 0 after that output[1].
 
 ```cpp
 cout.width(8);
@@ -629,7 +654,7 @@ cout << 42 << '|' << 42 << '|' << endl;      // "      42|42|"
 
 The first 42 is output right-aligned in 8 positions, and because the field width has returned to 0, the second 42 occupies only 2 positions. Outputting `12345` after `width(2)` outputs all five digits.
 
-**Fill character.** `fill(c)` changes the character that fills the remaining positions to `c` and returns the previous character. Unlike the field width, the fill character stays until it is changed.
+**`fill()`.** `fill(c)` changes the character that fills the remaining positions to `c` and returns the previous character. Unlike the field width, the fill character stays until it is changed.
 
 ```cpp
 cout.fill('.');
@@ -638,7 +663,7 @@ cout.width(8);
 cout << "Kim" << '|' << endl;                // "Kim.....|"
 ```
 
-**Precision.** `precision(n)` sets the number of digits used to output floating-point numbers. The default is 6, and its meaning depends on the `floatfield` setting.
+**`precision()`.** `precision(n)` sets the number of digits used to output floating-point numbers. The default is 6, and its meaning depends on the `floatfield` setting.
 
 | `floatfield` setting | Meaning of precision | `3.14159265358979` | `1234567.0` |
 |:-----|:-----|:-----|:-----|
@@ -670,8 +695,6 @@ Kim.....|
 ### 5.3 Manipulators
 
 Changing the format with member functions requires breaking the output statement, but manipulators change the format inside a chain of `<<`.
-
-> **Definition:** A **manipulator** is a function or object used as an operand of `<<` or `>>` that changes the format or state of a stream instead of reading or writing data.
 
 Manipulators without parameters are declared in `<ios>`, `<istream>`, and `<ostream>`, and manipulators with parameters are declared in `<iomanip>`.
 
@@ -755,7 +778,9 @@ C++20's `std::format` does not remember the format as stream state but specifies
 
 ## 6. Insertion and Extraction Operators
 
-`<<` is called the **insertion operator**, and `>>` the **extraction operator**, because they put data into an output stream and take data out of an input stream.
+> **Definition:** The **insertion operator** is the operator `<<`, which puts data into an output stream.
+
+> **Definition:** The **extraction operator** is the operator `>>`, which takes data out of an input stream.
 
 ### 6.1 Structure of the Standard Insertion Operators
 
@@ -1008,29 +1033,6 @@ in >> name >> score;                         // Lee 100
 | Calling `ignore()` on a stream in a failure state discards the invalid characters. | **F.** In a failure state input operations do nothing, so `clear()` is called first (Section 4.3). |
 | Because `cin.tie()` is `&cout`, a prompt without a newline appears on the screen before input. | **T.** The tied `cout` is flushed just before `cin` reads (Section 1.4). |
 | After `fixed` is set, the precision is the number of significant digits. | **F.** In `fixed` and `scientific` it is the number of digits after the decimal point; in general notation it is the number of significant digits (Section 5.2). |
-
----
-
-<br>
-
-## Glossary
-
-| English | Korean | One-Line Definition |
-|:-----|:-----|:-----|
-| input stream / output stream | 입력 스트림 / 출력 스트림 | A stream that flows from a device into the program, or from the program to a device |
-| flush | 플러시 | Sending the bytes accumulated in an output buffer to the device |
-| tie | 묶음 | A link that flushes another output stream just before I/O on a stream |
-| formatted I/O function | 형식화 입출력 함수 | A function that converts between values and text and is affected by the format flags (`<<`, `>>`) |
-| unformatted I/O function | 비형식 입출력 함수 | A function that handles bytes without conversion (`put`, `write`, `get`, `getline`, `read`, `ignore`) |
-| whitespace character | 공백 문자 | Space, tab, newline, vertical tab, form feed, carriage return |
-| delimiter | 구분 문자 | The character at which `get()` or `getline()` stops reading |
-| field width | 필드 폭 | The minimum number of positions the next formatted output occupies |
-| fill character | 채움 문자 | The character that fills the positions left over in the field width |
-| precision | 정밀도 | The number of significant digits, or of digits after the decimal point, in floating-point output |
-| insertion operator / extraction operator | 삽입 연산자 / 추출 연산자 | `<<`, which puts data into a stream, and `>>`, which takes data out |
-| synchronization with stdio | C 표준 입출력과의 동기화 | The default setting that keeps the output order of the C++ standard streams and the C standard streams consistent |
-
-*Table 20. Glossary*
 
 ---
 
