@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -113,16 +113,6 @@
 | W14 | 12/3, 12/4 | Inheritance (2) (textbook Ch 8) | [10장 실습] template 실습(2024) (Chapter 10 Lab: Template Practice (2024)) |
 | W15 | 12/10, 12/11 | Virtual functions and abstract classes (textbook Ch 9) | Last lecture |
 | W16 | 12/17, 12/18 | Final Exam | Final exam |
-
-- The planned topics follow the weekly content of the syllabus. The syllabus planned Professionalism as the core competency for weeks 1-3 and Professionalism and Problem Solving for weeks 4-7 and 9-15.
-- Unlike the syllabus, the old version of the course Time Table planned the progress in chapter order without the C language review, from Chapter 1 in week 1 to Chapter 10 in week 15. It spread nine theory homework assignments (solving the chapter exercises) and ten lab assignments over weeks 2-15, and placed the midterm exam in week 8 and the final exam in week 16.
-- There were no classes in weeks 2 and 3, and makeup classes were held in week 5 (10/1, 10/2) and week 6 (10/9). The 10/1 makeup class covered inline functions and C++ structures in Chapter 3.
-- The slides for Chapters 4-6 were distributed together in week 5, and those for Chapters 7-10 in week 10. The lab assignments were given in week 4 for Chapter 3, week 6 for Chapter 4, week 7 for Chapter 5, week 9 for Chapter 6, weeks 10-11 for Chapter 7, week 12 for Chapter 8, week 13 for Chapter 9, and week 14 for Chapter 10.
-- The syllabus planned up to Chapter 9, but the course actually covered up to Chapter 10, templates and the STL. The midterm exam was held in week 8 and the final exam in week 16, and the lectures ended in week 15.
-- Assignments 1-8 of the linked lab course Computer Language and Training Ⅱ (`DCCS104-03`) were given in weeks 4, 5, 6, 9, 10, 11, 12, and 13, respectively, and are in `HW01`-`HW08` in `Coursework`.
-- The weekly lab decks of Computer Language and Training Ⅱ are covered in the lab notes (`Concepts_Lab`) of units `Ch02`-`Ch09` according to the textbook chapter each deck is linked to. Week 1 (the first part of textbook Chapter 2) and weeks 2-3 (C++ basics review) are in the Chapter 2 lab note, week 4 and the access control and destructors of week 5 in Chapter 3, the object pointers and object arrays of week 5 and weeks 6-7 in Chapter 4, weeks 9-10 in Chapter 5, week 11 in Chapter 6, weeks 12-13 in Chapter 7, week 14 in Chapter 8, and week 15 in Chapter 9. Theory in the decks that duplicates the textbook is linked to each chapter's lecture notes, problems submitted as assignments to `HW01`-`HW08`, and problems identical to the textbook lab problems to each chapter's exercises.
-- The textbook chapter numbers, Chapters 1-10, correspond to `Ch01`-`Ch10` in this repository, and the lab code numbers in `Coursework` (`Lab03`-`Lab10`) follow the same chapter numbers. The units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md).
-- `Ch11`-`Ch14` are supplementary units on C++ topics that the course did not cover, so they do not correspond to any week in the schedule above.
 
 ---
 
