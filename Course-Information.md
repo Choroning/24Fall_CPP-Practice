@@ -19,9 +19,15 @@
 
 ## 1. Instructor and Research Lab
 
-- **Instructor:** Prof. Younghee Im
-- **Office:** Room 7-328
-- **Office Hours:** The syllabus states that office hours would be announced after the semester begins.
+### Computer Language Ⅱ (DCCS102-04)
+
+- **Instructor:** Prof. Younghee Im (임영희)
+- **Office Hours:** The professor's office is Room 328, Second Science and Technology Building.
+
+### Computer Language and Training Ⅱ (DCCS104-03)
+
+- **Instructor:** Prof. Jonguk Lee (이종욱)
+- **Office Hours:** Before and after class, in the professor's office, Room 328, Second Science and Technology Building.
 
 ---
 
@@ -29,33 +35,38 @@
 
 ## 2. Schedule and Class Format
 
-- **Credits (Hours):** 3 (4)
+### Computer Language Ⅱ (DCCS102-04)
+
+- **Course Description:** Students gain a basic understanding of C++, an object-oriented programming language, and learn how to program in it. Starting from the differences between C++ and C, students study the concepts of classes and inheritance, the core of object-oriented programming.
+- **Course Type:** General Studies
+- **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** First-year students
+- **Prerequisites:** Computer Language Ⅰ, Computer Language and Training Ⅰ (required)
+- **Credits:** 3 (4 hours per week)
 - **Class Times:** Tuesday periods 2-3, Wednesday periods 9-10
 - **Classroom:** Nongshim International Hall Room 207 (Computer Lab 1)
-- **Course Code in the Syllabus:** `DCCS152(04)`
-- **Class Format:** Theory, labs, and quizzes, with lecture, lab, and quiz as the activity types in the syllabus and theory classes and theory and lab assignments for each chapter as the details. The specific goals of each type are as follows.
-  - Lecture: Centered on the textbook, lectures aim at an understanding of the three basic concepts of object-oriented languages, encapsulation, inheritance, and polymorphism, and after the concepts are well understood, they look at usage through grammar explanations and examples.
-  - Lab: The lab sessions, in which students apply the new concepts learned in the theory lectures to solve given lab problems, are a very important part of the course. By grasping the given problem precisely, thinking about how to solve it, and expressing the chosen solution in logic that follows the programming grammar, students train the basic ability of a software developer called "problem solving using software".
-  - Quiz: Quizzes are used to understand newly learned concepts precisely. Solving problems on basic concepts and topics that learners may find confusing raises the understanding of the class, and encouraging students to take part in going over the quizzes is expected to help presenters organize their thoughts and to develop the presentation skills of conveying one's thoughts to others and persuading them.
-- **Attendance:** Attendance is checked (the course is not exempt from attendance checks).
-- **Exam Supervision:** Exams are not held unsupervised.
-- **Class Description:** Students gain a basic understanding of C++, an object-oriented programming language, and learn how to program in it. Starting from the differences between C++ and C, students study the concepts of classes and inheritance, the core parts of object-oriented programming, and learn how to program.
-- **Study Objectives:**
-  1. Understand programming.
-  2. Acquire knowledge of the C++ language.
-  3. Solve problems through C++ programming.
-  4. Understand the concepts of object-oriented programs and of classes.
-- **Course and Departmental Objectives:** The most basic element of software development is programming ability. By learning C++, the foundation of object-oriented languages, the course builds the basics of programming and of problem solving with software, and provides the basic knowledge for acquiring new applied technologies.
-- **Core Competencies:** The syllabus marks Professionalism and Problem Solving under Pragmatic Practice as highly correlated.
-- **Prerequisites:** The syllabus designates DCCS151 Computer Language 1 and DCCS153 Computer Language 1 Lab as required prerequisites.
-- **Lab Environment:** The Chapter 1 slides cover developing C++ programs with Visual Studio.
+- **Class Format:** The course consists of lectures that explain the three basic concepts of object-oriented languages, encapsulation, inheritance, and polymorphism, based on the textbook, labs in which students solve lab problems with the concepts learned in the lectures, and quizzes that check the concepts, and each chapter has theory and lab assignments. The lab environment is Visual Studio.
+
+### Computer Language and Training Ⅱ (DCCS104-03)
+
+- **Course Description:** A lab course linked to Computer Language Ⅱ. Students practice programming in C++, an object-oriented programming language, to build their programming skills.
+- **Course Type:** General Studies
+- **Department:** Department of Computer Science and Software Engineering
+- **Intended For:** First-year students
+- **Prerequisites:** Computer Language Ⅰ, Computer Language and Training Ⅰ (required)
+- **Credits:** 1 (2 hours per week)
+- **Class Times:** Monday periods 5-6
+- **Classroom:** Nongshim International Hall Room 207 (Computer Lab 1)
+- **Class Format:** In-person classes that went through the solutions to the previous assignment, theory explanations linked to the theory textbook of Computer Language Ⅱ, and practice with related C++ code each week in that order. Because the course runs in connection with the theory course, students who take only the lab course must study the theory separately. Online lectures are not provided, except as replacements for classes that fall on holidays or are canceled. The lab environment is Visual Studio Community 2022.
+- **Course Website:** Course announcements and lecture materials are provided through Blackboard.
 
 ---
 
 <br>
 
 ## 3. Assessment
+
+### Computer Language Ⅱ (DCCS102-04)
 
 | Item | Weight |
 |:-----|-----:|
@@ -64,14 +75,29 @@
 | Attendance | 10% |
 | Assignments | 15% |
 
-- Assessment scores are not disclosed.
-- Sections 03 and 04 of Computer Language Ⅱ, the department's sections, are graded together on a relative scale.
-- A student who misses the midterm or final exam or is absent for half or more of the class days receives an F.
-- The assignments are programming assignments and solutions to the chapter exercises. The weeks in which the assignments were given are listed in [5. Weekly Plan and Progress](#5-weekly-plan-and-progress).
-- **Theory Homework:** Students solve the chapter exercises of the textbook, and the exercises actually assigned were those of Chapters 1-2, 3, 4, 5, 6, 7, 8, and 9. The problems and their solutions are in the exercises and solutions (`Exercises`, `Solutions`) of each unit.
-- **Lab Assignments:** Students solve the lab problems of Chapters 3-10 in C++ code. The problems are in the exercises (`Exercises`) of each unit, and the solution code is in the [`Coursework` index](Coursework/README.md).
+- **Grading:** Sections 03 and 04 of Computer Language Ⅱ, the department's sections, are graded together on a relative scale, and assessment scores are not disclosed. A student who misses the midterm or final exam receives an F.
+- **Assignments:** There is theory homework, in which students solve the chapter exercises of the textbook (Chapters 1-2, 3, 4, 5, 6, 7, 8, and 9), and lab assignments, in which students solve the lab problems of Chapters 3-10 in C++ code. The problems and solutions of the theory homework are in the exercises and solutions (`Exercises`, `Solutions`) of each unit, and the solution code of the lab assignments is in the [`Coursework` index](Coursework/README.md).
 - **Quiz:** A quiz on the types of inheritance was given in week 12.
-- **Exam Coverage:** The old version of the course Time Table set the midterm coverage to Chapter 1 through Section 6.1 and the final exam coverage to Section 6.2 through Chapter 10.
+- **Midterm Exam:** Held in week 8.
+- **Midterm Exam Scope:** from the beginning through function overloading (Section 6.1) in the `6장 함수 중복과 static 멤버` deck, that is, Chapters 1-5 and Section 1 of [Chapter 6](Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.md).
+- **Final Exam:** Held in week 16.
+- **Final Exam Scope:** from default parameters (Section 6.2) in the `6장 함수 중복과 static 멤버` deck through the `10장 템플릿과 STL` deck, that is, Section 2 of [Chapter 6](Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.md) through Chapter 10.
+
+### Computer Language and Training Ⅱ (DCCS104-03)
+
+| Item | Weight |
+|:-----|-----:|
+| Occasional Assignments | 10% |
+| Midterm Exam | 40% |
+| Final Exam | 40% |
+| Attendance | 10% |
+
+- **Grading:** Midterm and final exam scores are disclosed and can be checked at a designated time. A student who misses an exam receives an F, but only when an unavoidable reason such as hospitalization can be confirmed by documents may the midterm score be substituted for the final exam score or vice versa, and the substituted score is not recognized at 100%. A student who behaves in a way unbecoming of a student or scores below 40 on the 100-point scale also receives an F.
+- **Assignments:** Students submit lab problems matching each class session, and Assignments 1-8 were given. Each assignment is graded out of 10 points. The explanations and code for the assignments are in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held in week 8 as an in-person lab exam. Students write C++ code for the given problems on a computer in 60 minutes. An answer that does not run receives 0 points, and even for problems with partial credit, the relevant part must run to earn points. A student who does not hand in the exam paper receives an F.
+- **Midterm Exam Scope:** from the `[실습] 01_c++ 프로그래밍의 기본_2024` deck through the `07_주차_C++실습_2024` deck, that is, Chapters 2-4.
+- **Final Exam:** Held on 2024-12-16 (Mon) in the same format as the midterm exam.
+- **Final Exam Scope:** from the `09_주차_C++실습_2024` deck through the `15_주차_C++실습_2024` deck, that is, Chapters 5-9.
 
 ---
 
@@ -79,21 +105,27 @@
 
 ## 4. Course Policies
 
-- For smooth progress and understanding, students must read the textbook before attending each class and take an active part in class by asking questions and so on.
-- **Support for Students with Disabilities:** Students with disabilities may be supported by helpers selected from among the enrolled students for effective learning.
-- **Academic Ethics:** Students who take part in the university's educational activities have the following general duties in every part of completing the curriculum, including attending lectures, preparing and submitting assignments, and taking exams.
-  1. Take an active part in all learning with a sincere and honest mind and a passionate attitude in accordance with the purpose of the university and its educational philosophy.
-  2. Be aware of one's position as a cultured person receiving higher education, and devote oneself to creative academic inquiry based on moral sensitivity.
-  3. Faithfully keep the promises made to faculty or fellow students in connection with educational activities.
-  4. Respect the personality of faculty and fellow students and observe basic courtesy.
-- If credits are found to have been obtained through dishonest acts, such as plagiarizing assignments, reusing assignments from other classes, or cheating on exams, or through other improper means, the credits are canceled even if they have already been granted, and disciplinary actions such as reprimand, suspension, expulsion, or dismissal may be taken in consideration of the circumstances.
-- The university operates a plagiarism detection system (SafeAssign on Blackboard) to raise awareness of academic ethics and to encourage creativity, and students must check in advance whether an assignment constitutes plagiarism when submitting it.
+### Computer Language Ⅱ (DCCS102-04)
+
+- **Attendance:** Attendance is checked, and a student who is absent for half or more of the class days receives an F.
+- **Preparation and Participation:** Students must read the textbook before attending each class and take an active part in class by asking questions and so on.
+
+### Computer Language and Training Ⅱ (DCCS104-03)
+
+- **Attendance:** An absence deducts 1 point and a late arrival 0.5 points, and leaving the classroom in the middle of consecutive classes is also deducted. A student who is absent for one third or more of all class days receives an F.
+  - To have an absence excused, students must submit an official document for the day of the absence (e.g., a medical certificate from a hospital visited that day) through the attendance excuse request on the university portal within one week of the absence. Documents issued by the university health center are not accepted.
+  - Excuse documents count only if submitted before the final exam, and documents submitted after grades are released are not reflected.
+- **Plagiarism and Cheating:** A student who copies another person's work as is in an assignment, and the student whose work was copied, each lose 10 points.
+- **Classroom Conduct:** A student who behaves in a way that goes beyond common sense during class receives penalty points, and if the same behavior is repeated after one or two warnings, points may be deducted or an F may be given.
+- **PL Help Center Consultation Certificates:** Students must submit two PL Help Center consultation certificates, one each during the midterm and final exam periods.
 
 ---
 
 <br>
 
 ## 5. Weekly Plan and Progress
+
+### Computer Language Ⅱ (DCCS102-04)
 
 | Week | Class Dates (Tue, Wed) | Planned Topic | Lecture Decks Covered |
 |:-----|:-----|:-----|:-----|
@@ -114,6 +146,27 @@
 | W15 | 12/10, 12/11 | Virtual functions and abstract classes (textbook Ch 9) | Last lecture |
 | W16 | 12/17, 12/18 | Final Exam | Final exam |
 
+### Computer Language and Training Ⅱ (DCCS104-03)
+
+| Week | Class Dates (Mon) | Planned Topic | Lecture Decks Covered |
+|:-----|:-----|:-----|:-----|
+| W01 | 9/2 | C++ basics review (variables and constants, conditional statements, loops) | [실습] 01_c++ 프로그래밍의 기본_2024 (Lab: Basics of C++ Programming) |
+| W02 | 9/9 | Getting started with C++ (functions, pointers, arrays, strings) | [실습] 02-03 주차_C++ 기초 리뷰_2024_new_ (Lab, Weeks 2-3: C++ Basics Review) |
+| W03 | 9/16 | Basics of C++ programming | Online lecture |
+| W04 | 9/23 | Classes and objects | 04 주차_C++ 실습_객체_이론 교재 3장_2024 (Week 4: C++ Lab, Objects, Theory Textbook Chapter 3)<br>Assignment 1 |
+| W05 | 9/30 | Classes and objects | 05 주차_C++ 실습_객체_2024 (Week 5: C++ Lab, Objects)<br>Assignment 2 |
+| W06 | 10/7 | Object pointers, object arrays, and dynamic creation | 06_주차_C++실습__2024 (Week 6: C++ Lab)<br>Assignment 3 |
+| W07 | 10/14 | Object pointers, object arrays, and dynamic creation | 07_주차_C++실습_2024 (Week 7: C++ Lab) |
+| W08 | 10/21 | Midterm Exam | Midterm exam |
+| W09 | 10/28 | Functions and references, copy constructors | 09_주차_C++실습_2024 (Week 9: C++ Lab)<br>Assignment 4 |
+| W10 | 11/4 | Function overloading and static members | 10_주차_C++실습_2024 (Week 10: C++ Lab)<br>Assignment 5 |
+| W11 | 11/11 | Friends and operator overloading | 11_주차_C++실습_2024 (Week 11: C++ Lab)<br>Assignment 6 |
+| W12 | 11/18 | Friends and operator overloading | 12_주차_C++실습_2024 (Week 12: C++ Lab)<br>Assignment 7 |
+| W13 | 11/25 | Inheritance | 13_주차_C++실습_2024 (Week 13: C++ Lab)<br>Assignment 8 |
+| W14 | 12/2 | Inheritance, virtual functions and abstract classes | Online lecture<br>14_주차_C++실습_2024 (Week 14: C++ Lab) |
+| W15 | 12/9 | Virtual functions and abstract classes | 15_주차_C++실습_2024 (Week 15: C++ Lab)<br>Last lecture |
+| W16 | 12/16 | Final Exam | Final exam |
+
 ---
 
 <br>
@@ -123,11 +176,6 @@
 | Type | Contents |
 |:-----|:-----|
 | Textbook | K. Hwang, *명품 C++ Programming*, rev. ed. Paju, South Korea: Life & Power Press, 2018. |
-| Lecture Slides | PPT slides for each chapter and their PDF versions (Chapters 1-10) provided by the instructor |
-| Lab Materials | Lab assignment problems for each chapter (Chapters 3-10) set by the instructor |
-| Lab Decks | Weekly lab decks of Computer Language and Training Ⅱ (weeks 1-7 and 9-15) |
-| Lecture Videos | Videos of the week 5 makeup class on 10/1 (inline functions and C++ structures in Chapter 3), the first period of the week 5 makeup class on 10/2, the week 6 makeup class on 10/9, and the week 7 worked examples of copy constructors in Chapter 5 |
-| Other | Answers to the odd-numbered theory exercises of the textbook and the old version of the Fall 2024 Computer Language 2 Time Table |
+| Lecture Slides (Computer Language Ⅱ) | PPT slides for each chapter and their PDF versions (Chapters 1-10) and lab assignment problems for each chapter (Chapters 3-10) provided by the instructor, and recorded lectures for some weeks |
+| Lecture Slides (Computer Language and Training Ⅱ) | Weekly lab decks (weeks 1-7 and 9-15) and Visual Studio Community 2022 installation and usage guides provided by the instructor, and recorded lectures for some weeks |
 | Supplementary-Unit Reference | ISO/IEC JTC 1/SC 22/WG 21, *Working Draft, Standard for Programming Language C++*, Document N4659, Mar. 2017. |
-
-- The syllabus states that the main textbook would be announced after the semester begins, and the course used 명품 C++ Programming (revised edition) as the textbook. The short source line `명품 C++ Programming, 황기태, Ch N` in the header of the notes refers to this textbook.
