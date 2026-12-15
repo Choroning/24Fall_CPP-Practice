@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-16
 
 ## Table of Contents
 
@@ -166,6 +166,8 @@
 | W14 | 12/2 | Inheritance, virtual functions and abstract classes | Online lecture<br>14_주차_C++실습_2024 (Week 14: C++ Lab) |
 | W15 | 12/9 | Virtual functions and abstract classes | 15_주차_C++실습_2024 (Week 15: C++ Lab)<br>Last lecture |
 | W16 | 12/16 | Final Exam | Final exam |
+
+`Ch11`-`Ch14` are supplementary units on C++ topics that the course did not cover, so they correspond to no week in the progress tables above.
 
 ---
 
