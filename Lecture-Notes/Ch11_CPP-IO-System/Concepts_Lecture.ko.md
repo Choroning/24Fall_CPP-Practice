@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 스트림과 버퍼의 개념을 설명하고 표준 스트림 객체 `cin`, `cout`, `cerr`, `clog`의 차이를 구별할 수 있다
@@ -751,6 +751,12 @@ false 0
 
 열의 폭은 10, 5, 10, 10칸이므로 한 줄은 35칸이다. 구분선은 빈 문자열 `""`을 폭 35, 채움 문자 `'-'`로 출력하여 만든다. `Notebook` 행을 계산하면, 이름 `Notebook`(8글자)은 왼쪽 정렬로 10칸을 채우므로 뒤에 공백 2개가 붙고, 수량 `3`은 오른쪽 정렬 5칸이므로 앞에 공백 4개가 붙는다. 가격 1.5는 `fixed`와 정밀도 2 때문에 `1.50`(4글자)이 되어 앞에 공백 6개가 붙고, 합계 3 × 1.5 = 4.5는 `4.50`이 된다. 세 합계 4.5, 9.0, 24.99를 더한 `sum`은 2진수 오차 때문에 38.489999999999995로 저장되지만 소수점 아래 두 자리로 반올림하면 `38.49`이다. `Sum` 행은 앞의 세 열(10 + 5 + 10 = 25칸)을 하나로 합쳐 `setw(25)`로 출력한다. 마지막 세 줄은 진법 접두사, `boolalpha`, `internal` 정렬의 결과이다. `internal`은 부호 `-`를 왼쪽 끝에 두고 그 뒤를 채운다.
 
+> **참고:** **`std::format`과 `std::print`.** C++20은 형식 문자열에 따라 인자를 형식화한 결과를 `std::string`으로 리턴하는 `std::format`(`<format>`)을 더했다[2]. C++23은 그 결과를 `stdout`에 출력하는 `std::print`와 `std::println`(`<print>`)을 더했고, `std::println`은 끝에 `'\n'`을 붙인다[3], [4]. 형식 문자열의 `{}` 하나가 인자 하나로 바뀌며, 형식은 그 안의 콜론 뒤에 쓴다. `<`와 `>`는 왼쪽 정렬과 오른쪽 정렬, 숫자는 필드 폭, `.2f`는 소수점 아래 두 자리의 고정 소수점 표기이다[5]. 아래의 C++23 코드 한 줄은 위 영수증 표의 한 행을 위의 조작자 `left`, `right`, `setw`, `fixed`, `setprecision`과 똑같이 출력한다.
+
+```cpp
+std::println("{:<10}{:>5}{:>10.2f}{:>10.2f}", it.name, it.quantity, it.price, total);
+```
+
 > **핵심:** 표를 출력할 때는 매 칸 앞에 `setw`를 다시 쓰고, `fixed`, `setprecision`, `setfill`, 정렬처럼 유지되는 설정은 바꾼 뒤 필요한 곳에서 되돌린다.
 
 ### 5.4 포맷 상태의 보존
@@ -1174,3 +1180,7 @@ in >> name >> score;                         // Lee 100
 ## 참고 문헌
 
 1. ISO/IEC JTC 1/SC 22/WG 21, "Working Draft, Standard for Programming Language C++," Document N4659, Mar. 2017. https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4659.pdf
+2. cppreference.com, "std::format." https://en.cppreference.com/w/cpp/utility/format/format.html
+3. cppreference.com, "std::print." https://en.cppreference.com/w/cpp/io/print.html
+4. cppreference.com, "std::println." https://en.cppreference.com/w/cpp/io/println.html
+5. cppreference.com, "Standard format specification (since C++20)." https://en.cppreference.com/w/cpp/utility/format/spec.html
