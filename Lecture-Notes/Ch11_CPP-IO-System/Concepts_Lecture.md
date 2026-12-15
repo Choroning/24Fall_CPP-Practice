@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain the concepts of streams and buffers, and distinguish the standard stream objects `cin`, `cout`, `cerr`, and `clog`
@@ -751,6 +751,12 @@ false 0
 
 The columns are 10, 5, 10, and 10 positions wide, so a line is 35 positions. The separator line is made by outputting the empty string `""` with width 35 and fill character `'-'`. Working through the `Notebook` row: the name `Notebook` (8 characters) fills 10 positions left-aligned, so 2 spaces follow it, and the quantity `3` is right-aligned in 5 positions, so 4 spaces precede it. The price 1.5 becomes `1.50` (4 characters) because of `fixed` and precision 2, so 6 spaces precede it, and the total 3 × 1.5 = 4.5 becomes `4.50`. The `sum` of the three totals 4.5, 9.0, and 24.99 is stored as 38.489999999999995 because of binary error, but rounded to two decimal places it is `38.49`. The `Sum` row merges the first three columns (10 + 5 + 10 = 25 positions) into one and outputs it with `setw(25)`. The last three lines are the results of the base prefix, `boolalpha`, and `internal` alignment. `internal` puts the sign `-` at the left end and fills after it.
 
+> **Note:** **`std::format` and `std::print`.** C++20 added `std::format` (`<format>`), which formats its arguments according to a format string and returns the result as a `std::string`[2]. C++23 added `std::print` and `std::println` (`<print>`), which print the result to `stdout`, `std::println` with `'\n'` appended[3], [4]. Each `{}` in the format string is replaced by one argument, and the format is written inside it after a colon: `<` or `>` for left or right alignment, a number for the field width, and `.2f` for fixed-point notation with two digits after the decimal point[5]. The C++23 line below outputs a row of the receipt table above exactly as the manipulators `left`, `right`, `setw`, `fixed`, and `setprecision` do in the code above.
+
+```cpp
+std::println("{:<10}{:>5}{:>10.2f}{:>10.2f}", it.name, it.quantity, it.price, total);
+```
+
 > **Key Point:** When outputting a table, write `setw` again before every cell, and restore settings that stay, such as `fixed`, `setprecision`, `setfill`, and alignment, where needed after changing them.
 
 ### 5.4 Preserving the Format State
@@ -1174,3 +1180,7 @@ in >> name >> score;                         // Lee 100
 ## References
 
 1. ISO/IEC JTC 1/SC 22/WG 21, "Working Draft, Standard for Programming Language C++," Document N4659, Mar. 2017. https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/n4659.pdf
+2. cppreference.com, "std::format." https://en.cppreference.com/w/cpp/utility/format/format.html
+3. cppreference.com, "std::print." https://en.cppreference.com/w/cpp/io/print.html
+4. cppreference.com, "std::println." https://en.cppreference.com/w/cpp/io/println.html
+5. cppreference.com, "Standard format specification (since C++20)." https://en.cppreference.com/w/cpp/utility/format/spec.html
