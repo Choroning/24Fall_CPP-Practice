@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -31,8 +31,6 @@
   - [4.1 Requirements](#41-requirements)
   - [4.2 Design and Solution](#42-design-and-solution)
   - [4.3 Output and Review](#43-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -209,70 +207,3 @@ Matrix = { 1 2 3 4 }
 ```
 
 The space at the end of the first line comes from `cout << x[i] << ' ';`, which appends a space after every element. The first line is the result of copying the elements of `a` into `x`, and the second line is `b`, set from the elements of `y`. Switching to the friend function version prints the same two lines.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Friend function | An external function declared with `friend` is not a member of the class but can access the `private` members of that class. |
-| Operations whose left operand is a built-in type | No member function can be added to `int`, so `1 + a` can be implemented only as an external function of the form `operator+(1, a)`. |
-| Distinguishing prefix and postfix | The postfix operator function has one more, unused `int` parameter, and the compiler calls `a++` as `operator++(a, 0)`. |
-| Parameter of a friend unary operator | A friend function has no `this`, so the object to change must be received by reference, as in `Circle&`, for the original to change. |
-| Return type of the prefix operator | The prefix `++` usually returns a reference; if it returns a copy, `++(++a)` does not compile in the friend version and increments only once in the member version. |
-| Parameter lists of member and friend versions | The member version takes only the right operand and the friend version takes both operands as parameters, and having both versions makes calls ambiguous. |
-| Return types for chaining | `<<` returning `Matrix&` can be chained, as in `b << y << x`, and `>>` returning `int*` lets the result be used directly as an array. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Limit of member functions:** Why can `1 + a` in Q1 not be implemented as a member function of `Circle`?
-
-   <details>
-   <summary>Answer</summary>
-
-   A member operator function is called as a member of the left operand, so `1 + a` would have to be `1.operator+(a)`. But `int` is not a class, so no member function can be added to it. Therefore it is implemented as an external function `operator+(int, Circle)` that takes both operands as parameters, and it is declared a friend of `Circle` to access the `private` member `radius`.
-
-   </details>
-
-2. **Order of the operands:** What happens if `b = 1 + a;` in the `main()` of Q1 is changed to `b = a + 1;`, and what must be added to support this expression?
-
-   <details>
-   <summary>Answer</summary>
-
-   A `Circle` cannot be passed to the first parameter of `operator+(int, Circle)`, so a compile error occurs. Adding `Circle operator+(int op)` as a member function, or declaring and defining `friend Circle operator+(Circle op1, int op2);`, makes `a + 1` compile, and `b` becomes a circle of radius 6.
-
-   </details>
-
-3. **Tracing prefix and postfix:** With the `Circle` class of Q2, if `Circle a(5), b(4), c(0); c = a++; b = ++a;` runs, what are the radii of `a`, `b`, and `c`?
-
-   <details>
-   <summary>Answer</summary>
-
-   In `c = a++;`, `c` receives 5, the value before the increment, and `a` becomes 6. In `b = ++a;`, `a` becomes 7 and `b` receives 7, the value after the increment. So `a` is 7, `b` is 7, and `c` is 5.
-
-   </details>
-
-4. **Operands received by value:** What is the output if both `operator++` functions of Q2 take the operand as `Circle op` instead of `Circle& op`?
-
-   <details>
-   <summary>Answer</summary>
-
-   Both functions increment only a copy of `a`, so the radius of `a` stays 5. The postfix function returns `tmp` (radius 5), a copy of the copy `op`, so `b` also becomes 5. The output is `radius = 5 인 원` twice.
-
-   </details>
-
-5. **Both versions together:** In Q3, what happens if the member function version is kept and only `/*` on line 41 and `*/` on line 52 are tidied up to activate the friend function version?
-
-   <details>
-   <summary>Answer</summary>
-
-   For `a >> x`, the member function `a.operator>>(x)` and the friend function `operator>>(a, x)` match equally well, so the compiler cannot choose one and the error `use of overloaded operator '>>' is ambiguous` occurs. `b << y` gives the same error. One of the two versions must be removed or commented out.
-
-   </details>

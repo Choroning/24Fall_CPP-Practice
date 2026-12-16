@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -30,8 +30,6 @@
   - [4.1 Full Code](#41-full-code)
   - [4.2 Line-by-Line Explanation](#42-line-by-line-explanation)
   - [4.3 Execution Trace](#43-execution-trace)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -344,59 +342,3 @@ int main()
 | `p2.showP();` | (0, 0) | (-3, 4) | 4 | `p2. x: -3, y: 4` |
 
 *Table 6. State of the two points as the `main()` of Q3 runs (inputs `-3`, `4`)*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of a file | Each of the three solutions consists of header includes, the class declaration, member function definitions outside the class, and `main()`, in that order. |
-| Prototype and definition | Parameter names can be omitted in a prototype, and the definition writes the body with `ClassName::`. |
-| Tracing object state | The balance of `Account` changes to 5000, 55000, and 35000, and `Point p2` changes to (0, 0), (-3, 0), and (-3, 4). |
-| Computing the random range | `nextInRange(2, 4)` maps the remainders 0, 1, and 2 of `rand()` divided by 3 to 2, 3, and 4. |
-| Finding definitions | In `Point`, the members whose bodies are inside the class are the default constructor and the get/set functions of x; the others are outside the class. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Parameter names in a prototype:** Line 19 of Q1, `Account(string, int, int);`, has no parameter names. Can the names also be omitted in the definition at line 26?
-
-   <details>
-   <summary>Answer</summary>
-
-   Syntactically the names can be omitted in the definition too, but then the body has no way to refer to those parameters. The constructor must assign the received values to the member variables, so the definition must name them, as in `n`, `i`, and `b`.
-
-   </details>
-
-2. **Order of output:** Explain how one line on the screen is formed when `p1.showP();` runs after `cout << "p1. ";` at lines 64-65 of Q3.
-
-   <details>
-   <summary>Answer</summary>
-
-   Line 64 prints `p1. ` without ending the line. Then `showP()` prints `x: 0, y: 0` on the same line and ends the line with `endl`, so `p1. x: 0, y: 0` appears on one line.
-
-   </details>
-
-3. **Computing a remainder:** In Q2, what is the value of `nextInRange(2, 4)` if `rand()` returns 32767?
-
-   <details>
-   <summary>Answer</summary>
-
-   The remainder of 32767 divided by 3 is 1 (32767 = 3 × 10922 + 1), so the value is `1 + 2 = 3`.
-
-   </details>
-
-4. **Choice of constructor:** If the `main()` of Q3 is changed to `Point p1, p2(5, 6);` and the two points are printed without reading any input, what is the result?
-
-   <details>
-   <summary>Answer</summary>
-
-   `p1` becomes (0, 0) through the default constructor, and `p2` becomes (5, 6) through the two-argument constructor. The output is `p1. x: 0, y: 0` and `p2. x: 5, y: 6`.
-
-   </details>

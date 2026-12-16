@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -35,8 +35,6 @@
   - [5.1 Requirements](#51-requirements)
   - [5.2 Design and Solution](#52-design-and-solution)
   - [5.3 Output and Review](#53-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -255,70 +253,3 @@ Radius: 5, Count: 1
 ```
 
 The count on the second and third lines is 3 because `a` and both elements of the array exist, and the 1 on the last line is the value after `delete[] p;` destroyed the two elements.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Default parameters | One `Person(int id = 1, string name = "Grace", double weight = 20.5)` handles creation with zero, two, or three arguments. |
-| Where default values go | Default values are set from the right end and written only in the declaration; writing them again in the definition is a compile error. |
-| Static member variable | There is one for the class, shared by all objects, and it must be defined outside the class, as in `int Person::numPerson = 0;`. |
-| Counting objects | Increasing in the constructors and decreasing in the destructor gives the number of existing objects, and the copy constructor must also increase the count to be exact. |
-| Static member function | It has no `this`, accesses only static members, and is called without an object, as in `Person::nPerson()` and `Random::nextInt(1, 100)`. |
-| Dynamic array of objects | `new Person[2] {...}` calls a constructor for each element, and `delete [] p;` calls the destructor for each element in reverse order. |
-| Range of `nextDouble()` | `rand() / RAND_MAX` includes 1.0, so dividing by `RAND_MAX + 1.0` is needed when a value below 1 is required. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **An argument that cannot be omitted:** What happens if `Person kim(4, 50.0);` is added to the `main()` of Q1?
-
-   <details>
-   <summary>Answer</summary>
-
-   A compile error occurs. Arguments fill the parameters from the left, so 50.0 is passed to the second parameter, `string name`, and since a `double` cannot be converted to a `string`, no constructor matches. To set the weight, the name must also be passed, as in `Person kim(4, "Kim", 50.0);`.
-
-   </details>
-
-2. **When the array elements are created:** Why does `p[0].show()` in Q2 print `43 20.5 Tera 4` instead of `43 20.5 Tera 3`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `new Person[2] {...}` returns the address of the array only after both elements have been constructed. So when `p[0].show()` runs, the four objects `grace`, `helen`, `p[0]`, and `p[1]` already exist, and the shared `numPerson` is 4.
-
-   </details>
-
-3. **Copies and the count:** If `{ Person copy = grace; }` is put right before `Person::nPerson();` at line 61 of Q2, what do lines 61 and 64 print?
-
-   <details>
-   <summary>Answer</summary>
-
-   They print 3 and 1 instead of 4 and 2. The default copy constructor does not increase `numPerson`, so it stays 4 when `copy` is created, and it becomes 3 when the block ends and the destructor of `copy` runs. Line 61 therefore prints 3, and line 64, after the array is released, prints 1.
-
-   </details>
-
-4. **Range of the letters:** How many different characters can `nextAlphabet()` of Q3 return? Do `rand() % 2` and `rand() % 26` use the result of the same call to `rand()`?
-
-   <details>
-   <summary>Answer</summary>
-
-   There are 52: 26 lowercase and 26 uppercase letters. The two expressions call `rand()` separately, so they use different random numbers. The first call decides between uppercase and lowercase, and the second picks one of the 26 letters.
-
-   </details>
-
-5. **An array that is not released:** If `delete[] p;` is removed from Q4 and `main()` is run, what does the last line print? What happens to the memory of the two elements?
-
-   <details>
-   <summary>Answer</summary>
-
-   The elements of the array are not destroyed, so `count` stays at 3 and the last line is `Radius: 5, Count: 3`. The destructors of the two elements are not called and the memory is not returned; then `p = nullptr;` loses the address of the array, so the memory becomes a leak that the program has no way to release.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -35,8 +35,6 @@
   - [5.1 Requirements](#51-requirements)
   - [5.2 Design and Solution](#52-design-and-solution)
   - [5.3 Output and Review](#53-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -245,69 +243,3 @@ With 5 as the number of circles and 3, 7, 2, 9, and 1 as the radii, the program 
 ```
 
 The areas of the five circles are 28.26, 153.86, 12.56, 254.34, and 3.14, so the circles whose area is 100 or more are the two with radii 7 and 9, and the last line reads "There are 2 circles whose area is greater than 100" in Korean. When the input comes from a pipe, the entered values are not echoed, so the prompts run together on one line.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Dynamic objects | `new Complex` creates an object on the heap and calls the default constructor, and `delete` returns it. |
-| Distinguishing names with `this` | A parameter hides the member of the same name, so only `this->real = real;` assigns to the member. |
-| Dynamic arrays | An array obtained with `new int[5]` is accessed as `p[i]` and returned with `delete [] p;`. |
-| Floating-point division | If one operand is a `double`, floating-point division is performed, so `ave / 5.0` is 4.4 and `ave / 5` is 4. |
-| Dynamic arrays of objects | `new Circle [size]` creates as many objects as decided at run time, calling the default constructor for each element. |
-| Memory leaks | Memory obtained with `new` and not returned is a leak, which `leaks --atExit` on macOS can confirm. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Omitting `this`:** If `setReal()` of Q1 is changed to `void setReal(int real) { real = real; }` and the program is run, what is printed on the fourth line?
-
-   <details>
-   <summary>Answer</summary>
-
-   `real = real;` assigns the parameter to itself, so the member stays 1, and the fourth line prints `1 + 1i` instead of `4 + 1i`. Clang warns about the statement with `-Wself-assign`.
-
-   </details>
-
-2. **Dynamic creation with arguments:** If `Complex* c = new Complex(2, 3);` is executed in the `main()` of Q1 and `c->pCom();` is called, what is printed, and which constructor is called?
-
-   <details>
-   <summary>Answer</summary>
-
-   The two-parameter constructor is called, making `this->real` 2 and `this->image` 3, so `2 + 3i` is printed. When it is no longer needed, it must be returned with `delete c;`.
-
-   </details>
-
-3. **Kinds of division:** What does Q3 print for the input `1 2 3 4 6`? What happens if `5.0` in the output statement is changed to `5`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The sum is 16, so `16 / 5.0` gives `평균 3.2` (average 3.2). With `5`, the integer division `16 / 5` gives the quotient, and `평균 3` is printed.
-
-   </details>
-
-4. **`delete` and `delete []`:** Is it correct to add `delete p;` to Q4 to prevent the leak?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is not. Memory allocated with `new[]`, as in `new Circle [size]`, must be returned with `delete []`, and returning it with `delete` is undefined behavior. `delete [] p;` must be used.
-
-   </details>
-
-5. **Boundary values:** If 3 is entered as the number of circles in Q4 and 5, 6, and 10 as the radii, how many circles are counted?
-
-   <details>
-   <summary>Answer</summary>
-
-   The areas are 78.5, 113.04, and 314, so the circles whose area is 100 or more are the two with radii 6 and 10, and the program prints `면적이 100보다 큰 원은 2개 입니다.`.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -35,8 +35,6 @@
   - [5.1 Full Code](#51-full-code)
   - [5.2 Line-by-Line Explanation](#52-line-by-line-explanation)
   - [5.3 Execution Trace](#53-execution-trace)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -397,59 +395,3 @@ int main() {
 | `->display()` | `c` | 1 | None | `Count: 1` |
 
 *Table 9. Call targets and `c.count` as the `main()` of Q4 runs*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of a file | The three classes define all their member functions inside the class, and Q3 consists of `main()` only, without a class. |
-| Tracing element state | The two elements of Q1 change from (1, 1) and (1, 1) to (3, 1) and (1, -8). |
-| Pointer and original | The age changed through `personPtr` in Q2 is the age of `person2` itself, which changes from 25 to 31. |
-| Lifetime of a dynamic array | The dynamic array of Q3 is allocated at line 25 and released at line 34, and the pointer becomes a null pointer at line 36. |
-| Chaining calls | Each member function of Q4 returns `&c`, so every call in one statement applies to the same object `c`. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Number of constructor calls:** How many times, and in what order, is the default constructor called at line 36 of Q1, `Complex data[MAX];`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `MAX` is 2, so it is called twice, for `data[0]` and then `data[1]`. Because there are no initial values, the two-parameter constructor is not called.
-
-   </details>
-
-2. **A different input:** If `3` is entered in Q3, what are the second and third lines of the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   The second line is `1 3 5 0 ` regardless of the input, and the third line is `0 3 6 ` because 0, 3, and 6 are stored in the three elements. The first line is `Input size: ` followed by the entered `3`.
-
-   </details>
-
-3. **A longer chain:** If line 31 of Q4 is changed to `c.increment()->increment()->increment()->display();`, what are the two lines printed?
-
-   <details>
-   <summary>Answer</summary>
-
-   `count` grows from 0 to 1, 2, and 3, and `Count: 3` is printed; then line 32 decreases it from 3 to 2 and prints `Count: 2`.
-
-   </details>
-
-4. **The object name instead of the pointer:** If line 33 of Q2 is changed to `person2.setAge(31);`, does the output of line 34 change?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not. `personPtr` points to `person2`, so `(*personPtr).setAge(31)` and `person2.setAge(31)` call the same member function of the same object. Line 34 still prints the self-introduction with the age 31.
-
-   </details>

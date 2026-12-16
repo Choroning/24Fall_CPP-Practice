@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -31,8 +31,6 @@
   - [4.1 Requirements](#41-requirements)
   - [4.2 Design and Solution](#42-design-and-solution)
   - [4.3 Output and Review](#43-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -190,69 +188,3 @@ Name: Alice Johnson, Age: 27
 ```
 
 The name `"Alice Smith"` set through the reference was overwritten right away by `setName()`, so it does not appear in the output. 26 is not greater than 30, so `isOlderThan()` returns `false` and the sentence of the `else` branch is printed, and `celebrateBirthday()` increased the age to 27 through the reference.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Array stack | `tos` is both the index of the next slot and the number of stacked values; push writes then increments and pop decrements then reads, which gives LIFO. |
-| Passing results through a reference parameter | `pop(int& n)` returns the success status as the return value and passes the value taken out directly into the caller's variable. |
-| Reference variable | An alias of the original, initialized at its declaration; changing the reference changes the original. |
-| `const` reference parameter | Reads the original without a copy and prevents changes, and it can also take values such as literals as arguments. |
-| Reference return | The return value of `int& getAge()` is the member itself, so it can be the target of assignment and increment, as in `getAge()++`. |
-| Overloading on `const` member functions | A `const` object selects the `const` version of the getter, and an ordinary object selects the ordinary version. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Handling failure:** What is the output of Q1 if `MAX` is changed to 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   The pushes of 0, 1, and 2 succeed and the fourth attempt fails, so `0 1 2 ` and `4번째 시도 stack full` are printed. After the separator, the pops take out 2, 1, and 0 and the fourth attempt fails, so `2 1 0 ` and `4번째 시도 stack empty` are printed.
-
-   </details>
-
-2. **A parameter taken by value:** If `pop()` of Q1 is changed to `bool pop(int n)`, what is the output of the second loop?
-
-   <details>
-   <summary>Answer</summary>
-
-   `n` inside `pop()` is a copy, so `n` in `main()` does not change. `n` in `main()` is an uninitialized local variable, so the two successful pops print an indeterminate value, which is undefined behavior. The value taken out cannot be returned to the caller, so a reference or pointer parameter is needed.
-
-   </details>
-
-3. **Reseating a reference:** If `int other = 7; ref = other;` runs after `ref = 100;` in Q2, does `ref` come to refer to `other`?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not. A reference cannot change the object fixed at its initialization, so `ref = other;` is a statement that assigns 7 to `number`. After it runs, `number` is 7 and `other` is also 7.
-
-   </details>
-
-4. **A `const` parameter:** What happens if `value *= 2;` is put inside `printValue()` of Q2?
-
-   <details>
-   <summary>Answer</summary>
-
-   `value` is a `const int&`, so the original cannot be changed through it, and a compile error occurs.
-
-   </details>
-
-5. **Selecting a getter:** Does Q3 compile if the parameter of `celebrateBirthday()` is changed to `const Person& person`?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not. `person` is `const`, so `person.getAge()` selects the `const` version, which returns `const int&`, and trying to change the `const` value with `++` is an error.
-
-   </details>

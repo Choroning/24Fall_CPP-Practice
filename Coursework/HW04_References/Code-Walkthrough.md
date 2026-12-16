@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -21,8 +21,6 @@
 - [2. Q1.cpp: The MyIntStack Class](#2-q1cpp-the-myintstack-class)
 - [3. Q2.cpp: Reference Variables and Reference Parameters](#3-q2cpp-reference-variables-and-reference-parameters)
 - [4. Q3.cpp: The Person Class That Returns References](#4-q3cpp-the-person-class-that-returns-references)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -325,59 +323,3 @@ int main() {
 | `celebrateBirthday(person1);` | ("Alice Johnson", 27) | ("Bob", 30) |
 
 *Table 7. State of the two objects as Q3 runs (`name`, `age`)*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| State of the stack | `tos` in Q1 grows to 0, 1, and 2 and shrinks to 1 and 0; a pop does not erase array values but only moves `tos`. |
-| Passing results | `pop()` returns the success status and writes the value taken out into `n` of `main()` through the reference parameter. |
-| Changes through aliases | `ref`, `swapNumbers()`, and `modifyValue()` in Q2 all change the original variables through aliases. |
-| An unused reference | `constRef` at line 43 is only declared and never used, which causes the warning. |
-| Tracing reference returns | `person1` in Q3 becomes ("Alice Johnson", 27) through an assignment to a reference, the setters, and `++` through a reference. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Traces in the array:** If `a.push(7)` is called after the second loop of Q1 ends, what happens to `p[0]`, `p[1]`, and `tos`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `tos` is 0, so 7 is stored in `p[0]` and `tos` becomes 1. `p[1]` still holds the 1 pushed earlier, but it is a slot after `tos`, so it does not count as the contents of the stack.
-
-   </details>
-
-2. **Line breaks around the messages:** Line 52 of Q1 puts `endl` before and after the failure message, while line 61 puts it only before. How does this difference show in the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   Line 52 ends the line after the message, so the separator of line 54 starts on the next line. Line 61 does not end the line after the message, but after the loop `cout << endl;` at line 64 ends the last line.
-
-   </details>
-
-3. **Tracing a swap:** If `swapNumbers(num1, num2);` in Q2 is changed to `swapNumbers(num1, num1);`, what happens to `num1`?
-
-   <details>
-   <summary>Answer</summary>
-
-   Both `a` and `b` become aliases of `num1`. 10 is stored in `temp`, `a = b;` assigns `num1` its own value, and `b = temp;` assigns 10 again, so `num1` stays 10.
-
-   </details>
-
-4. **Return type of a getter:** If line 20 of Q3 is changed to `int getAge() { return age; }`, which line has what problem?
-
-   <details>
-   <summary>Answer</summary>
-
-   A compile error occurs at `person.getAge()++;` on line 34. An `int` returned by value is a temporary value and cannot be changed with `++`.
-
-   </details>

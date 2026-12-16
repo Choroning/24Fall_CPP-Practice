@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -36,8 +36,6 @@
   - [5.1 요구사항](#51-요구사항)
   - [5.2 설계와 해결 방법](#52-설계와-해결-방법)
   - [5.3 실행 결과와 검토](#53-실행-결과와-검토)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -228,69 +226,3 @@ Input size: 5
 Count: 2
 Count: 1
 ```
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 객체 배열과 포인터 | 배열 이름은 첫 원소의 주소로 변환되므로 `Complex *p = data;`에서 `p + i`는 `i`번째 원소를 가리킨다. |
-| 화살표 연산자 | `p->f()`는 `(*p).f()`와 같으며, `.`가 `*`보다 우선순위가 높으므로 뒤의 형식에는 괄호가 필요하다. |
-| 가변 길이 배열 | 표준 C++에서 배열 크기는 상수식이어야 하므로, 실행 중에 크기를 정하려면 `new`로 만든 동적 배열이나 `vector`를 쓴다. |
-| 부분 초기화 | 배열의 초기값이 원소 수보다 적으면 나머지 원소는 0으로 초기화된다. |
-| `delete[]`와 `nullptr` | `new[]`로 받은 메모리는 `delete[]`로 반환하고, 반환한 뒤 포인터에 `nullptr`를 대입해 댕글링 포인터의 사용을 막는다. |
-| `this` 리턴 | 멤버 함수가 `this`를 리턴하면 `->`로, `*this`를 참조로 리턴하면 `.`로 같은 객체에 호출을 이어 쓸 수 있다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **포인터 연산:** Q1에서 `p`가 `data`를 가리킬 때 `(p + 1)->setReal(7);`을 실행하면 어느 원소의 어떤 값이 바뀌는가? 같은 호출을 첨자로 쓰면 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `p + 1`은 두 번째 원소 `data[1]`을 가리키므로 `data[1]`의 `real`이 7이 된다. `p[1]`은 `*(p + 1)`과 같은 뜻이므로 `p[1].setReal(7);`이나 `data[1].setReal(7);`로 써도 같은 호출이다.
-
-   </details>
-
-2. **기본 생성자가 없는 경우:** Q1의 `Complex`에서 기본 생성자를 지우면 `Complex data[MAX];`는 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   매개변수 2개 생성자가 정의되어 있으므로 컴파일러는 기본 생성자를 만들어 주지 않는다. 초기값 없는 객체 배열은 원소마다 기본 생성자를 호출해야 하므로 컴파일 오류가 난다. `Complex data[MAX] = { Complex(1, 1), Complex(1, 1) };`처럼 원소마다 생성자를 지정하면 컴파일된다.
-
-   </details>
-
-3. **부분 초기화:** Q3에서 `int arrStatic[4] = { 1, 3, 5 };`를 `int arrStatic[4] = { };`로 바꾸면 첫 줄에 무엇이 출력되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   초기값이 하나도 없으므로 네 원소가 모두 0으로 초기화되어 `0 0 0 0 `이 출력된다. 반면 `= { }` 없이 `int arrStatic[4];`로 선언한 지역 배열은 초기화되지 않으므로 출력값을 예측할 수 없다.
-
-   </details>
-
-4. **`nullptr` 대입의 범위:** Q3에서 `delete[] pDynamic;` 앞에 `int* q = pDynamic;`을 추가하면, `pDynamic = nullptr;`을 실행한 뒤의 `q`는 어떤 상태인가?
-
-   <details>
-   <summary>정답</summary>
-
-   `q`는 여전히 반환된 메모리의 주소를 가지므로 댕글링 포인터이다. `nullptr` 대입은 대입한 포인터 `pDynamic`만 바꾸며, `q`로 원소를 읽거나 다시 `delete[]`하면 정의되지 않은 동작이다.
-
-   </details>
-
-5. **값 리턴:** Q4의 `increment()`와 `decrement()`가 `Counter`를 값으로 리턴하고 `return *this;`를 쓰도록 바꾼 뒤, `main()`을 `c.increment().increment().display();`와 `c.decrement().display();`로 쓰면 출력은 무엇인가?
-
-   <details>
-   <summary>정답</summary>
-
-   `Count: 2`와 `Count: 0`이다. 첫 `increment()`만 `c`에 적용되어 `c`의 `count`는 1이 되고, 두 번째 `increment()`와 `display()`는 복사본에 적용되어 2를 출력한다. 이어서 `c.decrement()`가 `c`의 `count`를 0으로 줄인 복사본을 리턴하므로 `Count: 0`이 출력된다.
-
-   </details>

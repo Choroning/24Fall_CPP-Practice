@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -22,8 +22,6 @@
 - [3. Q2.cpp: A Person Class That Counts Its Members with numPerson](#3-q2cpp-a-person-class-that-counts-its-members-with-numperson)
 - [4. Q3.cpp: A Random Class Made of Static Member Functions](#4-q3cpp-a-random-class-made-of-static-member-functions)
 - [5. Q4.cpp: A Circle Class That Counts Its Objects with count](#5-q4cpp-a-circle-class-that-counts-its-objects-with-count)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -382,59 +380,3 @@ int main() {
 | End of `main()` | 0 | |
 
 *Table 8. Value of count as Q4 runs*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| A call with default values filled in | `ashley(2, "Ashley")` in Q1 is called as `Person(2, "Ashley", 20.5)`. |
-| Declaration and definition of a static member | `static int numPerson;` inside the class is a declaration, and `int Person::numPerson = 0;` at line 49 is the definition. |
-| Tracing the counts | `numPerson` in Q2 goes through 1, 2, 4, and 2 and becomes 0 when `main()` ends, and `count` in Q4 goes through 1, 3, and 1 and becomes 0. |
-| Calling static member functions | `Random::seed()`, `Random::nextInt(1, 100)`, and `Person::nPerson()` are all called through the class name without an object. |
-| Order of destruction | `delete []` destroys the array elements in the reverse order of construction, and the end of `main()` destroys the local objects in the reverse order of declaration. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Actual arguments:** If `Person bob(7);` is added to the `main()` of Q1, with what arguments is the constructor called, and what does `bob.show()` print?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is called as `Person(7, "Grace", 20.5)` and prints `7 20.5 Grace`. With only one argument, only `id` is filled, and `name` and `weight` get the default values.
-
-   </details>
-
-2. **`static` in the definition:** What happens if line 45 of Q2 is changed to `static void Person::nPerson() {`?
-
-   <details>
-   <summary>Answer</summary>
-
-   A compile error occurs. `static` is written only in the declaration inside the class and cannot be repeated in the definition of a member function outside the class.
-
-   </details>
-
-3. **Tracing:** If line 37 in the `main()` of Q4 is changed to `Circle *p = new Circle[3];` and the loop at line 39 to `i < 3`, what is the `Count` on each line?
-
-   <details>
-   <summary>Answer</summary>
-
-   The first line is `Count: 1`, the three elements of the array and the following `a.show()` are `Count: 4`, and the last line after `delete[] p;` is `Count: 1`.
-
-   </details>
-
-4. **Computing a character:** In `nextAlphabet()` of Q3, if the first `rand()` returns 4 and the second returns 27, which character is returned?
-
-   <details>
-   <summary>Answer</summary>
-
-   `4 % 2` is 0, so the uppercase branch is chosen, and `27 % 26` is 1, so `'A' + 1`, which is `'B'`, is returned.
-
-   </details>

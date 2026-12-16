@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -22,8 +22,6 @@
 - [3. Q2.cpp: The Member Class](#3-q2cpp-the-member-class)
 - [4. Q3.cpp: The Average of a Dynamic Integer Array](#4-q3cpp-the-average-of-a-dynamic-integer-array)
 - [5. Q4.cpp: A Dynamic Array of Circle Objects](#5-q4cpp-a-dynamic-array-of-circle-objects)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -354,60 +352,3 @@ int main(void)
 *Table 9. Loop trace of Q4 for the input 5, 3, 7, 2, 9, 1*
 
 After the loop, line 43 prints `면적이 100보다 큰 원은 2개 입니다.` (there are 2 circles whose area is greater than 100). The array `p` is not returned until the program ends, and this block is the one leak (32 bytes) that `leaks --atExit` reports.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of the files | Q1, Q2, and Q4 consist of a class definition and `main()`, and Q3 consists of `main()` only. |
-| Lifetime of dynamic objects | An object created with `new Complex` remains until `delete` runs, and the pointer is set to `nullptr` after `delete`. |
-| Calling members through a pointer | `a->pCom()` and `(*a).pCom()` are the same call. |
-| Accessing array elements | `p[i]` is `*(p + i)`, so a dynamic array is read and written with the same syntax as an ordinary array. |
-| Accumulation and average | `ave` in Q3 grows to 1, 3, 7, 12, and 22, and the average is computed as `22 / 5.0` when it is printed. |
-| An array not returned | `new Circle [size]` in Q4 has no matching `delete []` and remains as a leak. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Value of the pointer:** Right after `delete a;` at line 44 of Q1 runs, before line 45 runs, what is the value of `a`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `delete` returns only the object the pointer points to and does not change the value of the pointer variable, so `a` still holds the address of the returned object. `a` in this state is a dangling pointer, and line 45 assigns `nullptr` to it.
-
-   </details>
-
-2. **Functions that are not used:** If the three get functions of Q2 are removed, does the output of the program change?
-
-   <details>
-   <summary>Answer</summary>
-
-   It does not. Neither `main()` nor `printM()` calls the get functions. However, the problem requires them, so they should stay in the solution.
-
-   </details>
-
-3. **Tracing the loop:** If `10 20 30 40 51` is entered into Q3, what are `ave` after the last iteration and the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   `ave` grows to 10, 30, 60, 100, and 151, ending at 151, and the program prints `평균 30.2`, which is `151 / 5.0`.
-
-   </details>
-
-4. **Initial state of the elements:** Right after line 32 of Q4 runs, before the loop at line 34 starts, what value does a call to `p[0].getArea()` produce?
-
-   <details>
-   <summary>Answer</summary>
-
-   `Circle` has no constructor, and the default constructor provided by the compiler does not initialize `radius`, so `radius` has an indeterminate value at this point. Reading it is undefined behavior, and the result cannot be predicted. This code sets the value with `setRadius()` inside the loop before calling `getArea()`, so the problem does not arise.
-
-   </details>

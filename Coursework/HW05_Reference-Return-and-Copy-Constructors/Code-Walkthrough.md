@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -26,8 +26,6 @@
   - [3.1 Full Code](#31-full-code)
   - [3.2 Line-by-Line Explanation](#32-line-by-line-explanation)
   - [3.3 Execution Trace](#33-execution-trace)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -219,68 +217,3 @@ In the following table, blocks A, B, and C are the three heap memory blocks allo
 *Table 5. State of the two objects as the `main()` of Q2 runs*
 
 Block B is freed in `set()`, but blocks A and C are not freed by the destructor and remain until the program ends. They are the two leaks that `leaks --atExit` reports, allocated by the constructor at lines 22-26 and by `set()` at lines 36-43, respectively. Because the copy constructor allocated block B separately, changing the title of `java` does not affect block A of `cpp`.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of a file | Each of the two solutions consists of header includes, the class declaration, member function definitions outside the class, and `main()`, in that order. |
-| Returning `*this` by reference | `add()` returns the calling object with `return *this;` after `value += n;`, so `acc.value` changes to 10, 15, 21, and 28. |
-| Calling the copy constructor | `Book java = cpp;` initializes a new object with an object of the same class, so it calls the copy constructor. |
-| Tracking the blocks | `cpp` uses block A from start to end, while `java` receives block B in the copy constructor and block C in `set()`. |
-| Memory left behind | Because of `if (!title)` in the destructor, blocks A and C are not freed, and these are the leaks that `leaks` reports. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Separate calls:** If line 25 of Q1 is split into `acc.add(5); acc.add(6); acc.add(7);`, is the result the same? Can the return type of `add()` then be `void`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The result is the same, 28. All three statements call `add()` directly on `acc` and do not use the return value, so the return type may be `void`. With the return type `void`, the chained call of line 25 would call a member function on `void`, which is a compile error.
-
-   </details>
-
-2. **Intermediate result:** If line 25 of Q1 is changed to `cout << acc.add(5).get() << endl;`, what is printed, and what does line 26 print after it?
-
-   <details>
-   <summary>Answer</summary>
-
-   `acc.add(5)` makes the `value` of `acc` 15 and returns `acc`, so `get()` returns 15 and line 25 prints 15. Line 26 reads the value of the same `acc`, so it also prints 15.
-
-   </details>
-
-3. **A case without reallocation:** If line 49 of Q2 is changed to `java.set("C++", 12000);`, does `set()` reallocate memory? What is the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   `"C++"` is 3 bytes, shorter than the existing title of 9 bytes, so `set()` does not reallocate and copies it into block B, which the copy constructor allocated. Only `java` points to block B, so `cpp` does not change, and the output is `명품c++ 10000원` and `C++ 12000원`.
-
-   </details>
-
-4. **Another form of calling the copy constructor:** If line 48 of Q2 is changed to `Book java(cpp);`, which constructor is called?
-
-   <details>
-   <summary>Answer</summary>
-
-   As with `Book java = cpp;`, the copy constructor `Book(Book& b)` is called with `cpp` as the argument. Both forms initialize a new object with an object of the same class.
-
-   </details>
-
-5. **Order of freeing after fixing the destructor:** If the destructor of Q2 is fixed to `delete [] title;`, which blocks are freed in which order when the program ends?
-
-   <details>
-   <summary>Answer</summary>
-
-   Objects are destroyed in the reverse order of construction, so the destructor of `java` frees block C first, and then the destructor of `cpp` frees block A. The two objects point to different blocks, so no double free occurs, and no memory leaks either.
-
-   </details>

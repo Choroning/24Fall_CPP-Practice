@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -30,8 +30,6 @@
   - [4.1 Full Code](#41-full-code)
   - [4.2 Line-by-Line Explanation](#42-line-by-line-explanation)
   - [4.3 Execution Trace](#43-execution-trace)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -417,59 +415,3 @@ int main() {
 *Table 7. Function calls as the `main()` of Q3 runs*
 
 In `s3 = s1 + s2;`, `operator+` returns the local object `result` by value. Apple clang omits the copy through the named return value optimization (NRVO), which builds `result` directly in the place of the return value, so the copy constructor is not called, as in the table above. If the program is compiled with `-std=c++11` and the option `-fno-elide-constructors`, which turns copy elision off, the copy constructor that copies `result` into a temporary and the destructor of `result` are each called once more. The output is the same in either case.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Layout of a file | Each of the three solutions consists of header includes, a class declaration that defines every member function inside the class, and `main()`, in that order. |
-| Reading the return type | `Book operator+=` of Q1 returns a copy of the object, while `MyString& operator+=` of Q3 returns a reference to the object itself. |
-| Value parameters | `operator==(Book op)` of Q2 creates `op` copied from `b` on every call and destroys it when the function ends. |
-| Lifetime of temporaries | The temporary `MyString` objects created in `s3 = s1 + s2` and `s1 += "C++"` free their arrays through the destructor when the statement ends. |
-| Order of destruction | Local objects are destroyed in the reverse order of creation, so in Q3 the arrays are freed in turn from `str2` to `s1`. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **A discarded return value:** What happens to the object returned by `a += 500;` at line 40 of Q1, and does it affect the price of `a`?
-
-   <details>
-   <summary>Answer</summary>
-
-   The return type is `Book`, so a temporary object copied from `*this` is created, and it is destroyed unused when the statement ends. `a.price` has already been changed by `this->price += op;` inside the function, so the price of `a` stays 20500 even after the temporary is destroyed.
-
-   </details>
-
-2. **Copying a parameter:** Is `b` copied when `a == b` at line 49 of Q2 runs? How would you change line 33 so that it is not copied?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is copied. `op` of `operator==(Book op)` is a value parameter, so it is created by copying `b` with the default copy constructor. If line 33 is changed to `bool operator == (const Book& op)`, `op` becomes a reference to `b`, and no copy is made.
-
-   </details>
-
-3. **Length and array size:** After `s1 += "C++";` at line 106 of Q3 finishes, what are the value of `s1.len` and the size of the array that `s1.str` points to?
-
-   <details>
-   <summary>Answer</summary>
-
-   `s1.len` is 6 + 3 = 9. Line 67 allocated `len + s.len + 1`, that is, 10 `char` elements, so the size of the array is 10, and the last element holds the null character.
-
-   </details>
-
-4. **An index out of range:** What happens if line 116 of Q3 is changed to `cout << "s2의 첫 번째 문자: " << s2[6] << endl;`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `s2.len` is 6, so the index 6 is caught by `index >= len` at line 78. Since C++17 the left operand of `<<` is evaluated first, so `s2의 첫 번째 문자: ` is printed first, `Index out of range` follows on the same line, and `exit(1)` ends the program with the exit code 1. Index 6 holds the null character, but the range check allows only the characters of the string. Line 117 and the following lines are not executed.
-
-   </details>

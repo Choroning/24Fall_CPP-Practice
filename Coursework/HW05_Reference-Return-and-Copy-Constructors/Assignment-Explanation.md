@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -27,8 +27,6 @@
   - [3.1 Requirements](#31-requirements)
   - [3.2 Design and Solution](#32-design-and-solution)
   - [3.3 Output and Review](#33-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -168,70 +166,3 @@ The situation of question 3) can be checked by deleting the copy constructor at 
 - **Running without ASan:** on macOS the first line can be printed as `명품자바 10000원`. The allocator handed the block freed in `set()` back for the new title of `java`, so `cpp.title` pointed to that string; this is undefined behavior, so the result differs between environments.
 - **With the destructor also fixed:** when the program ends, the destructor of `cpp` frees the already freed memory again. AddressSanitizer reports this as attempting double-free, and without ASan the program terminates abnormally after the output.
 - **With the solution's destructor unchanged:** the destructor frees nothing, so no double free appears, but the use of freed memory still occurs.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Reference return | `add()`, which returns `Accumulator&`, gives back `*this`, the calling object itself, so all three calls of `acc.add(5).add(6).add(7)` act on `acc`. |
-| Difference from returning by value | If `add()` returns by value, the calls from the second one on act on a temporary copy, so the result is 15, not 28. |
-| Default copy constructor | If no copy constructor is defined, the compiler creates one that copies member by member, and for a pointer member only the address is copied. |
-| Shallow copy problem | When two objects point to the same memory, a use of freed memory or a double free occurs; this is undefined behavior, not a memory leak. |
-| Deep copy | The copy constructor allocates new memory with `new char [strlen(b.title) + 1]` and copies the contents with `strcpy()`. |
-| Condition of the destructor | `if (!title) delete [] title;` frees nothing and causes a leak; `delete []` is safe on a null pointer, so the memory is freed without a condition. |
-| String literals and `const` | A parameter that receives a string literal must be declared as `const char*` to conform to the standard since C++11. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Returning by value:** If `add()` of Q1 is changed to return by value, as in `Accumulator add(int n)`, what is `acc.get()` after `acc.add(5).add(6).add(7);`?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is 15. Only the first `add(5)` acts on `acc`; its return value is a temporary object that is a copy of `acc`, so `add(6)` and `add(7)` change the value of the temporary. The temporary disappears at the end of the statement.
-
-   </details>
-
-2. **The return statement:** What happens if `return *this;` in Q1 is written as `return this;`?
-
-   <details>
-   <summary>Answer</summary>
-
-   A compile error occurs. `this` is a pointer of type `Accumulator*`, so it cannot be bound to the return type `Accumulator&`. To return a reference, the function must return `*this`, the object the pointer points to.
-
-   </details>
-
-3. **Shared memory:** If the copy constructor of Q2 is deleted and `java.set("명품자바", 12000);` is changed to `java.set("자바", 12000);`, what is the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   The first line is `자바 10000원`, not `명품c++ 10000원`, and the second line is `자바 12000원`. `"자바"` is 6 bytes, shorter than the existing title of 9 bytes, so `set()` does not reallocate and copies into the shared memory. The `title` of both objects points to the same memory, so the title of `cpp` changes as well.
-
-   </details>
-
-4. **Order of destruction:** If the copy constructor of Q2 is deleted, the destructor is fixed to `delete [] title;`, and the call of `set()` is also deleted, what happens when the program ends?
-
-   <details>
-   <summary>Answer</summary>
-
-   Objects are destroyed in the reverse order of construction, so the destructor of `java` frees the shared memory first, and then the destructor of `cpp` frees the same memory again. This is a double free and undefined behavior. AddressSanitizer reports an attempting double-free in `~Book()`.
-
-   </details>
-
-5. **Allocation size:** Give the number of bytes the constructor of Q2 allocates for `"명품c++"` and the reason 1 is added to the result of `strlen()`.
-
-   <details>
-   <summary>Answer</summary>
-
-   In UTF-8 the two Korean characters take 6 bytes and `c++` takes 3 bytes, so `strlen()` returns 9 and the allocated size is 10 bytes. `strlen()` does not count the null character at the end of the string, but `strcpy()` copies the null character as well, so 1 byte is added for it.
-
-   </details>
