@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 3
 
@@ -31,8 +31,6 @@
   - [4.1 Requirements](#41-requirements)
   - [4.2 Design and Solution](#42-design-and-solution)
   - [4.3 Output and Review](#43-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -196,70 +194,3 @@ p2. x: -3, y: 4
 ```
 
 When the input comes from a file or a pipe, the entered values are not echoed on the screen, so the prompts run together on one line, as in `Input p2.x: Input p2.y: p1. x: 0, y: 0`. The output itself is the same. If a non-integer value (for example `a`) is entered, `cin` enters a failed state, 0 is stored in `temp` (since C++11), and the next input is not read either.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Separating declaration and definition | The class declaration holds only the prototypes of the members, and the bodies are defined outside the class as `ClassName::functionName`. |
-| Parameterized constructor | It takes arguments when an object is created, as in `Account a("kitae", 1, 5000);`, and initializes the member variables. |
-| Undefined constructor | A constructor that is only declared causes no problem as long as it is not called, but calling it causes a link error. |
-| Range of random integers | `rand() % (f - s + 1) + s` produces a value from `s` to `f`, and the seed is set with `srand((unsigned)time(0))`. |
-| `RAND_MAX` | The standard only requires at least 32767, so it differs between platforms: 32767 in MSVC and 2147483647 on macOS and Linux. |
-| Access control and get/set | `private` members cannot be accessed directly outside the class, so they are read and changed through `public` get/set functions. |
-| Definitions inside the class | A member function whose body is defined inside the class is treated as an inline function automatically. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Link error:** If `Account b;` is added to the `main()` of Q1, at which stage, compiling or linking, does an error occur, and what is it?
-
-   <details>
-   <summary>Answer</summary>
-
-   Compiling succeeds because the declaration `Account();` exists. But the default constructor is defined nowhere, so at link time the linker reports that it cannot find the symbol `Account::Account()`. Either the default constructor must be defined or `Account b;` must not be used.
-
-   </details>
-
-2. **Tracing the balance:** If `a.withdraw(60000);` is called once more in Q1, what are the balance and the return value? How would you change the code so that the balance cannot become negative?
-
-   <details>
-   <summary>Answer</summary>
-
-   The balance becomes 35000 - 60000 = -25000, and the return value is 60000. Change the function so that it withdraws nothing and returns 0 when the balance is insufficient, as in `if (m > balance) return 0;`, or so that it withdraws only the balance and returns that amount.
-
-   </details>
-
-3. **Computing a range:** Give the range of values that `nextInRange(-5, 5)` in Q2 can return and the number of possible values.
-
-   <details>
-   <summary>Answer</summary>
-
-   `f - s + 1` is 11, so `rand() % 11` is from 0 to 10, and adding -5 gives a value from -5 to 5. There are 11 possible values.
-
-   </details>
-
-4. **The same seed:** If the `main()` of Q2 creates two objects in a row, as in `Random r1, r2;`, and calls `r1.next()` and `r2.next()` once each, are the two values the same?
-
-   <details>
-   <summary>Answer</summary>
-
-   They are not. When both constructors run within the same second, the constructor of `r2` resets the sequence to its start with the same seed, but the following `r1.next()` and `r2.next()` take the first and second values in turn from a single sequence. The random sequence belongs to the whole program, not to an object. However, if `r1` is created and `next()` is called before `r2` is created within the same second, `r2.next()` produces the same value as the first value of `r1` again.
-
-   </details>
-
-5. **Access control:** What happens if the `main()` of Q3 contains `cout << p2.x;`, and how should it be written to do the same thing?
-
-   <details>
-   <summary>Answer</summary>
-
-   `x` is a `private` member, so it cannot be accessed from `main()`, which is outside the class, and a compile error occurs. It must be read through the `public` get function, as in `cout << p2.getX();`.
-
-   </details>

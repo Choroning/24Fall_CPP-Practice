@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -31,8 +31,6 @@
   - [4.1 Requirements](#41-requirements)
   - [4.2 Design and Solution](#42-design-and-solution)
   - [4.3 Output and Review](#43-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -231,70 +229,3 @@ s2의 첫 번째 문자: W
 ```
 
 In the output, the headings read "[Initial State]" and "[Operations]", and the last three lines read "Apple comes before Banana in lexicographic order.", "The first character of s2: W", and "The two strings are equal." in Korean. The `s1:` line ends with the space of `"Hello "`, and the `s3:` line ends with the space of the output string `"s3: "`. The single quotes on the line `s1 += 'C++' = Hello C++` are characters contained in the output string `"s1 += 'C++' = "`. `s3` becomes `"Hello World!"`, and `s1` becomes `"Hello C++"` with `"C++"` appended to `"Hello "`. Although it does not show in this output, every allocated array is freed exactly once.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Calling a member operator function | `a += 500` is turned into `a.operator+=(500)`, so the left operand becomes `this` and the right operand is passed as the parameter. |
-| Return of a compound assignment operator | Returning `Book` yields a copy, so the second operation of `(a += 500) += 100` is applied to a temporary object; returning `Book&` applies the chain to the same object. |
-| Overloading operator functions | `operator==(string)` and `operator==(Book)`, which have different parameter types, can coexist, and the argument type decides which function is called. |
-| Limits of implicit conversion | An implicit conversion allows only one user-defined conversion, so a string literal can become a `string` but not a `Book`. |
-| Implementing `!=` | Implementing it by negating the result of the existing `==`, as in `return !(*this == op);`, keeps the two operators always consistent. |
-| A dynamic string class | A class with a pointer member has a copy constructor and an assignment operator that deep-copy and a destructor that frees the array. |
-| Converting constructor | `MyString(const char*)`, which is not `explicit`, turns the string literal in `s1 += "C++"` into a temporary `MyString` object. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Calling an operator function directly:** Write `b -= 500;` of Q1 as a direct call to the operator function.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `b.operator-=(500);`. `operator-=` is a member function, so it is called as a member function of the left operand `b`, and 500 is passed as the parameter `op`. Written this way, the result is the same as `b -= 500;`.
-
-   </details>
-
-2. **The result of a chain:** If `(a += 500) += 100;` and `a.show();` are added at the end of the `main()` of Q1, what does the last line print? How does this change if the return type is changed to `Book&`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `a` goes from 20500 won to 21000 won through `a += 500`, but `+= 100` is applied to the returned copy, so `청춘 21000원 300페이지` is printed. If the return type is `Book&`, the second `+=` is also applied to `a`, and `청춘 21100원 300페이지` is printed.
-
-   </details>
-
-3. **The comparison criterion:** If `Book c("명품 C++", 10000, 100);` is created in Q2 and `a == c` is tested, what is the result? How would you change the code so that it works as the comment in `main()` says?
-
-   <details>
-   <summary>Answer</summary>
-
-   `operator==(Book)` compares only the titles, so the result is `true`. To compare all of the title, the price, and the number of pages as the comment says, change the body of the function to `return title == op.title && price == op.price && pages == op.pages;`. Then `a == c` becomes `false`.
-
-   </details>
-
-4. **Choosing the function:** If `operator==(string)` is removed in Q2, what happens to `a == "명품 C++"`? What about `a == string("명품 C++")`?
-
-   <details>
-   <summary>Answer</summary>
-
-   `a == "명품 C++"` becomes a compile error, because the string literal would need two user-defined conversions through `string` to become a `Book`, while an implicit conversion allows only one. `a == string("명품 C++")` needs only one conversion, from `string` to `Book` through the constructor, so it compiles, and it is `true` because the titles are the same.
-
-   </details>
-
-5. **The left operand:** Why does `s1 + "!"` compile in Q3 while `"Hi " + s1` does not, and how would you fix it?
-
-   <details>
-   <summary>Answer</summary>
-
-   The member function `operator+` is called as a member of the left operand, so the left operand must be a `MyString`. `s1 + "!"` becomes `s1.operator+("!")`, and `"!"` becomes a `MyString` through the converting constructor, but the left operand of `"Hi " + s1` is a `const char` array, on which no member function can be called. If `+` is overloaded as a non-member function that takes both operands as parameters, as in `friend MyString operator+(const MyString& a, const MyString& s);`, the string literal on the left also becomes a `MyString` through the converting constructor, and `"Hi " + s1` works, giving `"Hi Hello C++"`.
-
-   </details>

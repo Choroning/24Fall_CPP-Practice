@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
@@ -36,8 +36,6 @@
   - [5.1 Requirements](#51-requirements)
   - [5.2 Design and Solution](#52-design-and-solution)
   - [5.3 Output and Review](#53-output-and-review)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -228,69 +226,3 @@ The following three points are properties that depend on the return type.
 Count: 2
 Count: 1
 ```
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Object arrays and pointers | The array name is converted to the address of its first element, so in `Complex *p = data;` the expression `p + i` points to element `i`. |
-| Arrow operator | `p->f()` is the same as `(*p).f()`, and the latter form needs parentheses because `.` has higher precedence than `*`. |
-| Variable-length arrays | In standard C++ an array size must be a constant expression, so a dynamic array made with `new` or a `vector` is used to set the size at run time. |
-| Partial initialization | When an array has fewer initial values than elements, the remaining elements are initialized to 0. |
-| `delete[]` and `nullptr` | Memory obtained with `new[]` is released with `delete[]`, and assigning `nullptr` to the pointer afterwards prevents the use of a dangling pointer. |
-| Returning `this` | When a member function returns `this`, calls on the same object can be chained with `->`; when it returns `*this` by reference, they can be chained with `.`. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Pointer arithmetic:** In Q1, when `p` points to `data`, which value of which element changes if `(p + 1)->setReal(7);` is executed? How is the same call written with a subscript?
-
-   <details>
-   <summary>Answer</summary>
-
-   `p + 1` points to the second element `data[1]`, so the `real` of `data[1]` becomes 7. `p[1]` means the same as `*(p + 1)`, so `p[1].setReal(7);` or `data[1].setReal(7);` is the same call.
-
-   </details>
-
-2. **Without a default constructor:** What happens to `Complex data[MAX];` if the default constructor is removed from the `Complex` class of Q1?
-
-   <details>
-   <summary>Answer</summary>
-
-   Because the two-parameter constructor is defined, the compiler does not provide a default constructor. An object array without initial values must call the default constructor for every element, so a compile error occurs. It compiles if a constructor is specified for each element, as in `Complex data[MAX] = { Complex(1, 1), Complex(1, 1) };`.
-
-   </details>
-
-3. **Partial initialization:** In Q3, what is printed on the first line if `int arrStatic[4] = { 1, 3, 5 };` is changed to `int arrStatic[4] = { };`?
-
-   <details>
-   <summary>Answer</summary>
-
-   There are no initial values at all, so all four elements are initialized to 0 and `0 0 0 0 ` is printed. By contrast, a local array declared as `int arrStatic[4];` without `= { }` is not initialized, so the printed values cannot be predicted.
-
-   </details>
-
-4. **The reach of assigning `nullptr`:** In Q3, if `int* q = pDynamic;` is added before `delete[] pDynamic;`, what is the state of `q` after `pDynamic = nullptr;` runs?
-
-   <details>
-   <summary>Answer</summary>
-
-   `q` still holds the address of the released memory, so it is a dangling pointer. Assigning `nullptr` changes only the pointer it is assigned to, `pDynamic`, and reading elements through `q` or applying `delete[]` to it again is undefined behavior.
-
-   </details>
-
-5. **Returning by value:** If `increment()` and `decrement()` of Q4 are changed to return `Counter` by value with `return *this;`, and `main()` is written as `c.increment().increment().display();` and `c.decrement().display();`, what is the output?
-
-   <details>
-   <summary>Answer</summary>
-
-   It is `Count: 2` and `Count: 0`. Only the first `increment()` applies to `c`, so the `count` of `c` becomes 1, while the second `increment()` and `display()` apply to the copy and print 2. Then `c.decrement()` decreases the `count` of `c` to 0 and returns a copy, so `Count: 0` is printed.
-
-   </details>

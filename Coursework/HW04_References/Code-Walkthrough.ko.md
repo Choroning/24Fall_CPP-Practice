@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -21,8 +21,6 @@
 - [2. Q1.cpp: MyIntStack 클래스](#2-q1cpp-myintstack-클래스)
 - [3. Q2.cpp: 참조 변수와 참조 매개변수](#3-q2cpp-참조-변수와-참조-매개변수)
 - [4. Q3.cpp: 참조를 리턴하는 Person 클래스](#4-q3cpp-참조를-리턴하는-person-클래스)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -325,59 +323,3 @@ int main() {
 | `celebrateBirthday(person1);` | ("Alice Johnson", 27) | ("Bob", 30) |
 
 *표 7. Q3의 실행에 따른 두 객체의 상태 (`name`, `age`)*
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 스택의 상태 | Q1의 `tos`는 0, 1, 2로 늘었다가 1, 0으로 줄며, 팝은 배열의 값을 지우지 않고 `tos`만 옮긴다. |
-| 결과의 전달 | `pop()`은 성공 여부를 리턴하고 꺼낸 값은 참조 매개변수로 `main()`의 `n`에 쓴다. |
-| 별명을 통한 변경 | Q2의 `ref`, `swapNumbers()`, `modifyValue()`는 모두 별명을 통해 원본 변수를 바꾼다. |
-| 쓰이지 않는 참조 | 43행의 `constRef`는 선언만 되고 쓰이지 않아 경고의 원인이 된다. |
-| 참조 리턴의 추적 | Q3의 `person1`은 참조 대입, setter, 참조를 통한 `++`를 거쳐 ("Alice Johnson", 27)이 된다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **배열의 흔적:** Q1의 두 번째 반복이 끝난 뒤 `a.push(7)`을 호출하면 `p[0]`, `p[1]`, `tos`는 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `tos`가 0이므로 `p[0]`에 7이 저장되고 `tos`는 1이 된다. `p[1]`에는 앞서 푸시한 1이 남아 있지만 `tos`보다 뒤의 칸이므로 스택의 내용으로 취급되지 않는다.
-
-   </details>
-
-2. **메시지 앞의 줄바꿈:** Q1의 52행은 실패 메시지 앞뒤에 `endl`을 두고 61행은 앞에만 둔다. 출력에서 이 차이는 어떻게 나타나는가?
-
-   <details>
-   <summary>정답</summary>
-
-   52행은 메시지 뒤에서 줄을 바꾸므로 54행의 구분선이 다음 줄에서 시작한다. 61행은 메시지 뒤에서 줄을 바꾸지 않지만, 반복이 끝난 뒤 64행의 `cout << endl;`이 마지막 줄을 끝낸다.
-
-   </details>
-
-3. **교환의 추적:** Q2의 `swapNumbers(num1, num2);`를 `swapNumbers(num1, num1);`로 바꾸면 `num1`은 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `a`와 `b`가 모두 `num1`의 별명이 된다. `temp`에 10을 저장하고 `a = b;`는 `num1`에 자기 값을 대입하며, `b = temp;`는 다시 10을 대입하므로 `num1`은 10 그대로이다.
-
-   </details>
-
-4. **getter의 리턴 타입:** Q3의 20행을 `int getAge() { return age; }`로 바꾸면 어느 줄에서 어떤 문제가 생기는가?
-
-   <details>
-   <summary>정답</summary>
-
-   34행의 `person.getAge()++;`에서 컴파일 오류가 난다. 값으로 리턴한 `int`는 임시 값이어서 `++`로 바꿀 수 없기 때문이다.
-
-   </details>

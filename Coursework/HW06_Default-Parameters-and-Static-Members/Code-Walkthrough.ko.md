@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
@@ -22,8 +22,6 @@
 - [3. Q2.cpp: numPerson으로 회원 수를 세는 Person 클래스](#3-q2cpp-numperson으로-회원-수를-세는-person-클래스)
 - [4. Q3.cpp: static 멤버 함수로 이루어진 Random 클래스](#4-q3cpp-static-멤버-함수로-이루어진-random-클래스)
 - [5. Q4.cpp: count로 객체 수를 세는 Circle 클래스](#5-q4cpp-count로-객체-수를-세는-circle-클래스)
-- [요약](#요약)
-- [점검 문제](#점검-문제)
 
 ---
 
@@ -382,59 +380,3 @@ int main() {
 | `main()`의 끝 | 0 | |
 
 *표 8. Q4의 실행에 따른 count의 값*
-
----
-
-<br>
-
-## 요약
-
-| 개념 | 핵심 요약 |
-|:-----|:-----|
-| 디폴트 값이 채워진 호출 | Q1의 `ashley(2, "Ashley")`는 `Person(2, "Ashley", 20.5)`로 호출된다. |
-| static 멤버의 선언과 정의 | 클래스 안의 `static int numPerson;`은 선언이고, 49행의 `int Person::numPerson = 0;`이 정의이다. |
-| 개수의 추적 | Q2의 `numPerson`은 1, 2, 4, 2를 거쳐 `main()`이 끝날 때 0이 되고, Q4의 `count`는 1, 3, 1을 거쳐 0이 된다. |
-| static 멤버 함수의 호출 | `Random::seed()`, `Random::nextInt(1, 100)`, `Person::nPerson()`은 모두 객체 없이 클래스 이름으로 호출한다. |
-| 소멸 순서 | `delete []`는 배열의 원소를 생성의 역순으로, `main()`의 끝은 지역 객체를 선언의 역순으로 소멸시킨다. |
-
----
-
-<br>
-
-## 점검 문제
-
-1. **실제 인자:** Q1의 `main()`에 `Person bob(7);`을 추가하면 어떤 인자로 생성자가 호출되며 `bob.show()`는 무엇을 출력하는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `Person(7, "Grace", 20.5)`로 호출되어 `7 20.5 Grace`를 출력한다. 인자가 하나뿐이므로 `id`만 채워지고 `name`과 `weight`에는 디폴트 값이 들어간다.
-
-   </details>
-
-2. **정의의 `static`:** Q2의 45행을 `static void Person::nPerson() {`으로 바꾸면 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   컴파일 오류가 난다. `static`은 클래스 안의 선언에만 쓰며, 클래스 밖의 멤버 함수 정의에 다시 쓸 수 없다.
-
-   </details>
-
-3. **추적:** Q4의 `main()`에서 37행을 `Circle *p = new Circle[3];`, 39행의 반복을 `i < 3`으로 바꾸면 각 줄의 `Count`는 어떻게 되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   첫 줄은 `Count: 1`, 배열의 세 원소와 그다음 `a.show()`는 `Count: 4`, `delete[] p;` 뒤의 마지막 줄은 `Count: 1`이다.
-
-   </details>
-
-4. **문자의 계산:** Q3의 `nextAlphabet()`에서 첫 `rand()`가 4를, 두 번째 `rand()`가 27을 리턴하면 어떤 문자가 리턴되는가?
-
-   <details>
-   <summary>정답</summary>
-
-   `4 % 2`가 0이므로 대문자 쪽이 선택되고, `27 % 26`이 1이므로 `'A' + 1`인 `'B'`가 리턴된다.
-
-   </details>

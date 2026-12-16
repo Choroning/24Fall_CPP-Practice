@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-17
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
@@ -21,8 +21,6 @@
 - [2. Q1.cpp: Adding an Integer and a Circle](#2-q1cpp-adding-an-integer-and-a-circle)
 - [3. Q2.cpp: Prefix and Postfix ++](#3-q2cpp-prefix-and-postfix-)
 - [4. Q3.cpp: The >> and << Operators of Matrix](#4-q3cpp-the--and--operators-of-matrix)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -267,59 +265,3 @@ int main() {
 | `return *this;` | `return op1;` | The object returned is the same; only the way of naming it differs |
 
 *Table 6. Correspondence between the member function version and the friend function version of Q3*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Expressions and calls | `1 + a` becomes `operator+(1, a)`, `++a` becomes `operator++(a)`, `a++` becomes `operator++(a, 0)`, and `a >> x` becomes `a.operator>>(x)`. |
-| Trace of Q1 | After `b = 1 + a;`, `a` is 5 and `b` is 6. |
-| Trace of Q2 | `a` changes to 5, 6, and 7, and `b` receives 6, the value before the increment, returned by the postfix `++`. |
-| Trace of Q3 | `x` receives the elements of `a`, {4, 3, 2, 1}, and `b` changes to the elements of `y`, {1, 2, 3, 4}. |
-| Correspondence of the two versions | The friend function version receives the left operand as the first parameter instead of `this`, and what it does and returns are the same. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Initial value of the temporary object:** Why does `Circle tmp;` at line 24 of Q1 compile?
-
-   <details>
-   <summary>Answer</summary>
-
-   The constructor at line 14 has the default parameter `int radius = 0`, so it can be called without arguments and serves as the default constructor. Without the default value there would be no constructor that takes no arguments, and `Circle tmp;` would be a compile error.
-
-   </details>
-
-2. **Using the return value:** What is the output if line 37 of Q2 is changed to `b = ++a;`?
-
-   <details>
-   <summary>Answer</summary>
-
-   After line 36, `a` is 6; in `b = ++a;`, `a` becomes 7 and the incremented value 7 is assigned to `b`. The output is `radius = 7 인 원` twice.
-
-   </details>
-
-3. **Chaining:** If line 59 of Q3 is changed to `b << y << x;`, what does line 64 print?
-
-   <details>
-   <summary>Answer</summary>
-
-   `b << y` returns a reference to `b`, so `b << x` runs next and changes the elements of `b` to the values of `x`, {4, 3, 2, 1}. Line 64 prints `Matrix = { 4 3 2 1 }`.
-
-   </details>
-
-4. **Using the return value as an array:** What is printed if `cout << (a >> x)[2];` runs in Q3?
-
-   <details>
-   <summary>Answer</summary>
-
-   `a >> x` copies {4, 3, 2, 1} into `x` and returns the address of `x`, so `(a >> x)[2]` is `x[2]`, and 2 is printed.
-
-   </details>
