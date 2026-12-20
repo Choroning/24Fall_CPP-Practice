@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -1279,36 +1279,9 @@ ioObj (InOut object)
 
 ### 5.4 가상 상속이 객체에 더하는 것
 
-가상 상속을 하면 공통 기본 클래스가 하나로 합쳐지지만, 그 대신 객체가 조금 커진다. 5.3절의 입출력 클래스를 멤버만 남겨 두 방식의 크기를 비교하면 다음과 같다.
+가상 상속을 하면 공통 기본 클래스가 하나로 합쳐지지만, 그 대신 객체가 커지고 가상 기본 클래스의 멤버에 접근하는 데 한 단계가 더 든다. 공유되는 `BaseIO` 부분이 객체 안의 어디에 놓이는지는 객체마다 다르다. `In` 객체 하나만 만들 때와 `InOut` 객체 안의 `In` 부분일 때 `BaseIO` 부분까지의 거리가 다르기 때문이다. 그래서 일반적인 구현은 가상 상속한 클래스의 부분(`In` 부분, `Out` 부분)마다 공유 부분을 찾아가는 데 쓰는 숨은 정보를 넣고, 가상 기본 클래스의 멤버에 접근할 때마다 이 정보를 거친다. 이 숨은 정보 때문에 5.3절의 `InOut`처럼 `mode`가 하나로 줄어도 객체는 가상 상속을 하지 않을 때보다 커질 수 있으며, 크기와 구현 방법은 컴파일러마다 다르다.
 
-```cpp wide-ok
-#include <iostream>
-using namespace std;
-
-class BaseIO { public: int mode = 0; };
-class In1 : public BaseIO { public: int readPos = 0; };
-class Out1 : public BaseIO { public: int writePos = 0; };
-class InOut1 : public In1, public Out1 { };                 // no virtual inheritance
-
-class In2 : virtual public BaseIO { public: int readPos = 0; };
-class Out2 : virtual public BaseIO { public: int writePos = 0; };
-class InOut2 : public In2, public Out2 { };                 // virtual inheritance
-
-int main() {
-    cout << "가상 상속 없음: sizeof(InOut1)=" << sizeof(InOut1) << endl;
-    cout << "가상 상속:      sizeof(InOut2)=" << sizeof(InOut2) << endl;
-    return 0;
-}
-```
-
-```text wide-ok
-가상 상속 없음: sizeof(InOut1)=16
-가상 상속:      sizeof(InOut2)=32
-```
-
-가상 상속을 하지 않은 `InOut1`은 `int` 네 개(`In1`의 `mode`, `readPos`, `Out1`의 `mode`, `writePos`)로 16바이트이다. 가상 상속을 한 `InOut2`는 `mode`가 하나뿐이어서 `int`가 세 개로 줄었는데도 32바이트로 더 크다. 공유되는 `BaseIO` 부분의 위치는 객체마다(예를 들어 `In2` 객체 하나만 만들 때와 `InOut2` 안의 `In2` 부분일 때) 달라지므로, 일반적인 구현은 `In2` 부분과 `Out2` 부분에 공유 부분을 찾아가는 데 쓰는 숨은 포인터를 하나씩 넣고, 64비트 환경에서 이 포인터가 8바이트씩을 차지하기 때문이다. 크기와 구현 방법은 컴파일러마다 다르다.
-
-이 숨은 정보 때문에 가상 기본 클래스의 멤버에 접근할 때는 한 단계를 더 거쳐야 하고, 객체도 커진다. 다이아몬드 문제를 해결해야 할 때에만 가상 상속을 쓰고, 공통 기본 클래스가 없는 다중 상속(5.1절의 `Calculator`)에는 쓰지 않는다.
+따라서 다이아몬드 문제를 해결해야 할 때에만 가상 상속을 쓰고, 공통 기본 클래스가 없는 다중 상속(5.1절의 `Calculator`)에는 쓰지 않는다.
 
 ---
 
@@ -1659,12 +1632,12 @@ error: cannot cast 'Hidden' to its private base class 'Base'
 
     </details>
 
-11. **가상 상속의 크기:** 5.4절에서 `InOut2`가 `int` 세 개만 가지는데도 `InOut1`보다 큰 이유를 설명하라. 가상 상속을 쓰기로 정하는 기준은 무엇인가?
+11. **가상 상속의 비용:** 가상 상속을 하면 객체가 커지고 가상 기본 클래스의 멤버에 접근하는 데 한 단계가 더 드는 이유를 5.3절의 `InOut`으로 설명하라. 가상 상속을 쓰기로 정하는 기준은 무엇인가?
 
     <details>
     <summary>정답</summary>
 
-    가상 기본 클래스 `BaseIO` 부분의 위치는 객체에 따라 달라지므로, 일반적인 구현은 `In2` 부분과 `Out2` 부분에 공유 부분을 찾는 데 쓰는 숨은 포인터를 하나씩 넣는다. 64비트 환경에서 이 포인터들이 8바이트씩 차지하므로 `int` 하나를 덜 가진 `InOut2`가 32바이트로 더 커진다. 가상 상속은 공통 기본 클래스가 두 경로로 상속되는 다이아몬드 구조에서 그 클래스를 하나로 합쳐야 할 때만 쓰고, 공통 기본 클래스가 없는 다중 상속에는 쓰지 않는다.
+    가상 기본 클래스 `BaseIO` 부분의 위치는 `In` 객체 하나일 때와 `InOut` 안의 `In` 부분일 때처럼 객체에 따라 달라지므로, 일반적인 구현은 `In` 부분과 `Out` 부분에 공유 부분을 찾는 데 쓰는 숨은 정보를 넣는다. 이 정보만큼 객체가 커지고, `mode`에 접근할 때마다 이 정보를 거쳐 `BaseIO` 부분을 찾아야 한다. 가상 상속은 공통 기본 클래스가 두 경로로 상속되는 다이아몬드 구조에서 그 클래스를 하나로 합쳐야 할 때만 쓰고, 공통 기본 클래스가 없는 다중 상속에는 쓰지 않는다.
 
     </details>
 

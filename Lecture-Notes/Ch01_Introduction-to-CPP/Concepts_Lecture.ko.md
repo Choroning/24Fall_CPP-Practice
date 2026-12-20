@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 1
 
@@ -45,6 +45,7 @@
   - [4.6 컴파일 옵션과 경고](#46-컴파일-옵션과-경고)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
+- [참고 문헌](#참고-문헌)
 
 ---
 
@@ -56,7 +57,7 @@
 
 현대 사회는 **소프트웨어** 위에서 돌아간다. 스마트폰, 자동차, 은행 시스템, 의료 기기에 이르기까지 소프트웨어가 일상의 거의 모든 면을 제어한다. 하드웨어만으로는 아무것도 할 수 없으며, 소프트웨어가 하드웨어에 목적과 기능을 부여한다.
 
-"Software is eating the world"라는 말처럼 eBay, Facebook, Google, Netflix, Apple, Samsung 같은 기업의 경쟁력은 소프트웨어에서 나온다. 자율 주행 자동차, 인공지능(구글의 알파고, IBM 왓슨), 사물 인터넷(IoT)처럼 4차 산업을 이끄는 기술의 핵심에도 소프트웨어가 있다.
+"Software is eating the world"라는 말처럼 eBay, Facebook, Google, Netflix, Apple, Samsung 같은 기업의 경쟁력은 소프트웨어에서 나온다. 자율 주행 자동차, 인공지능(구글의 알파고, 대규모 언어 모델), 사물 인터넷(IoT)처럼 4차 산업을 이끄는 기술의 핵심에도 소프트웨어가 있다.
 
 ```mermaid
 graph TD
@@ -169,7 +170,7 @@ hello_x86: Mach-O 64-bit executable x86_64
 
 ### 2.1 역사
 
-C++은 Bell 연구소의 **Bjarne Stroustrup**이 만들었다. 그는 **1979년**에 Simula의 객체지향 기능에서 영감을 받아 C를 확장하는 작업을 시작했다. 이 언어는 처음에 **C with Classes**라고 불렸으며, **1983년**에 **C++** 로 이름이 변경되었다. `++`는 C의 증가 연산자로, C에서 한 단계 진화한 언어라는 뜻을 담는다.
+C++은 Bell 연구소의 **Bjarne Stroustrup**이 만들었다. 그는 **1979년**에 Simula의 객체지향 기능에서 영감을 받아 C를 확장하는 작업을 시작했다. 이 언어는 처음에 **C with Classes**라고 불렸으며, **1983년**에 **C++** 로 이름이 변경되었다. 그해 8월 AT&T 안에서 처음 쓰였고, 첫 상용 구현은 1985년 10월에 나왔다[1]. `++`는 C의 증가 연산자로, C에서 한 단계 진화한 언어라는 뜻을 담는다.
 
 핵심 아이디어: **C++ = C + 객체 지향 프로그래밍(OOP)**.
 
@@ -180,7 +181,8 @@ Timeline of C++
 1969    B (Ken Thompson): stripped-down BCPL for early UNIX
 1972    C (Dennis Ritchie): B with types; rewrote UNIX
 1979    C with Classes (Bjarne Stroustrup): C + OOP features
-1983    C++: renamed; first public release
+1983    C++: renamed; first used inside AT&T
+1985    C++: first commercial release
 1998    C++98: first ISO standard (ISO/IEC 14882:1998)
 2003    C++03: bug fixes for C++98
 2011    C++11: major modernization (auto, lambda, move semantics,
@@ -191,7 +193,8 @@ Timeline of C++
                comparison (<=>)
 2023    C++23: std::print, deducing this, std::expected,
                std::flat_map, multidimensional subscript operator
-2026    C++26: contracts, constexpr containers, std::execution
+2026    C++26: reflection, contracts, std::execution,
+               hardened standard library
 ──────────────────────────────────────────────────────────────
 ```
 
@@ -199,7 +202,7 @@ Timeline of C++
 
 > **핵심:** C++11은 고전적인 C++와 현대 C++를 나누는 분기점으로 널리 인식된다. `auto`, 스마트 포인터, 람다 식 등의 C++11 기능으로 인해 많은 코딩 관행이 근본적으로 변화했다.
 
-> **참고:** **C++26.** C++26은 2026년 발행을 목표로 하는 표준이다. 핵심 기능 중 하나는 **계약(contracts)** 으로, 함수의 사전 조건과 사후 조건을 언어 차원에서 명시하는 메커니즘이다. `pre`, `post`, `contract_assert`로 조건을 적으며, 기존의 `assert()` 매크로보다 체계적인 검사 수단을 제공한다. 컴파일러의 C++26 지원 범위는 기능마다 다르므로, 사용하기 전에 컴파일러의 지원 현황을 확인해야 한다.
+> **참고:** **C++26.** C++26은 2026년 3월 런던 회의에서 기술 작업을 마쳤다[2]. 그러나 그 뒤의 첫 국제 표준 승인 투표(DIS)는 승인되지 않았다. 투표에서 나온 의견은 주로 **계약(contracts)** 기능에 관한 것이었고, 다섯 나라의 표준 기관은 계약에 대한 우려를 처음 제기하며 그 때문에 C++26에 반대했다. 표준 위원회는 2026년 11월 회의에서 각국의 의견을 다루고 계약을 C++26에 남기기로 다시 확인한 뒤 기술 작업을 다시 마쳤다. 고친 문서는 두 번째 승인 투표와 마지막 편집 작업을 거쳐 가까운 시일 안에 ISO가 발행할 예정이다[3]. 대표 기능은 컴파일 시간에 타입과 멤버 같은 프로그램의 구조를 조회하고 그 결과로 코드를 만드는 **리플렉션(reflection)**, 함수의 사전 조건과 사후 조건을 언어 차원에서 명시하는 계약, 비동기 실행과 병렬 실행을 표현하는 `std::execution`, 정의되지 않은 동작을 줄여 메모리 안전성을 높이는 변화(초기화하지 않은 지역 변수를 읽는 일이 더는 정의되지 않은 동작이 아니고, 강화된 표준 라이브러리가 흔한 연산에 경계 검사를 더한다)이다[2]. 계약은 `pre`, `post`, `contract_assert`로 조건을 적으며, 기존의 `assert()` 매크로보다 체계적인 검사 수단을 제공한다. 컴파일러의 C++26 지원 범위는 기능마다 다르므로, 사용하기 전에 컴파일러의 지원 현황을 확인해야 한다.
 
 ### 2.2 특징
 
@@ -325,7 +328,7 @@ C++ 표준은 1998년에 ISO와 미국 표준 협회(ANSI, American National Sta
 
 표준 C++ 프로그램은 모든 호환 컴파일러(GCC, Clang, MSVC 등)에서 올바르게 컴파일 및 실행된다. 비표준 프로그램은 특정 컴파일러나 플랫폼에서만 컴파일될 수 있다.
 
-예를 들어 표준 규칙대로 작성한 프로그램은 Visual C++, GNU C++, 볼랜드 C++ 같은 모든 표준 컴파일러에서 컴파일되어 운영체제와 컴파일러에 관계없이 같은 실행 결과를 낸다. 반면 `int __cdecl main()`처럼 Visual C++ 전용 키워드를 쓴 프로그램은 Visual C++ 컴파일러에서만 컴파일된다.
+예를 들어 표준 규칙대로 작성한 프로그램은 Visual C++(MSVC), GNU C++(GCC), Clang 같은 모든 표준 컴파일러에서 컴파일되어 운영체제와 컴파일러에 관계없이 같은 실행 결과를 낸다. 반면 `int __cdecl main()`처럼 Visual C++ 전용 키워드를 쓴 프로그램은 Visual C++ 컴파일러에서만 컴파일된다.
 
 ```cpp
 // Standard C++: portable
@@ -926,3 +929,13 @@ warn.cpp:7:18: warning: variable 'y' is uninitialized when used here [-Wuninitia
     실행되지 않는다. `hello`는 arm64 명령어로 된 macOS용 Mach-O 형식의 실행 파일이므로, CPU의 명령어 집합도 운영체제의 실행 파일 형식도 다른 Linux에서는 실행할 수 없다. 소스 파일 `hello.cpp`를 Linux로 옮겨 그곳의 컴파일러로 다시 컴파일해야 한다. 소스가 표준 C++만 썼다면 고치지 않고 컴파일된다.
 
     </details>
+
+---
+
+<br>
+
+## 참고 문헌
+
+1. B. Stroustrup, "Bjarne Stroustrup's FAQ," stroustrup.com, Nov. 29, 2026. https://www.stroustrup.com/bs_faq.html
+2. H. Sutter, "C++26 is done! Trip report: March 2026 ISO C++ standards meeting (London Croydon, UK)," herbsutter.com, Mar. 29, 2026. https://herbsutter.com/2026/03/29/c26-is-done-trip-report-march-2026-iso-c-standards-meeting-london-croydon-uk/
+3. H. Sutter, "C++26 is done (again)! Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)," herbsutter.com, Nov. 21, 2026. https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/

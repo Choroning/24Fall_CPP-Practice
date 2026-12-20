@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -167,7 +167,7 @@
 | W15 | 12/9 | Virtual functions and abstract classes | 15_주차_C++실습_2024 (Week 15: C++ Lab)<br>Last lecture |
 | W16 | 12/16 | Final Exam | Final exam |
 
-`Ch11`-`Ch14` are supplementary units on C++ topics that the course did not cover, so they correspond to no week in the progress tables above.
+`Ch11`-`Ch16` are supplementary units on C++ topics that the course did not cover, so they correspond to no week in the progress tables above.
 
 ---
 
@@ -181,3 +181,5 @@
 | Lecture Slides (Computer Language Ⅱ) | PPT slides for each chapter and their PDF versions (Chapters 1-10) and lab assignment problems for each chapter (Chapters 3-10) provided by the instructor, and recorded lectures for some weeks |
 | Lecture Slides (Computer Language and Training Ⅱ) | Weekly lab decks (weeks 1-7 and 9-15) and Visual Studio Community 2022 installation and usage guides provided by the instructor, and recorded lectures for some weeks |
 | Supplementary-Unit Reference | ISO/IEC JTC 1/SC 22/WG 21, *Working Draft, Standard for Programming Language C++*, Document N4659, Mar. 2017. |
+| Supplementary-Unit Reference | The C++ language and standard library documentation on cppreference.com (<https://en.cppreference.com/>) and the LLVM Project's Clang and libc++ documentation (<https://clang.llvm.org/docs/>, <https://libcxx.llvm.org/>). The Chapter 15 lecture notes mainly follow these, and the individual sources are listed in the references of Chapter 15. |
+| Supplementary-Unit Reference | Kitware's CMake documentation (<https://cmake.org/cmake/help/latest/>) and Google's GoogleTest documentation (<https://google.github.io/googletest/>). The Chapter 16 lecture notes mainly follow these, and the individual sources are listed in the references of Chapter 16. |

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-19
+> **최종 수정일:** 2026-12-20
 
 ## 교재 단원
 
@@ -21,11 +21,13 @@
 
 ## 보충 단원
 
-수업에서 다루지 않은 교재의 11장\~13장과 교재 밖의 모던 C++ 주제를 보충한 단원입니다.
+수업에서 다루지 않은 교재의 11장\~13장과 교재 밖의 모던 C++, 빌드, 테스트 주제를 보충한 단원입니다.
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
-| [11장 C++ 입출력 시스템](Ch11_CPP-IO-System/) | 스트림과 버퍼, 입출력 클래스의 계층, 표준 스트림 객체와 묶음(`tie`), C 표준 입출력과의 동기화, `put()`, `write()`, `flush()`, `get()`, `getline()`, `ignore()`, `peek()`, `gcount()`, `>>`와 줄 단위 입력의 혼용, 스트림 상태 비트와 입력 복구, 포맷 플래그, `width()`, `fill()`, `precision()`, 조작자, 포맷 상태의 보존, 사용자 정의 삽입 연산자와 추출 연산자, 사용자 조작자, 문자열 스트림 | [강의 노트](Ch11_CPP-IO-System/Concepts_Lecture.ko.md), [예제 코드](Ch11_CPP-IO-System/) |
+| [11장 C++ 입출력 시스템](Ch11_CPP-IO-System/) | 스트림과 버퍼, 입출력 클래스의 계층, 표준 스트림 객체와 묶음(`tie`), C 표준 입출력과의 동기화, `put()`, `write()`, `flush()`, `get()`, `getline()`, `ignore()`, `peek()`, `gcount()`, `>>`와 줄 단위 입력의 혼용, 스트림 상태 비트와 입력 복구, 포맷 플래그, `width()`, `fill()`, `precision()`, 조작자, 포맷 상태의 보존, 사용자 정의 삽입 연산자와 추출 연산자, 사용자 조작자, 문자열 스트림, `std::format`의 형식 지정과의 대응 | [강의 노트](Ch11_CPP-IO-System/Concepts_Lecture.ko.md), [예제 코드](Ch11_CPP-IO-System/) |
 | [12장 C++ 파일 입출력](Ch12_CPP-File-IO/) | 텍스트 파일과 바이너리 파일, 텍스트 모드와 바이너리 모드, 파일 스트림 클래스, 파일 열기와 닫기, 작업 디렉터리, 열기 실패의 원인, `<<`와 `>>`를 이용한 텍스트 파일 입출력, 파일 모드와 `fopen` 모드의 대응, `get()`, `put()`, `getline()`을 이용한 텍스트 I/O, 줄 끝 표기가 다른 파일, `read()`와 `write()`를 이용한 바이너리 I/O, 구조체 레코드와 패딩, 스트림 상태 검사와 `eof()` 반복의 오류, 예외로 실패 알리기, 임의 접근(`seekg`, `seekp`, `tellg`, `tellp`), `std::filesystem` | [강의 노트](Ch12_CPP-File-IO/Concepts_Lecture.ko.md), [예제 코드](Ch12_CPP-File-IO/) |
 | [13장 예외 처리와 C 언어와의 링크 지정](Ch13_Exception-Handling-and-C-Linkage/) | 리턴값과 프로그램 종료로 오류를 알리는 방법의 한계, 예외의 실행 흐름과 전파, 예외 객체, 중첩된 `try` 블록, 처리기를 고르는 규칙, 스택 되감기, 다시 던지기, 생성자와 소멸자의 예외, 동적 예외 지정과 `noexcept`, 표준 예외 클래스의 계층, 사용자 정의 예외 클래스, 예외 안전성의 보장 수준, RAII, 복사 후 교환, 오류를 알리는 방법의 선택, 이름 장식, `extern "C"` 링크 지정, C와 C++가 함께 쓰는 헤더, C에서 C++ 함수 호출하기 | [강의 노트](Ch13_Exception-Handling-and-C-Linkage/Concepts_Lecture.ko.md), [예제 코드](Ch13_Exception-Handling-and-C-Linkage/) |
 | [14장 이동 의미론과 모던 C++](Ch14_Move-Semantics-and-Modern-CPP/) | 복사의 비용과 이동, 값 범주와 rvalue 참조, `std::move`, 이동 생성자와 이동 대입 연산자, 이동한 뒤의 객체, 특수 멤버 함수의 묵시적 선언, 5의 법칙과 0의 법칙, `= default`와 `= delete`, 복사 생략, `noexcept` 이동과 `vector`의 재할당, 전달 참조와 참조 축약, `std::forward`, `emplace_back`, `unique_ptr`의 소유권 이전, 사용자 지정 삭제자, `shared_ptr`의 순환 참조와 `weak_ptr`, 함수 객체와 `std::function`, 람다의 캡처 심화, `nullptr`, `enum class`, 중괄호 초기화와 `initializer_list`, `constexpr` | [강의 노트](Ch14_Move-Semantics-and-Modern-CPP/Concepts_Lecture.ko.md), [예제 코드](Ch14_Move-Semantics-and-Modern-CPP/) |
+| [15장 타입 안전성과 메모리 안전성](Ch15_Type-and-Memory-Safety/) | 정의되지 않은 동작과 표준이 정하는 동작의 종류, 정의되지 않은 동작을 전제한 최적화, 특별한 리턴값의 한계, `std::optional`의 접근 방법, `std::expected`와 실패할 수 있는 단계의 연결, 실패를 알리는 방법의 비교, `union`의 위험, `std::variant`와 `std::visit`, 가상 함수와의 비교, `std::string_view`와 `std::span`, 댕글링 뷰, `at()`과 `operator[]`, 표준 라이브러리의 강화 모드, 컴파일러 경고, AddressSanitizer, UndefinedBehaviorSanitizer, 정적 분석, 도구의 선택과 한계 | [강의 노트](Ch15_Type-and-Memory-Safety/Concepts_Lecture.ko.md) |
+| [16장 C++ 프로젝트의 빌드와 테스트](Ch16_Building-and-Testing-CPP-Projects/) | 명령으로 하는 빌드의 한계, 빌드 시스템과 CMake, 타깃, 사용 요구사항과 `PUBLIC`, `PRIVATE`, 소스 트리 밖 빌드, 증분 빌드, 빌드 유형, 컴파일러에 따른 옵션, 프로젝트 옵션과 새니타이저 빌드, FetchContent, `compile_commands.json`, 단위 테스트와 회귀 테스트, CTest, GoogleTest의 단언과 테스트 픽스처, 실패 보고 읽기, 경계값과 오류 경로, 새니타이저를 켠 시험 | [강의 노트](Ch16_Building-and-Testing-CPP-Projects/Concepts_Lecture.ko.md) |

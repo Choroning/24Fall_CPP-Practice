@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 8
 
@@ -1279,36 +1279,9 @@ ioObj (InOut object)
 
 ### 5.4 What Virtual Inheritance Adds to an Object
 
-Virtual inheritance merges the common base class into one, but in exchange the object grows a little. Keeping only the members of the input/output classes of Section 5.3 and comparing the sizes of the two approaches gives the following.
+Virtual inheritance merges the common base class into one, but in exchange the object grows and accessing a member of the virtual base class takes one extra step. Where the shared `BaseIO` part lies inside an object differs from object to object, because the distance to the `BaseIO` part differs between an `In` object created alone and the `In` part inside an `InOut` object. So common implementations put hidden information used to find the shared part into each part of a virtually derived class (the `In` part and the `Out` part), and every access to a member of the virtual base class goes through this information. Because of this hidden information, an object such as the `InOut` of Section 5.3 can be larger than without virtual inheritance even though it has only one `mode`, and the size and the implementation method differ by compiler.
 
-```cpp wide-ok
-#include <iostream>
-using namespace std;
-
-class BaseIO { public: int mode = 0; };
-class In1 : public BaseIO { public: int readPos = 0; };
-class Out1 : public BaseIO { public: int writePos = 0; };
-class InOut1 : public In1, public Out1 { };                 // no virtual inheritance
-
-class In2 : virtual public BaseIO { public: int readPos = 0; };
-class Out2 : virtual public BaseIO { public: int writePos = 0; };
-class InOut2 : public In2, public Out2 { };                 // virtual inheritance
-
-int main() {
-    cout << "no virtual inheritance: sizeof(InOut1)=" << sizeof(InOut1) << endl;
-    cout << "virtual inheritance:    sizeof(InOut2)=" << sizeof(InOut2) << endl;
-    return 0;
-}
-```
-
-```text wide-ok
-no virtual inheritance: sizeof(InOut1)=16
-virtual inheritance:    sizeof(InOut2)=32
-```
-
-`InOut1`, without virtual inheritance, is 16 bytes for four `int`s (`mode` and `readPos` of `In1`, `mode` and `writePos` of `Out1`). `InOut2`, with virtual inheritance, has only one `mode`, so the number of `int`s drops to three, yet it is larger at 32 bytes. The position of the shared `BaseIO` part differs from object to object (for example, between an `In2` object created alone and the `In2` part inside an `InOut2`), so common implementations put a hidden pointer used to find the shared part into the `In2` part and into the `Out2` part, and each of these pointers takes 8 bytes in a 64-bit environment. The size and the implementation method differ by compiler.
-
-Because of this hidden information, accessing a member of a virtual base class takes one extra step, and the object grows. Virtual inheritance is used only when the diamond problem must be solved, not for multiple inheritance without a common base class (the `Calculator` of Section 5.1).
+Virtual inheritance is therefore used only when the diamond problem must be solved, not for multiple inheritance without a common base class (the `Calculator` of Section 5.1).
 
 ---
 
@@ -1659,12 +1632,12 @@ If, in the input/output classes of Section 5.3, only `In` inherits with `virtual
 
     </details>
 
-11. **Size with virtual inheritance:** Explain why `InOut2` in Section 5.4 is larger than `InOut1` even though it has only three `int`s. What is the criterion for deciding to use virtual inheritance?
+11. **Cost of virtual inheritance:** Using the `InOut` of Section 5.3, explain why virtual inheritance makes an object larger and makes access to a member of the virtual base class take one extra step. What is the criterion for deciding to use virtual inheritance?
 
     <details>
     <summary>Answer</summary>
 
-    The position of the `BaseIO` part, the virtual base class, varies from object to object, so common implementations place one hidden pointer used to find the shared part in the `In2` part and in the `Out2` part. In a 64-bit environment these pointers take 8 bytes each, so `InOut2`, with one fewer `int`, grows to 32 bytes. Virtual inheritance is used only when a common base class inherited along two paths in a diamond structure must be merged into one, and not for multiple inheritance without a common base class.
+    The position of the `BaseIO` part, the virtual base class, varies from object to object, as between an `In` object alone and the `In` part inside an `InOut`, so common implementations place hidden information used to find the shared part in the `In` part and in the `Out` part. The object grows by this information, and every access to `mode` must go through it to find the `BaseIO` part. Virtual inheritance is used only when a common base class inherited along two paths in a diamond structure must be merged into one, and not for multiple inheritance without a common base class.
 
     </details>
 

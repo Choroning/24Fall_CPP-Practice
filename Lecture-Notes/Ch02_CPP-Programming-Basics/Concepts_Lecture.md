@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 2
 
@@ -203,7 +203,7 @@ printf("Age: %d, GPA: %.1f\n", age, gpa);
 cout << "Age: " << age << ", GPA: " << gpa << endl;
 ```
 
-> **Note:** **Type safety.** `cout` is type-safe. If you accidentally pass the wrong type, the compiler will either convert it safely or produce a compile error. With `printf`, mismatched format specifiers cause undefined behavior.
+**Type safety.** `cout` is type-safe. If you accidentally pass the wrong type, the compiler will either convert it safely or produce a compile error. With `printf`, mismatched format specifiers cause undefined behavior.
 
 #### Modern Output Alternatives: `std::format` and `std::print`
 
@@ -267,7 +267,7 @@ cout << "Line 3\n";         // same as above (newline in string literal)
 
 **Buffer flushing** means the data in the output buffer is immediately written to the screen. Without flushing, the data may stay in the buffer until it fills up or the program ends. Something like `endl` that acts on a stream to change its behavior is called a **manipulator**.
 
-> **Note:** **Output performance.** For performance-sensitive code (e.g., outputting millions of lines), prefer `'\n'` over `endl`. The repeated buffer flushing caused by `endl` can significantly slow down output.
+**Output performance.** For performance-sensitive code (e.g., outputting millions of lines), prefer `'\n'` over `endl`. The repeated buffer flushing caused by `endl` can significantly slow down output.
 
 ### 2.3 `<<` Operator Details
 
@@ -1163,7 +1163,7 @@ auto it = nums.begin();   // vector<int>::iterator: much shorter with auto
 
 *Table 14. When to use `auto` and when to use an explicit type*
 
-> **Note:** `auto` does not mean the variable is untyped or dynamically typed. The type is determined at **compile time** and is fixed thereafter. C++ remains a statically-typed language.
+`auto` does not mean the variable is untyped or dynamically typed. The type is determined at **compile time** and is fixed thereafter. C++ remains a statically-typed language.
 
 ---
 
@@ -1185,11 +1185,11 @@ flowchart LR
 
 *Figure 6. The preprocessor expanding header files into an expanded source*
 
-Standard header files such as `iostream` are text files without an extension, located in the `include` folder under the folder where the compiler is installed. For example, in Visual Studio 2017 Community they are in `C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.25017\include`.
+Standard header files such as `iostream` are text files without an extension, located in the `include` folder under the folder where the compiler is installed. The exact location differs by compiler and version, and GCC and Clang print the list of folders searched for `#include <...>` headers when you compile with the `-v` option.
 
 ### 7.2 `<iostream>` and `<iostream.h>`
 
-Old pre-standard versions of C++ used `#include <iostream.h>`, and names were declared without the `std` namespace. Standard C++ (C++98 and later) uses `#include <iostream>`, and because the names are in the `std` namespace, they are used with `using namespace std;` or the `std::` prefix. `<iostream.h>` can be used only with old compilers such as Visual Studio 6.0.
+Old pre-standard versions of C++ used `#include <iostream.h>`, and names were declared without the `std` namespace. Standard C++ (C++98 and later) uses `#include <iostream>`, and because the names are in the `std` namespace, they are used with `using namespace std;` or the `std::` prefix. `<iostream.h>` is not a standard header and could be used only with old compilers, and current GCC and Clang report a compile error that the header is not found.
 
 ### 7.3 `#include <header>` and `#include "header"`
 
@@ -1198,7 +1198,7 @@ Old pre-standard versions of C++ used `#include <iostream.h>`, and names were de
 
 ### 7.4 Header Files and Libraries
 
-The `<cstring>` header file does not contain the code of the `strcpy()` function; only the function's prototype is declared there. The function's code is stored in compiled binary form in a library file (for Visual Studio, files such as `libcmt.lib` in the `lib` folder) and goes into the executable at link time.
+The `<cstring>` header file does not contain the code of the `strcpy()` function; only the function's prototype is declared there. The function's code is stored in compiled binary form in a library file and goes into the executable at link time.
 
 Header files are needed because the compiler must check whether the user program's call to `strcpy()` is correct (the number and types of arguments and the return type). Likewise, `cout` and `cin` are objects declared in `<iostream>`, and the actual objects reside in the standard library.
 

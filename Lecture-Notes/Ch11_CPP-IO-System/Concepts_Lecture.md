@@ -2,13 +2,13 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the concepts of streams and buffers, and distinguish the standard stream objects `cin`, `cout`, `cerr`, and `clog`
 > 2. Write character-level I/O with the `ostream` functions `put()`, `write()`, `flush()` and the `istream` functions `get()`, `getline()`, `ignore()`, `peek()`, `gcount()`
 > 3. Interpret the stream state bits and recover a stream that received invalid input
-> 4. Specify output formats with format flags, `width()`, `fill()`, `precision()`, and manipulators
+> 4. Specify output formats with format flags, `width()`, `fill()`, `precision()`, and manipulators, and express the same formats as `std::format` format specifications
 > 5. Write insertion and extraction operators for user-defined classes, and user-defined manipulators
 > 6. Parse and build strings with string streams
 
@@ -43,6 +43,7 @@
   - [5.2 `width()`, `fill()`, `precision()`](#52-width-fill-precision)
   - [5.3 Manipulators](#53-manipulators)
   - [5.4 Preserving the Format State](#54-preserving-the-format-state)
+  - [5.5 Correspondence with `std::format` Format Specifications](#55-correspondence-with-stdformat-format-specifications)
 - [6. Insertion and Extraction Operators](#6-insertion-and-extraction-operators)
   - [6.1 Structure of the Standard Insertion Operators](#61-structure-of-the-standard-insertion-operators)
   - [6.2 User-Defined Insertion Operators](#62-user-defined-insertion-operators)
@@ -599,6 +600,8 @@ This condition puts the order "attempt a read, and run the body if the attempt s
 
 ## 5. Formatted I/O
 
+A stream remembers the output format as its own state. This section covers the format flags that make up that state (Section 5.1), the field width, fill character, and precision (Section 5.2), the manipulators that change the state (Section 5.3), and preserving a changed state (Section 5.4), and it maps the same formats to those specified with C++20's `std::format` (Section 5.5).
+
 ### 5.1 Format Flags
 
 A stream remembers formats, such as the base in which to output integers and the notation in which to output floating-point numbers, as format flags of `ios_base`.
@@ -777,6 +780,48 @@ cout << 2.5 << ' ' << 10 << endl;            // "2.5 10"
 Because of `showpoint` and precision 5, 2.5 is output as `2.5000` with five significant digits, and because of `showpos`, the integer 10 is output as `+10`. After the state is restored, the default format returns. If the fill character was also changed, it is saved together through the return value of `fill()`. A class that saves the state in its constructor and restores it in its destructor restores the format even when the function is left in the middle by `return` or an exception. This technique is the same idea as RAII in Chapter 13.
 
 C++20's `std::format` does not remember the format as stream state but specifies it with a format string on every call, so this problem does not arise ([Chapter 2, Section 2](../Ch02_CPP-Programming-Basics/Concepts_Lecture.md#2-console-output)). The formatting features of streams are still used in pre-C++20 code and in user-defined `<<` operators.
+
+### 5.5 Correspondence with `std::format` Format Specifications
+
+The format settings of Sections 5.1-5.3 can be expressed as a **format specification**, written after the colon inside `{}` in C++20's `std::format` and C++23's `std::print` and `std::println` (the note in Section 5.3). A format specification is written in the order fill and alignment, sign, `#`, `0`, field width, `.` and precision, and presentation type, and unneeded items are omitted [5]. The following program expresses the settings used in the examples of Sections 5.1-5.4 as format specifications and prints with `std::println`.
+
+```cpp
+#include <print>
+
+int main() {
+    double pi = 3.14159265358979, big = 1234567.0;
+    std::println("{:x} {:#X} {:#o}", 255, 255, 255);
+    std::println("{:+} {} {:d}", 10, true, true);
+    std::println("{:.3} {:.3} {:.3f} {:.3e}", pi, big, pi, big);
+    std::println("[{:8}] [{:.<8}] [{:^7}] [{:06}]",
+                 42, "Kim", "Lee", -42);
+    std::println("{:+#.5g} {:+}", 2.5, 10);
+    std::println("{} {} {}", pi, big, 0.1);
+    std::println("{:#x} {:*>6} {}", 255, 42, 255);
+}
+```
+
+```text
+ff 0XFF 0377
++10 true 1
+3.14 1.23e+06 3.142 1.235e+06
+[      42] [Kim.....] [  Lee  ] [-00042]
++2.5000 +10
+3.14159265358979 1234567 0.1
+0xff ****42 255
+```
+
+The stream settings that correspond to each line are as follows.
+
+- **Base:** The presentation types `x`, `X`, and `o` correspond to `hex` and `oct`, and `#` adds the prefix like `showbase`. `X` writes digits and the prefix in uppercase like `uppercase`, so `{:#X}` is `0XFF`.
+- **Sign and `bool`:** `+` corresponds to `showpos`. A `bool` is written as the words `true` and `false` by default, the same as with `boolalpha` set, and `{:d}` writes it as an integer [5].
+- **Floating-point notation:** A precision without a presentation type is the number of significant digits in general notation, so `{:.3}` is the same as `setprecision(3)`. `f` and `e`, like `fixed` and `scientific`, use the precision as the number of digits after the decimal point, and the results are the same as in Table 17.
+- **Width, fill, and alignment:** A number is the field width, and the fill character and the alignment symbol `<`, `>`, or `^` are written before it. A fill character can be written only together with an alignment symbol, and when the alignment is omitted, numbers go to the right and strings to the left. Center alignment `^` is a feature that streams lack. `0` fills with zeros after the sign or prefix, so it is the same as `internal` with the fill character `'0'` [5].
+- **Decimal point and trailing zeros:** In general notation, `#` keeps the trailing zeros like `showpoint`, so `{:+#.5g}` gives the `+2.5000` of Section 5.4 [5].
+- **Floating-point values without a precision:** A stream writes `3.14159` and `1.23457e+06` in general notation with precision 6, but `std::format` uses the shortest form that reads back as the same value, so it writes `3.14159265358979` and `1234567` [6]. When the two must produce the same output, write the precision.
+- **No state left behind:** The `{:#x}` of the last line applies only to its argument, so the third `{}` is `255` again. Later output is never changed, as it is by `cout << showbase << hex` (Section 5.4).
+
+`std::format` checks the format string at compile time. A format specification that does not fit the argument's type, for example `{:d}` for a string argument, causes a compile error instead of strange output at run time. When the format string must be built at run time, use `std::vformat` [2].
 
 ---
 
@@ -1039,6 +1084,7 @@ in >> name >> score;                         // Lee 100
 | Calling `ignore()` on a stream in a failure state discards the invalid characters. | **F.** In a failure state input operations do nothing, so `clear()` is called first (Section 4.3). |
 | Because `cin.tie()` is `&cout`, a prompt without a newline appears on the screen before input. | **T.** The tied `cout` is flushed just before `cin` reads (Section 1.4). |
 | After `fixed` is set, the precision is the number of significant digits. | **F.** In `fixed` and `scientific` it is the number of digits after the decimal point; in general notation it is the number of significant digits (Section 5.2). |
+| `std::format("{:.3}", 1234567.0)` produces `1234567.000`, like `fixed` with precision 3. | **F.** A precision without a presentation type is the number of significant digits in general notation, so the result is `1.23e+06`. `1234567.000` is the result of `{:.3f}` (Section 5.5). |
 
 ---
 
@@ -1063,6 +1109,7 @@ in >> name >> score;                         // Lee 100
 | `width()`, `setw()` | The minimum number of positions, applied only to the next output; a longer value is not cut. |
 | Precision | The number of significant digits in general notation and of digits after the decimal point in `fixed` and `scientific`; the default is 6. |
 | Manipulators | Functions or objects that change the format or the state inside `<<` and `>>`; the effects of format-changing manipulators, except `setw`, stay until changed again. |
+| `std::format` format specification | Fill and alignment, sign, `#`, `0`, width, precision, and presentation type written after the colon inside `{}` set the format of that argument only, and a floating-point value without a precision is written in the shortest form that reads back as the same value. |
 | User-defined `>>` | Reads into local variables first and changes the object only after success, and reports a wrong format with `setstate(failbit)`. |
 | User-defined manipulators | Without parameters, a function that takes and returns a stream reference; with parameters, an object holding the arguments and its `<<`. |
 | String streams | Streams connected to a `string`, used to parse lines and build strings; reuse requires calling both `clear()` and `str()`. |
@@ -1173,6 +1220,15 @@ in >> name >> score;                         // Lee 100
 
    </details>
 
+9. **Moving to `std::format`:** Write `cout << showbase << hex << 255;` and `cout << setfill('*') << setw(6) << 42;` each as one `std::format` call, and write the output and the difference between the two approaches.
+
+   <details>
+   <summary>Answer</summary>
+
+   `std::format("{:#x}", 255)` gives `0xff`, and `std::format("{:*>6}", 42)` gives `****42`. A fill character must be written with an alignment symbol, so `>` follows `*`. The stream's `showbase`, `hex`, and fill character `'*'` also apply to later output until changed again, but a format specification applies only to its argument and does not change later output (Sections 5.4 and 5.5).
+
+   </details>
+
 ---
 
 <br>
@@ -1184,3 +1240,4 @@ in >> name >> score;                         // Lee 100
 3. cppreference.com, "std::print." https://en.cppreference.com/w/cpp/io/print.html
 4. cppreference.com, "std::println." https://en.cppreference.com/w/cpp/io/println.html
 5. cppreference.com, "Standard format specification (since C++20)." https://en.cppreference.com/w/cpp/utility/format/spec.html
+6. cppreference.com, "std::to_chars." https://en.cppreference.com/w/cpp/utility/to_chars.html

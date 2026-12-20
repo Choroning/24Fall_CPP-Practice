@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -167,7 +167,7 @@
 | 15주차 | 12/9 | 가상함수와 추상클래스 | 15_주차_C++실습_2024<br>강의 종강 |
 | 16주차 | 12/16 | 기말고사 | 기말고사 |
 
-`Ch11`\~`Ch14`는 수업에서 다루지 않은 C++의 주제를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+`Ch11`\~`Ch16`은 수업에서 다루지 않은 C++의 주제를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
 
 ---
 
@@ -181,3 +181,5 @@
 | 강의자료 (컴퓨터언어Ⅱ) | 교수자가 제공한 장별 PPT 슬라이드와 그 PDF본(1\~10장), 장별 실습 과제 문제(3\~10장), 일부 주차의 녹화 강의 |
 | 강의자료 (컴퓨터언어실습Ⅱ) | 교수자가 제공한 주차별 실습 강의자료(1\~7주차, 9\~15주차)와 Visual Studio Community 2022 설치와 사용 안내 자료, 일부 주차의 녹화 강의 |
 | 보충 단원 참고 자료 | ISO/IEC JTC 1/SC 22/WG 21, *Working Draft, Standard for Programming Language C++*, Document N4659, Mar. 2017. |
+| 보충 단원 참고 자료 | cppreference.com의 C++ 언어와 표준 라이브러리 문서(<https://en.cppreference.com/>)와 LLVM 프로젝트의 Clang, libc++ 문서(<https://clang.llvm.org/docs/>, <https://libcxx.llvm.org/>)입니다. 15장 강의 노트가 주로 따랐고, 개별 출처는 15장의 참고 문헌에 적었습니다. |
+| 보충 단원 참고 자료 | Kitware의 CMake 문서(<https://cmake.org/cmake/help/latest/>)와 Google의 GoogleTest 문서(<https://google.github.io/googletest/>)입니다. 16장 강의 노트가 주로 따랐고, 개별 출처는 16장의 참고 문헌에 적었습니다. |

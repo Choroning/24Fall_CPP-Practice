@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 1
 
@@ -45,6 +45,7 @@
   - [4.6 Compile Options and Warnings](#46-compile-options-and-warnings)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
+- [References](#references)
 
 ---
 
@@ -56,7 +57,7 @@
 
 Modern society runs on **software**. From smartphones and automobiles to banking systems and medical devices, software controls virtually every aspect of daily life. Hardware alone is inert; it is software that gives hardware purpose and functionality.
 
-As the saying "Software is eating the world" suggests, the competitiveness of companies such as eBay, Facebook, Google, Netflix, Apple, and Samsung comes from software. Software is also at the core of the technologies driving the Fourth Industrial Revolution, such as self-driving cars, artificial intelligence (Google's AlphaGo, IBM Watson), and the Internet of Things (IoT).
+As the saying "Software is eating the world" suggests, the competitiveness of companies such as eBay, Facebook, Google, Netflix, Apple, and Samsung comes from software. Software is also at the core of the technologies driving the Fourth Industrial Revolution, such as self-driving cars, artificial intelligence (Google's AlphaGo, large language models), and the Internet of Things (IoT).
 
 ```mermaid
 graph TD
@@ -169,7 +170,7 @@ On the other hand, the program must be recompiled every time the source changes,
 
 ### 2.1 History
 
-C++ was created by **Bjarne Stroustrup** at Bell Labs. He began work in **1979**, extending C with object-oriented features inspired by Simula. The language was initially called **C with Classes** and was renamed **C++** in **1983**. The `++` is C's increment operator, meaning a language one step beyond C.
+C++ was created by **Bjarne Stroustrup** at Bell Labs. He began work in **1979**, extending C with object-oriented features inspired by Simula. The language was initially called **C with Classes** and was renamed **C++** in **1983**. It was first used inside AT&T in August of that year, and the first commercial implementation was released in October 1985 [1]. The `++` is C's increment operator, meaning a language one step beyond C.
 
 The core idea: **C++ = C + Object-Oriented Programming (OOP)**.
 
@@ -180,7 +181,8 @@ Timeline of C++
 1969    B (Ken Thompson): stripped-down BCPL for early UNIX
 1972    C (Dennis Ritchie): B with types; rewrote UNIX
 1979    C with Classes (Bjarne Stroustrup): C + OOP features
-1983    C++: renamed; first public release
+1983    C++: renamed; first used inside AT&T
+1985    C++: first commercial release
 1998    C++98: first ISO standard (ISO/IEC 14882:1998)
 2003    C++03: bug fixes for C++98
 2011    C++11: major modernization (auto, lambda, move semantics,
@@ -191,7 +193,8 @@ Timeline of C++
                comparison (<=>)
 2023    C++23: std::print, deducing this, std::expected,
                std::flat_map, multidimensional subscript operator
-2026    C++26: contracts, constexpr containers, std::execution
+2026    C++26: reflection, contracts, std::execution,
+               hardened standard library
 ──────────────────────────────────────────────────────────────
 ```
 
@@ -199,7 +202,7 @@ Timeline of C++
 
 > **Key Point:** C++11 is widely considered the dividing line between classical C++ and modern C++. Many coding practices changed fundamentally with C++11 features like `auto`, smart pointers, and lambda expressions.
 
-> **Note:** **C++26.** C++26 is the standard targeted for publication in 2026. One of its headline features is **contracts**, a language-level mechanism for specifying function preconditions and postconditions. Conditions are written with `pre`, `post`, and `contract_assert`, which provide a more systematic checking facility than the old `assert()` macro. Compiler support for C++26 varies by feature, so check your compiler's support status before using it.
+> **Note:** **C++26.** C++26 completed its technical work at the March 2026 meeting in London [2]. However, the first international approval ballot (DIS) that followed was not approved. The ballot comments were mostly about the **contracts** feature, and the standards bodies of five countries raised concerns about contracts for the first time and voted against C++26 because of them. At the November 2026 meeting, the standards committee addressed the national comments, reaffirmed that it wants to keep contracts in C++26, and completed the technical work a second time. The revised document is expected to go through a second approval ballot and final editorial work and then be published by ISO in the near future [3]. Its headline features are **reflection**, which queries the structure of a program such as types and members at compile time and generates code from the result; contracts, which specify function preconditions and postconditions at the language level; `std::execution`, which expresses asynchronous and parallel execution; and less undefined behavior for more memory safety (reading an uninitialized local variable is no longer undefined behavior, and a hardened standard library adds bounds checks to common operations) [2]. Contracts are written with `pre`, `post`, and `contract_assert`, which provide a more systematic checking facility than the old `assert()` macro. Compiler support for C++26 varies by feature, so check your compiler's support status before using it.
 
 ### 2.2 Features
 
@@ -325,7 +328,7 @@ The C++ standard was first established in 1998 by ISO and the American National 
 
 A standard C++ program compiles and runs correctly on any compliant compiler (GCC, Clang, MSVC, etc.). A non-standard program may compile only on a specific compiler or platform.
 
-For example, a program written by the standard rules compiles on every standard compiler, such as Visual C++, GNU C++, and Borland C++, and produces the same result regardless of the operating system or compiler. In contrast, a program that uses a Visual C++-specific keyword, as in `int __cdecl main()`, compiles only with the Visual C++ compiler.
+For example, a program written by the standard rules compiles on every standard compiler, such as Visual C++ (MSVC), GNU C++ (GCC), and Clang, and produces the same result regardless of the operating system or compiler. In contrast, a program that uses a Visual C++-specific keyword, as in `int __cdecl main()`, compiles only with the Visual C++ compiler.
 
 ```cpp
 // Standard C++: portable
@@ -926,3 +929,13 @@ Compiling the same file without warning options still makes Apple clang 21 give 
     It does not run. `hello` is a macOS executable in the Mach-O format made of arm64 instructions, so it cannot run on Linux, where both the CPU instruction set and the executable format of the operating system differ. The source file `hello.cpp` must be moved to Linux and recompiled with the compiler there. If the source uses only standard C++, it compiles without changes.
 
     </details>
+
+---
+
+<br>
+
+## References
+
+1. B. Stroustrup, "Bjarne Stroustrup's FAQ," stroustrup.com, Nov. 29, 2026. https://www.stroustrup.com/bs_faq.html
+2. H. Sutter, "C++26 is done! Trip report: March 2026 ISO C++ standards meeting (London Croydon, UK)," herbsutter.com, Mar. 29, 2026. https://herbsutter.com/2026/03/29/c26-is-done-trip-report-march-2026-iso-c-standards-meeting-london-croydon-uk/
+3. H. Sutter, "C++26 is done (again)! Trip report: November 2026 ISO C++ standards meeting (Búzios, Brazil)," herbsutter.com, Nov. 21, 2026. https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/

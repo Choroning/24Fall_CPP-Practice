@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 >
 > 명품 C++ Programming, 황기태, Ch 10
 
@@ -282,7 +282,7 @@ reverseArray(data, 4);      // {1000, 100, 10, 1}
 
 Templates let you reuse function and class code, which raises the productivity and usefulness of software. On the other hand, they have the following disadvantages.
 
-- Some compilers may not support templates or may support them only partly, so template code is weak in portability. Modern standard-conforming compilers support templates, but older compilers can cause problems.
+- On compilers that do not support templates or support them only partly, template code is weak in portability. This problem came from old compilers that supported templates only partly, and it rarely arises with current standard-conforming compilers. The disadvantages met more often today are that separate code is generated for each instantiated type (Section 1.3), which makes the executable larger, and that template definitions are placed in headers (Section 10.1), so they are recompiled in every source file that includes the header, which lengthens compile time.
 - Compile error messages for template code are long and hard to read, which makes debugging difficult. C++20 Concepts (Section 8.6) were introduced to reduce this problem.
 
 This programming technique, which makes use of generic functions and generic classes, is the generic programming of Section 1.1. C++ provides the STL (Section 3) for it, and many other languages such as Java and C# also support generics.
@@ -446,7 +446,7 @@ Stack<double> s2;      // T is double
 Stack<string> s3;      // T is string
 ```
 
-> **Note:** Up to C++14, you still need the angle brackets when using the default, as in `Stack<>`. Since C++17, class template argument deduction (CTAD) lets you write just `Stack s1;`, and `T` becomes the default `int`.
+Up to C++14, you still need the angle brackets when using the default, as in `Stack<>`. Since C++17, class template argument deduction (CTAD) lets you write just `Stack s1;`, and `T` becomes the default `int`.
 
 > **Caution:** If one output statement calls `pop()` twice, as in `cout << s.pop() << ' ' << s.pop();`, the two calls may run in a different order from the output order. Up to C++14, the order in which the operands of `<<` are evaluated is unspecified, so for a stack into which `"c++"` and then `"java"` were pushed, a compiler that runs the right `pop()` first prints `c++ java`. This behavior is sometimes explained as cout pushing the data onto a stack and popping it, but the actual cause is the evaluation order of the operands. Since C++17, the left operand of `<<` is evaluated first, so the statement prints `java c++`. If the order matters, put the `pop()` calls in separate statements.
 
@@ -1181,7 +1181,7 @@ sort(v.begin(), v.end(), [](int a, int b) {
 sort(v.begin(), v.begin() + 3);   // sort only first 3 elements
 ```
 
-> **Note:** The standard guarantees that `sort` makes O(n log n) comparisons, and most implementations use IntroSort (a hybrid of quicksort, heapsort, and insertion sort). `sort` does not preserve the original order of elements with equal values (it is not stable), so use `stable_sort` when that order must be kept.
+The standard guarantees that `sort` makes O(n log n) comparisons, and most implementations use IntroSort (a hybrid of quicksort, heapsort, and insertion sort). `sort` does not preserve the original order of elements with equal values (it is not stable), so use `stable_sort` when that order must be kept.
 
 ### 7.2 Searching
 
@@ -1346,7 +1346,7 @@ for (map<string, vector<int>>::iterator it = data.begin(); it != data.end(); it+
 for (auto it = data.begin(); it != data.end(); it++) { }
 ```
 
-> **Note:** **Guideline.** Use `auto` when the type is obvious from context or overly verbose. Avoid it when the type is not clear; for example, `auto result = computeSomething();` alone does not tell you the type of `result`.
+**Guideline.** Use `auto` when the type is obvious from context or overly verbose. Avoid it when the type is not clear; for example, `auto result = computeSomething();` alone does not tell you the type of `result`.
 
 Before C++11, `auto` was a storage class specifier meaning that a local variable is allocated automatically on the stack, and it was rarely written because omitting it meant the same thing. Since C++11, it means that the type should be deduced from the initializer in the variable declaration. Function return types and pointer types are deduced in the same way.
 
@@ -1600,7 +1600,7 @@ std::print("x = {}, y = {}\n", 3, 4);         // x = 3, y = 4
 std::println("No need for \\n with println");  // adds newline automatically
 ```
 
-The standard libraries of recent GCC, Clang, and MSVC support `std::print`, but many coding test judges do not yet support C++23 features.
+The standard libraries of recent GCC, Clang, and MSVC support `std::print`. Coding test judges differ in their compilers and standard versions, so check the judge's compiler and `-std` setting before using C++23 features.
 
 ---
 
@@ -2060,7 +2060,7 @@ for (const auto& x : names) {
 | Template instantiation | The compiler generates a concrete function for each type used in a call, and `T` is either deduced from the arguments or given explicitly as in `myMax<double>`. |
 | Multiple parameters | With several type parameters, as in `template <typename T1, typename T2>`, a template can handle different types together. |
 | Overloading templates with ordinary functions | When an ordinary function and a template instantiation match the arguments equally well, the ordinary function wins, and among templates the more specialized one is chosen. |
-| Advantages and disadvantages of templates | Templates raise productivity through code reuse, but differences in compiler support and hard-to-read error messages are their drawbacks. |
+| Advantages and disadvantages of templates | Templates raise productivity through code reuse, but differences in compiler support (rare with current compilers) and hard-to-read error messages are their drawbacks, and so are the separate code generated for each type and long compile times. |
 | Class template syntax | A class template is declared as `template <typename T> class Name { };`, and member definitions outside the class use `Name<T>::`. |
 | Class instantiation | Writing `Name<int> obj;` generates a separate class for each type, and pointer types and class types can also be used. |
 | Operator overloading in templates | Operators used by a template function (e.g., `operator>`) must be defined by custom types themselves. |
