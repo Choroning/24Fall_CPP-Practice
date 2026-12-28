@@ -1,4 +1,4 @@
-# 3장 실습 — 객체 지향 개념과 클래스 설계
+# 3장 실습 — 객체지향 개념과 클래스 설계
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 

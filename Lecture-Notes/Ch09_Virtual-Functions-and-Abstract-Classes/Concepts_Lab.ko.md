@@ -1,4 +1,4 @@
-# 9장 실습 — 가상 함수와 추상 클래스의 활용
+# 9장 실습 — 가상함수와 추상 클래스의 활용
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
