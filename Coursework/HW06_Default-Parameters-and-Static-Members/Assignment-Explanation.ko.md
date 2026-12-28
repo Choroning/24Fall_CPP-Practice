@@ -2,14 +2,14 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
 > **학습 목표:**
 > 1. 중복한 여러 생성자를 디폴트 매개변수를 갖는 생성자 하나로 바꾸고, 디폴트 값을 선언에만 쓰는 규칙을 설명할 수 있다
-> 2. static 멤버 변수를 클래스 밖에서 정의하고, 생성자와 소멸자에서 값을 바꾸어 현재 객체 수를 관리할 수 있다
-> 3. 객체 없이 `클래스명::`으로 호출하는 static 멤버 함수로 이루어진 클래스를 작성할 수 있다
+> 2. static 멤버변수를 클래스 밖에서 정의하고, 생성자와 소멸자에서 값을 바꾸어 현재 객체 수를 관리할 수 있다
+> 3. 객체 없이 `클래스명::`으로 호출하는 static 멤버함수로 이루어진 클래스를 작성할 수 있다
 > 4. 동적 객체 배열의 생성과 `delete []`에 따라 생성자와 소멸자가 몇 번, 어떤 순서로 호출되는지 추적할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
@@ -90,11 +90,11 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 2.2 설계와 해결 방법
 
-입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Person` 클래스는 회원을 표현하며 `private` 멤버로 `id`, `weight`, `name`을 둔다. 생성자는 매개변수 `id`, `name`, `weight`를 이 순서로 받으며, 각각 디폴트 값 1, `"Grace"`, 20.5를 갖는다. 받은 값은 `this` 포인터로 멤버 변수에 대입한다. `show()`는 `id`, `weight`, `name`을 공백으로 구분하여 순서대로 출력한다.
+입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Person` 클래스는 회원을 표현하며 `private` 멤버로 `id`, `weight`, `name`을 둔다. 생성자는 매개변수 `id`, `name`, `weight`를 이 순서로 받으며, 각각 디폴트 값 1, `"Grace"`, 20.5를 갖는다. 받은 값은 `this` 포인터로 멤버변수에 대입한다. `show()`는 `id`, `weight`, `name`을 공백으로 구분하여 순서대로 출력한다.
 
 `main()`은 서로 다른 개수의 인자로 세 `Person` 객체를 만든다. `grace`는 인자 없이 만들어져 세 디폴트 값을 모두 쓰고, `ashley`는 `id`와 `name`만 넘겨 `weight`에 디폴트 값을 쓰며, `helen`은 세 값을 모두 넘긴다. 넘긴 인자는 왼쪽 매개변수부터 채워지고, 남은 매개변수에 디폴트 값이 들어가므로 세 호출은 `Person(1, "Grace", 20.5)`, `Person(2, "Ashley", 20.5)`, `Person(3, "Helen", 32.5)`와 같다([6장 2.1절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#21-문법)). 이어서 각 객체의 `show()`로 정보를 출력한다.
 
-매개변수의 순서는 멤버 변수의 선언 순서(`id`, `weight`, `name`)가 아니라 `main()`의 호출에 맞춘 `id`, `name`, `weight`이다. 인자는 왼쪽부터 채워지므로, `ashley(2, "Ashley")`처럼 무게만 생략하려면 `weight`가 맨 오른쪽에 있어야 한다.
+매개변수의 순서는 멤버변수의 선언 순서(`id`, `weight`, `name`)가 아니라 `main()`의 호출에 맞춘 `id`, `name`, `weight`이다. 인자는 왼쪽부터 채워지므로, `ashley(2, "Ashley")`처럼 무게만 생략하려면 `weight`가 맨 오른쪽에 있어야 한다.
 
 다음 두 가지는 디폴트 매개변수의 규칙에 따른 이 설계의 성질이다.
 
@@ -121,7 +121,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 3.1 요구사항
 
-`Person` 클래스에 현재 회원 수를 저장하는 `private` static 멤버 변수 `numPerson`을 추가하고, 생성자에서 늘리고 소멸자에서 줄인다. 수정된 `main()`은 객체 두 개를 만들고, 원소가 두 개인 동적 배열을 만들었다가 해제하면서 회원 수를 출력한다. 추가하거나 수정할 멤버는 다음과 같다.
+`Person` 클래스에 현재 회원 수를 저장하는 `private` static 멤버변수 `numPerson`을 추가하고, 생성자에서 늘리고 소멸자에서 줄인다. 수정된 `main()`은 객체 두 개를 만들고, 원소가 두 개인 동적 배열을 만들었다가 해제하면서 회원 수를 출력한다. 추가하거나 수정할 멤버는 다음과 같다.
 
 | 멤버 | 하는 일 |
 |:-----|:-----|
@@ -137,7 +137,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. 생성자는 [실습 2-1]처럼 세 가지로 중복하였다. 매개변수가 없는 생성자는 1, 20.5, `"Grace"`로 초기화하고, 두 번째 생성자는 `id`와 `name`을 받아 `weight`에 20.5를 쓰며, 세 번째 생성자는 세 값을 모두 받아 초기화한다. 세 생성자 모두 객체가 생성될 때마다 `numPerson`을 1 늘리고, 소멸자는 객체가 소멸될 때 1 줄인다.
 
-`show()`는 객체의 세 멤버 변수와 현재 객체 수를 출력하고, static 멤버 함수 `nPerson()`은 현재 객체 수만 출력한다. 클래스 안의 `static int numPerson;`은 선언일 뿐이며, 49행의 `int Person::numPerson = 0;`이 클래스 밖에서 변수를 정의하고 0으로 초기화한다. 이 줄을 지우면 컴파일은 되지만 링크 단계에서 `Person::numPerson`을 찾지 못한다는 오류가 난다([6장 3.1절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#31-static-멤버-변수)).
+`show()`는 객체의 세 멤버변수와 현재 객체 수를 출력하고, static 멤버함수 `nPerson()`은 현재 객체 수만 출력한다. 클래스 안의 `static int numPerson;`은 선언일 뿐이며, 49행의 `int Person::numPerson = 0;`이 클래스 밖에서 변수를 정의하고 0으로 초기화한다. 이 줄을 지우면 컴파일은 되지만 링크 단계에서 `Person::numPerson`을 찾지 못한다는 오류가 난다([6장 3.1절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#31-static-멤버변수)).
 
 `main()`은 기본 생성자로 `grace`를, 세 번째 생성자로 `helen`을 만든다. 이어서 `new Person[2] { {43, "Tera"}, {98, "Hera"} }`로 두 `Person` 객체의 동적 배열을 만든다. 중괄호 안의 `{43, "Tera"}`와 `{98, "Hera"}`가 각 원소의 생성자 인자가 되어 두 번째 생성자가 두 번 호출된다. 동적 배열의 원소를 이렇게 초기화하는 문법은 C++11에서 도입되었으며, `-std=c++98`로 컴파일하면 이 줄에서 오류가 난다([4장 3.3절](../../Lecture-Notes/Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.ko.md#33-동적-객체-배열)). 각 원소의 정보를 `show()`로 출력하고 `nPerson()`으로 현재 객체 수를 확인한 뒤, 배열을 해제하고 다시 객체 수를 확인한다. 프로그램이 끝나면 남은 객체의 소멸자가 호출된다.
 
@@ -145,7 +145,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 - **공유되는 하나의 변수:** `numPerson`은 객체마다 따로 있지 않고 클래스에 하나만 있으므로, 어느 객체의 `show()`로 출력해도 같은 값이 나온다.
 - **Tera의 출력이 4인 이유:** `new Person[2] {...}`는 두 원소를 모두 생성한 뒤에 주소를 리턴하므로, `p[0].show()`가 실행될 때는 이미 4명이다.
-- **클래스 이름으로 호출:** `nPerson()`은 static 멤버 함수이므로 `this`가 없고, 객체 없이 `Person::nPerson()`으로 호출한다. static 멤버 함수는 static 멤버 변수인 `numPerson`에만 접근하므로 문제가 없다([6장 3.3절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#33-static-멤버-함수)).
+- **클래스 이름으로 호출:** `nPerson()`은 static 멤버함수이므로 `this`가 없고, 객체 없이 `Person::nPerson()`으로 호출한다. static 멤버함수는 static 멤버변수인 `numPerson`에만 접근하므로 문제가 없다([6장 3.3절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#33-static-멤버함수)).
 
 코드를 더 견고하게 만들려면 다음 두 가지를 고려할 수 있다.
 
@@ -173,16 +173,16 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 ### 4.1 요구사항
 
-static 멤버 함수만 가진 `Random` 클래스를 완성하고, 1에서 100 사이의 랜덤 정수 10개, 랜덤 알파벳 10개, 랜덤 실수 10개를 출력하는 `main()`을 완성한다. 실수는 5개씩 두 줄로 출력한다.
+static 멤버함수만 가진 `Random` 클래스를 완성하고, 1에서 100 사이의 랜덤 정수 10개, 랜덤 알파벳 10개, 랜덤 실수 10개를 출력하는 `main()`을 완성한다. 실수는 5개씩 두 줄로 출력한다.
 
-| 멤버 함수 | 하는 일 |
+| 멤버함수 | 하는 일 |
 |:-----|:-----|
 | `seed()` | 현재 시각으로 난수의 시드를 정한다 (몸체가 주어짐) |
 | `nextInt(min, max)` | `min` 이상 `max` 이하의 랜덤 정수를 리턴한다. 디폴트 값은 0과 32767이다 |
 | `nextAlphabet()` | 대문자 또는 소문자인 랜덤 알파벳 한 글자를 리턴한다 |
 | `nextDouble()` | 0 이상 1 미만의 랜덤 실수를 리턴한다 |
 
-*표 3. Q3의 Random 클래스가 가지는 static 멤버 함수*
+*표 3. Q3의 Random 클래스가 가지는 static 멤버함수*
 
 ### 4.2 설계와 해결 방법
 
@@ -192,9 +192,9 @@ static 멤버 함수만 가진 `Random` 클래스를 완성하고, 1에서 100 �
 - **`nextAlphabet()`:** `rand() % 2`의 결과가 1이면 `'a' + rand() % 26`으로 소문자를, 0이면 `'A' + rand() % 26`으로 대문자를 만든다. 두 식의 값은 `int`이지만 리턴 타입 `char`로 변환되므로 `cout`은 숫자가 아니라 문자를 출력한다.
 - **`nextDouble()`:** `rand()`를 `(double)`로 변환한 뒤 `RAND_MAX`로 나누어 0과 1 사이의 실수를 만든다. 나누기 전에 변환하므로 정수 나눗셈이 아니라 실수 나눗셈이 된다.
 
-`main()`은 먼저 `Random::seed()`를 한 번 호출하여 난수를 초기화한다. 이어서 세 부분에서 각각 `Random::nextInt(1, 100)`으로 1에서 100까지의 정수 10개, `Random::nextAlphabet()`으로 알파벳 10개, `Random::nextDouble()`로 실수 10개를 만들어 출력하며, 실수는 5개씩 두 줄로 나누어 출력한다. 모든 멤버 함수가 static이므로 `Random` 객체를 만들지 않고 클래스 이름으로 호출한다.
+`main()`은 먼저 `Random::seed()`를 한 번 호출하여 난수를 초기화한다. 이어서 세 부분에서 각각 `Random::nextInt(1, 100)`으로 1에서 100까지의 정수 10개, `Random::nextAlphabet()`으로 알파벳 10개, `Random::nextDouble()`로 실수 10개를 만들어 출력하며, 실수는 5개씩 두 줄로 나누어 출력한다. 모든 멤버함수가 static이므로 `Random` 객체를 만들지 않고 클래스 이름으로 호출한다.
 
-시드를 정하는 일을 static 멤버 함수 `seed()`로 분리하였으므로 `main()`의 처음에 한 번만 호출하면 된다. 생성자에서 시드를 정하던 HW1 Q2의 `Random` 클래스는 객체를 만들 때마다 `srand()`가 다시 실행되지만, 이 클래스는 객체를 만들지 않고 시드도 한 번만 정한다. 전역 함수로 둘 수 있는 기능을 클래스의 static 멤버로 묶으면 관련된 함수가 `Random::` 아래에 모여 전역 이름이 줄어든다([6장 3.4절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#34-활용-사례)).
+시드를 정하는 일을 static 멤버함수 `seed()`로 분리하였으므로 `main()`의 처음에 한 번만 호출하면 된다. 생성자에서 시드를 정하던 HW1 Q2의 `Random` 클래스는 객체를 만들 때마다 `srand()`가 다시 실행되지만, 이 클래스는 객체를 만들지 않고 시드도 한 번만 정한다. 전역 함수로 둘 수 있는 기능을 클래스의 static 멤버로 묶으면 관련된 함수가 `Random::` 아래에 모여 전역 이름이 줄어든다([6장 3.4절](../../Lecture-Notes/Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md#34-활용-사례)).
 
 코드를 더 견고하게 만들려면 다음 두 가지를 고려할 수 있다.
 
@@ -215,7 +215,7 @@ C r j F j s Y s T F
 0.753511 0.262834 0.444927 0.881017 0.253124 
 ```
 
-값은 실행할 때마다 다르다. 각 줄 끝에 공백이 하나 남는 것은 값마다 뒤에 `' '`를 붙이기 때문이다. `cout`은 `double`을 기본적으로 유효 숫자 6자리로 출력하고 끝의 0을 생략하므로, `0.73853`처럼 자릿수가 짧은 값이나 `0.0723063`처럼 소수점 아래가 7자리인 값도 나온다.
+값은 실행할 때마다 다르다. 각 줄 끝에 공백이 하나 남는 것은 값마다 뒤에 `' '`를 붙이기 때문이다. `cout`은 `double`을 기본적으로 유효숫자 6자리로 출력하고 끝의 0을 생략하므로, `0.73853`처럼 자릿수가 짧은 값이나 `0.0723063`처럼 소수점 아래가 7자리인 값도 나온다.
 
 ---
 

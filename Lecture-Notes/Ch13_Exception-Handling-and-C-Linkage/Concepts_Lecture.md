@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Explain the limits of reporting errors through return values and why exception handling is needed

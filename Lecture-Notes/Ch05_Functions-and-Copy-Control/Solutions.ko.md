@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Solutions.md) | [한국어](Solutions.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -117,7 +117,7 @@ int main() {
 ```
 
 - **`mySwap(Circle& a, Circle& b)`:** `a`, `b`는 `x`, `y`의 별명이므로 `a.setRadius(...)`는 곧 `x`의 반지름을 바꾼다. 반지름 값만 임시 변수 `temp`로 교환하므로 객체를 복사하지 않는다.
-- **`mySwap(Circle* a, Circle* b)`:** `x`, `y`의 주소를 받아 `->`로 멤버 함수를 호출한다. 동작은 참조 버전과 같고 호출할 때 `&`를 써야 한다는 점만 다르다.
+- **`mySwap(Circle* a, Circle* b)`:** `x`, `y`의 주소를 받아 `->`로 멤버함수를 호출한다. 동작은 참조 버전과 같고 호출할 때 `&`를 써야 한다는 점만 다르다.
 - **`increaseBy(Circle& a, Circle& b)`:** `a`의 반지름을 `a.getRadius() + b.getRadius()`로 설정한다. 마지막 단계에서 `x`의 반지름은 10, `y`의 반지름은 5이므로 `x`가 15가 된다.
 
 > **참고:** `increaseBy()`는 `b`를 바꾸지 않으므로 `const Circle& b`로 받는 편이 의도를 더 잘 드러낸다. 다만 그러려면 `const` 객체에 대해 호출할 수 있도록 `getRadius()`를 `int getRadius() const`로 선언해야 한다.

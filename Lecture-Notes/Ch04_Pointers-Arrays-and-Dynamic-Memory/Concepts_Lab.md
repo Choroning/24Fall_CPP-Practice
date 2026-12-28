@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Traverse the elements of an object array with an object pointer and explain the relationship between `p[i]` and `*(p + i)`

@@ -2,16 +2,16 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 4
 
 > **학습 목표:**
-> 1. 객체 배열의 이름을 객체 포인터에 대입하고, 포인터 연산으로 배열 원소의 멤버 함수를 호출할 수 있다
+> 1. 객체 배열의 이름을 객체 포인터에 대입하고, 포인터 연산으로 배열 원소의 멤버함수를 호출할 수 있다
 > 2. 객체 포인터로 멤버에 접근하는 `p->멤버`와 `(*p).멤버`가 같은 뜻이며, 뒤의 형식에 괄호가 필요한 이유를 설명할 수 있다
 > 3. 크기가 고정된 배열과 `new`로 만든 동적 배열을 비교하고, 가변 길이 배열이 표준 C++에 속하지 않음을 설명할 수 있다
 > 4. `delete[]`로 동적 배열을 반환한 뒤 포인터에 `nullptr`를 대입하는 이유를 댕글링 포인터와 연결하여 설명할 수 있다
-> 5. 멤버 함수가 `this`를 리턴하여 호출을 이어 쓰는 방식을 `*this`를 참조로 리턴하는 방식과 비교할 수 있다
+> 5. 멤버함수가 `this`를 리턴하여 호출을 이어 쓰는 방식을 `*this`를 참조로 리턴하는 방식과 비교할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
 
@@ -134,11 +134,11 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 입출력과 문자열 처리를 위해 `<iostream>`과 `<string>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Person` 클래스는 사람을 표현하며, `private` 멤버로 이름 `name`과 나이 `age`를 두고 `public` 아래에 생성자, `introduce()`, `setAge()`를 둔다.
 
-- **생성자:** `Person(string n, int a) : name(n), age(a) {}`는 **멤버 초기화 리스트(member initializer list)** 로 멤버가 만들어지는 시점에 `name`을 `n`으로, `age`를 `a`로 초기화한다. 생성자 몸체에서 대입하는 방식과 결과는 같다([3장 4.4절](../../Lecture-Notes/Ch03_Classes-and-Objects/Concepts_Lecture.ko.md#44-멤버-변수의-초기화-방법)).
+- **생성자:** `Person(string n, int a) : name(n), age(a) {}`는 **멤버 초기화 리스트(member initializer list)** 로 멤버가 만들어지는 시점에 `name`을 `n`으로, `age`를 `a`로 초기화한다. 생성자 몸체에서 대입하는 방식과 결과는 같다([3장 4.4절](../../Lecture-Notes/Ch03_Classes-and-Objects/Concepts_Lecture.ko.md#44-멤버변수의-초기화-방법)).
 - **`introduce()`:** 이름과 나이를 넣은 자기소개 문장을 출력한다.
 - **`setAge()`:** 나이를 받은 값으로 바꾼다.
 
-`main()`은 이름과 나이가 다른 두 객체 `person1`(20살)과 `person2`(25살)를 만들고, `Person* personPtr = &person2;`로 `person2`의 주소를 포인터에 저장한다. `person1.introduce();`는 객체로 직접, `personPtr->introduce();`는 포인터를 통해 `person2`의 멤버 함수를 호출한다. 이어서 `(*personPtr).setAge(31);`로 포인터를 역참조한 뒤 점 연산자로 `setAge()`를 호출하여 `person2`의 나이를 31로 바꾸고, 다시 `personPtr->introduce();`로 바뀐 나이가 반영된 자기소개를 출력한다. `p->f()`와 `(*p).f()`는 같은 뜻이며, 화살표 연산자가 더 간결하다([4장 1.1절](../../Lecture-Notes/Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.ko.md#11-객체에-대한-포인터)).
+`main()`은 이름과 나이가 다른 두 객체 `person1`(20살)과 `person2`(25살)를 만들고, `Person* personPtr = &person2;`로 `person2`의 주소를 포인터에 저장한다. `person1.introduce();`는 객체로 직접, `personPtr->introduce();`는 포인터를 통해 `person2`의 멤버함수를 호출한다. 이어서 `(*personPtr).setAge(31);`로 포인터를 역참조한 뒤 점 연산자로 `setAge()`를 호출하여 `person2`의 나이를 31로 바꾸고, 다시 `personPtr->introduce();`로 바뀐 나이가 반영된 자기소개를 출력한다. `p->f()`와 `(*p).f()`는 같은 뜻이며, 화살표 연산자가 더 간결하다([4장 1.1절](../../Lecture-Notes/Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.ko.md#11-객체에-대한-포인터)).
 
 다음 두 가지는 객체 포인터를 쓸 때 알아 둘 성질이다.
 
@@ -202,17 +202,17 @@ Input size: 5
 
 ### 5.1 요구사항
 
-`this` 포인터를 사용하는 코드를 자유롭게 작성한다. 풀이는 값을 1씩 늘리고 줄이는 `Counter` 클래스를 정의하고, 멤버 함수가 `this`를 리턴하게 하여 한 문장에서 여러 멤버 함수를 이어서 호출한다.
+`this` 포인터를 사용하는 코드를 자유롭게 작성한다. 풀이는 값을 1씩 늘리고 줄이는 `Counter` 클래스를 정의하고, 멤버함수가 `this`를 리턴하게 하여 한 문장에서 여러 멤버함수를 이어서 호출한다.
 
 ### 5.2 설계와 해결 방법
 
 입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Counter` 클래스는 계수기를 표현하며, `private` 멤버 `count`에 현재 값을 저장하고 `public` 아래에 생성자, `increment()`, `decrement()`, `display()`를 둔다.
 
 - **생성자:** 멤버 초기화 리스트 `: count(0)`으로 `count`를 0으로 초기화한다.
-- **`increment()`, `decrement()`:** `this->count`를 1 늘리거나 줄인 뒤 `this`, 즉 멤버 함수가 호출된 객체의 주소를 `Counter*`로 리턴한다.
+- **`increment()`, `decrement()`:** `this->count`를 1 늘리거나 줄인 뒤 `this`, 즉 멤버함수가 호출된 객체의 주소를 `Counter*`로 리턴한다.
 - **`display()`:** `Count: ` 뒤에 현재 값을 출력한다.
 
-`this`는 멤버 함수가 호출된 객체를 가리키는 포인터이다([4장 1.2절](../../Lecture-Notes/Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.ko.md#12-this-포인터)). `c.increment()`는 `c`의 `count`를 1로 만들고 `&c`를 리턴하므로, `c.increment()->increment()`는 같은 객체 `c`의 `increment()`를 다시 호출한다. 이처럼 멤버 함수가 객체 자신을 돌려주어 호출을 한 문장에 이어 쓰는 방식을 **메서드 체이닝(method chaining)** 이라 한다. `main()`의 첫 문장은 `count`를 0에서 1, 2로 바꾼 뒤 `display()`로 `Count: 2`를 출력하고, 둘째 문장은 1로 줄인 뒤 `Count: 1`을 출력한다. 매개변수와 멤버의 이름이 겹치지 않으므로 이 코드의 `this->count`는 `count`라고만 써도 같은 멤버를 가리킨다.
+`this`는 멤버함수가 호출된 객체를 가리키는 포인터이다([4장 1.2절](../../Lecture-Notes/Ch04_Pointers-Arrays-and-Dynamic-Memory/Concepts_Lecture.ko.md#12-this-포인터)). `c.increment()`는 `c`의 `count`를 1로 만들고 `&c`를 리턴하므로, `c.increment()->increment()`는 같은 객체 `c`의 `increment()`를 다시 호출한다. 이처럼 멤버함수가 객체 자신을 돌려주어 호출을 한 문장에 이어 쓰는 방식을 **메서드 체이닝(method chaining)** 이라 한다. `main()`의 첫 문장은 `count`를 0에서 1, 2로 바꾼 뒤 `display()`로 `Count: 2`를 출력하고, 둘째 문장은 1로 줄인 뒤 `Count: 1`을 출력한다. 매개변수와 멤버의 이름이 겹치지 않으므로 이 코드의 `this->count`는 `count`라고만 써도 같은 멤버를 가리킨다.
 
 다음 세 가지는 리턴 타입에 따라 달라지는 성질이다.
 

@@ -2,12 +2,12 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 
 > **학습 목표:**
 > 1. 객체 포인터로 객체 배열의 원소를 차례로 다루고 `p[i]`와 `*(p + i)`의 관계를 설명할 수 있다
 > 2. 실행 중에 크기가 정해지는 배열이 표준 C++에서 허용되지 않는 이유를 설명하고 `new`와 `delete[]`로 바꿀 수 있다
-> 3. 매개변수와 멤버 변수의 이름이 같을 때 생기는 논리 오류를 찾고 `this`로 고칠 수 있다
+> 3. 매개변수와 멤버변수의 이름이 같을 때 생기는 논리 오류를 찾고 `this`로 고칠 수 있다
 > 4. `string`의 비교, 변환, 부분 문자열, 삽입, 삭제, 검색, 치환 함수를 사용할 수 있다
 > 5. 동적 객체 배열을 멤버로 가진 클래스의 생성자와 소멸자를 작성할 수 있다
 
@@ -46,7 +46,7 @@
 | `Complex` 객체 배열을 포인터로 다루기 | [HW2 문제 1](../../Coursework/HW02_Object-Pointers-and-This/Original/Assignment.ko.md#문제-1-5주차-강의자료-문제-5-2) |
 | 실행 중에 크기가 정해지는 배열과 동적 할당 | 3절 |
 | `this` 포인터가 필요한 경우 | 4절 |
-| `string`의 입력과 주요 멤버 함수 | 5절 |
+| `string`의 입력과 주요 멤버함수 | 5절 |
 | 동적으로 만든 `Complex` 객체, `Member` 클래스, 정수 5개의 평균, 면적이 100 이상인 원의 개수 | [HW3 문제 1\~4](../../Coursework/HW03_Dynamic-Memory/Original/Assignment.ko.md) |
 | 정수 배열을 동적으로 할당하는 `Sample` 클래스, `Circle`과 `CircleManager` 클래스 | [4장 연습 문제 1, 2](Exercises.ko.md) |
 | 가족 구성원을 동적 배열로 관리하는 `Family` 클래스 | 6절 |
@@ -106,10 +106,10 @@ Circle 2: 2826
 
 **문제:** 실수부와 허수부를 가진 복소수 클래스 `Complex`를 다음과 같이 정의하고, 아래 순서대로 동작하는 `main()`을 작성한다.
 
-1. `private` 정수 멤버 변수 `real`, `image`
+1. `private` 정수 멤버변수 `real`, `image`
 2. 기본 생성자: `real`, `image`를 각각 1로 초기화
 3. 매개변수 2개 생성자: 두 정수 인자로 `real`, `image`를 초기화
-4. `real`, `image`를 각각 수정하는 set 멤버 함수
+4. `real`, `image`를 각각 수정하는 set 멤버함수
 5. `real`과 `image`를 복소수 형태로 출력하는 `showC()`
 
 `main()`은 객체 `vx`를 기본 생성자로, `vy`를 인자 (-3, 2)로 만들고, `vy`의 주소를 포인터 `p`에 담는다. 두 객체를 출력한 뒤 `vx`의 `real`을 4로, `p`로 `vy`의 `image`를 9로 바꾸고 다시 출력한다.
@@ -151,7 +151,7 @@ int main() {
 -3 + 9i
 ```
 
-`p->setImage(9)`는 `p`가 가리키는 객체 `vy`의 멤버 함수를 호출하므로 `vy`의 `image`가 바뀐다. 포인터는 객체의 사본이 아니라 원래 객체를 가리킨다. 같은 클래스로 객체 배열을 만들어 포인터로 다루는 문제는 [HW2 문제 1](../../Coursework/HW02_Object-Pointers-and-This/Original/Assignment.ko.md#문제-1-5주차-강의자료-문제-5-2)이다.
+`p->setImage(9)`는 `p`가 가리키는 객체 `vy`의 멤버함수를 호출하므로 `vy`의 `image`가 바뀐다. 포인터는 객체의 사본이 아니라 원래 객체를 가리킨다. 같은 클래스로 객체 배열을 만들어 포인터로 다루는 문제는 [HW2 문제 1](../../Coursework/HW02_Object-Pointers-and-This/Original/Assignment.ko.md#문제-1-5주차-강의자료-문제-5-2)이다.
 
 ---
 
@@ -241,9 +241,9 @@ input size: 3
 
 ### 4.1 매개변수와 멤버의 이름이 같을 때
 
-> **용어 정의:** **this 포인터(this pointer)** 는 멤버 함수 안에서 그 함수를 호출한 객체 자신을 가리키는 포인터로, 컴파일러가 멤버 함수에 숨은 매개변수로 넣는다.
+> **용어 정의:** **this 포인터(this pointer)** 는 멤버함수 안에서 그 함수를 호출한 객체 자신을 가리키는 포인터로, 컴파일러가 멤버함수에 숨은 매개변수로 넣는다.
 
-다음 `Circle`은 생성자와 `setRadius()`의 매개변수 이름을 멤버 변수와 같은 `radius`로 지었다.
+다음 `Circle`은 생성자와 `setRadius()`의 매개변수 이름을 멤버변수와 같은 `radius`로 지었다.
 
 ```cpp
 #include <iostream>
@@ -273,7 +273,7 @@ warning: explicitly assigning value of variable of type 'int' to itself; did you
 warning: explicitly assigning value of variable of type 'int' to itself; did you mean to assign to member 'radius'? [-Wself-assign]
 ```
 
-함수 안에서 이름 `radius`는 가장 가까운 범위의 매개변수를 가리키므로 `radius = radius;`는 매개변수에 자기 자신을 대입할 뿐 멤버 변수를 바꾸지 않는다. 문법 오류가 아니므로 컴파일은 되고, Clang은 위와 같이 경고한다. 실행하면 `c1`은 기본 생성자가 정한 1을 그대로 출력하고, `c2`의 `radius`는 한 번도 초기화되지 않아 그 값을 읽는 것은 정의되지 않은 동작이다.
+함수 안에서 이름 `radius`는 가장 가까운 범위의 매개변수를 가리키므로 `radius = radius;`는 매개변수에 자기 자신을 대입할 뿐 멤버변수를 바꾸지 않는다. 문법 오류가 아니므로 컴파일은 되고, Clang은 위와 같이 경고한다. 실행하면 `c1`은 기본 생성자가 정한 1을 그대로 출력하고, `c2`의 `radius`는 한 번도 초기화되지 않아 그 값을 읽는 것은 정의되지 않은 동작이다.
 
 ### 4.2 this로 멤버 구별하기
 
@@ -308,8 +308,8 @@ int main() {
 ```
 
 - 컴파일러는 `c1.setRadius(4)`를 `setRadius(&c1, 4)`처럼 객체의 주소를 숨은 매개변수 `this`로 넘기는 호출로 바꾼다. 그래서 같은 함수라도 `c1`에서 호출하면 `this`는 `c1`을, `c2`에서 호출하면 `c2`를 가리킨다.
-- `this`는 멤버 함수 안에서만 쓸 수 있다. 멤버가 아닌 함수에는 객체가 없고, `static` 멤버 함수는 객체 없이 호출될 수 있으므로 `this`가 없다(6장).
-- `this`는 멤버 함수가 객체 자신의 주소나 참조를 리턴할 때에도 쓰이며, 이는 연산자 중복에서 자주 필요하다(5장의 참조 리턴, 7장).
+- `this`는 멤버함수 안에서만 쓸 수 있다. 멤버가 아닌 함수에는 객체가 없고, `static` 멤버함수는 객체 없이 호출될 수 있으므로 `this`가 없다(6장).
+- `this`는 멤버함수가 객체 자신의 주소나 참조를 리턴할 때에도 쓰이며, 이는 연산자 중복에서 자주 필요하다(5장의 참조 리턴, 7장).
 
 ---
 
@@ -405,7 +405,7 @@ string - integers method:223
 | `find(s)` | `s`가 처음 나타나는 위치 리턴, 없으면 `string::npos` |
 | `replace(pos, n, s)` | `pos`번부터 `n`개를 `s`로 바꿈 |
 
-*표 3. 예제에 쓰인 `string` 멤버 함수와 변환 함수*
+*표 3. 예제에 쓰인 `string` 멤버함수와 변환 함수*
 
 - `"Hello"`와 `"Hi"`는 둘째 글자 `'e'`(101)와 `'i'`(105)에서 갈리며, `'e'`가 앞서므로 `compare()`는 음수를 리턴한다.
 - `insert(1, "i!")`는 `"He~!"`의 1번 위치(`'e'`) 앞에 끼워 `"Hi!e~!"`를 만들고, `erase(3, 2)`는 3번 `'e'`와 4번 `'~'`를 지워 `"Hi!!"`를 만든다.
@@ -417,7 +417,7 @@ string - integers method:223
 
 ## 6. 동적 객체 배열을 가진 클래스
 
-**문제:** `Person`은 사람을, `Family`는 가족을 추상화한 클래스이다. 아래 `main()`이 실행 예시처럼 동작하도록 두 클래스에 빠진 멤버 변수와 멤버 함수를 추가한다.
+**문제:** `Person`은 사람을, `Family`는 가족을 추상화한 클래스이다. 아래 `main()`이 실행 예시처럼 동작하도록 두 클래스에 빠진 멤버변수와 멤버함수를 추가한다.
 
 ```cpp
 class Person {
@@ -448,7 +448,7 @@ int main() {
 }
 ```
 
-`main()`이 쓰는 `setName(int, string)`이 `Family`에 없고, 가족 이름을 저장할 멤버 변수와 `Person`의 이름을 바꾸고 읽을 함수도 없다. 이를 추가한 전체 코드는 다음과 같다.
+`main()`이 쓰는 `setName(int, string)`이 `Family`에 없고, 가족 이름을 저장할 멤버변수와 `Person`의 이름을 바꾸고 읽을 함수도 없다. 이를 추가한 전체 코드는 다음과 같다.
 
 ```cpp wide-ok
 #include <iostream>
@@ -525,9 +525,9 @@ Mr. Simpson	Mrs. Simpson	Bart Simpson
 | 객체 포인터 연산 | `p++`는 `sizeof(클래스)`만큼 이동하여 다음 원소를 가리키며, `p[i]`는 `*(p + i)`와 같다. |
 | 가변 길이 배열 | 실행 중에 크기가 정해지는 `int data[size];`는 표준 C++이 허용하지 않으며, `new int[size]`나 `vector`로 대신한다. |
 | `new[]`와 `delete[]` | 힙에 할당한 배열은 `delete[]`로 반환하고, 반환하지 않으면 메모리 누수가 생긴다. |
-| `this` 포인터 | 멤버 함수를 호출한 객체의 주소를 담은 숨은 매개변수로, 매개변수와 멤버의 이름이 같을 때 `this->멤버`로 구별한다. |
+| `this` 포인터 | 멤버함수를 호출한 객체의 주소를 담은 숨은 매개변수로, 매개변수와 멤버의 이름이 같을 때 `this->멤버`로 구별한다. |
 | `string`의 바이트 단위 | `length()`와 `substr()`은 바이트 단위로 동작하므로 UTF-8 한글처럼 여러 바이트로 된 문자를 자르면 깨진다. |
-| `string` 멤버 함수 | `compare`, `substr`, `append`, `insert`, `erase`, `find`, `replace`로 문자열을 비교하고 수정하며, `stoi`로 정수로 바꾼다. |
+| `string` 멤버함수 | `compare`, `substr`, `append`, `insert`, `erase`, `find`, `replace`로 문자열을 비교하고 수정하며, `stoi`로 정수로 바꾼다. |
 | 동적 배열을 가진 클래스 | 생성자에서 `new[]`로 배열을 만들고 소멸자에서 `delete[]`로 반환하며, 배열 원소의 클래스에는 기본 생성자가 필요하다. |
 
 ---

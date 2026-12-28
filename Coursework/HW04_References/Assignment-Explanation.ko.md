@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 5
 
@@ -10,7 +10,7 @@
 > 1. 배열과 꼭대기 인덱스로 정수 스택을 구현하고, 푸시와 팝의 성공 여부와 꺼낸 값을 함께 돌려주는 방법을 설명할 수 있다
 > 2. 참조 변수가 원본 변수의 별명이라는 것을 이용하여 참조로 값을 바꾸고 교환할 수 있다
 > 3. `const` 참조 매개변수가 복사 없이 값을 읽으면서 변경을 막는 이유를 설명할 수 있다
-> 4. 멤버를 참조로 리턴하는 getter의 효과와, `const` 멤버 함수로 중복한 getter가 선택되는 규칙을 설명할 수 있다
+> 4. 멤버를 참조로 리턴하는 getter의 효과와, `const` 멤버함수로 중복한 getter가 선택되는 규칙을 설명할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
 
@@ -156,16 +156,16 @@ Value is: 10
 
 ### 4.1 요구사항
 
-참조를 클래스와 연계하여 쓰는 코드를 자유롭게 작성하고 분석한다. 풀이 코드는 이름과 나이를 가진 `Person` 클래스로 `const` 참조 매개변수, 참조 리턴, `const` 멤버 함수를 보인다.
+참조를 클래스와 연계하여 쓰는 코드를 자유롭게 작성하고 분석한다. 풀이 코드는 이름과 나이를 가진 `Person` 클래스로 `const` 참조 매개변수, 참조 리턴, `const` 멤버함수를 보인다.
 
 ### 4.2 설계와 해결 방법
 
-입출력과 문자열 처리를 위해 `<iostream>`과 `<string>`을 포함한다. `Person` 클래스는 `private` 멤버 `name`과 `age`를 두고 다음 멤버 함수를 갖는다.
+입출력과 문자열 처리를 위해 `<iostream>`과 `<string>`을 포함한다. `Person` 클래스는 `private` 멤버 `name`과 `age`를 두고 다음 멤버함수를 갖는다.
 
 - **생성자:** `Person(const string& n = "", int a = 0) : name(n), age(a) {}`이다. 매개변수에 디폴트 값이 있어 인자 없이도, 하나나 둘을 주어도 객체를 만들 수 있고, 멤버 초기화 리스트로 두 멤버를 초기화한다.
 - **getter 두 쌍:** `string& getName()`과 `int& getAge()`는 멤버에 대한 참조를 리턴하고, `const string& getName() const`와 `const int& getAge() const`는 `const` 참조를 리턴한다. 이름과 매개변수가 같아도 뒤에 붙은 `const`가 다르므로 함수 중복이 성립한다.
 - **setter:** `setName(const string& n)`과 `setAge(const int& a)`는 `const` 참조로 받은 값을 멤버에 대입한다.
-- **`isOlderThan(const Person& other) const`:** 자기 나이가 `other`의 나이보다 많은지 리턴한다. 같은 클래스의 멤버 함수이므로 다른 객체의 `private` 멤버 `other.age`에도 접근할 수 있다.
+- **`isOlderThan(const Person& other) const`:** 자기 나이가 `other`의 나이보다 많은지 리턴한다. 같은 클래스의 멤버함수이므로 다른 객체의 `private` 멤버 `other.age`에도 접근할 수 있다.
 - **`printInfo() const`:** 이름과 나이를 출력한다.
 
 클래스 밖의 `celebrateBirthday(Person& person)`은 `person.getAge()++;`로 나이를 1 늘린다. `getAge()`가 `int&`, 즉 객체 안의 `age` 자체를 리턴하므로 `++`가 멤버를 직접 바꾼다. `getAge()`가 `int`를 값으로 리턴했다면 `getAge()++`는 임시 값에 대한 증가가 되어 컴파일 오류가 난다([5장 3.3절](../../Lecture-Notes/Ch05_Functions-and-Copy-Control/Concepts_Lecture.ko.md#33-참조-리턴)).
@@ -174,7 +174,7 @@ Value is: 10
 
 중복한 getter 중 어느 것이 호출되는지는 객체의 `const` 여부로 정해진다. `person1`과 `person2`는 `const`가 아니므로 `main()`의 호출은 모두 `const`가 아닌 판을 부른다. `const Person p3("Carol", 40);`처럼 `const` 객체를 만들면 `p3.getName()`은 `const` 판을 부르며, `p3.getAge()++;`는 `const int&`를 통해 값을 바꾸려 하므로 `cannot assign to return value because function 'getAge' returns a const value` 오류가 난다. 이처럼 `const` 판의 getter는 `const` 객체에서도 값을 읽을 수 있게 하면서 변경은 막는다.
 
-> **주의:** `const`가 아닌 참조를 리턴하는 getter는 `private` 멤버를 바깥에서 마음대로 바꾸게 한다. `person1.getName() = "Alice Smith";`와 `getAge()++`는 setter를 거치지 않고 멤버를 바꾸므로, setter에서 나이가 음수인지 검사하는 등의 규칙을 두어도 그 규칙을 피해 갈 수 있다. 이 코드는 참조 리턴의 효과를 보이기 위해 이 방식을 쓴 것이며, 캡슐화를 지키려면 getter는 값이나 `const` 참조를 리턴하고 변경은 setter나 `celebrateBirthday()` 같은 멤버 함수로 하는 편이 낫다.
+> **주의:** `const`가 아닌 참조를 리턴하는 getter는 `private` 멤버를 바깥에서 마음대로 바꾸게 한다. `person1.getName() = "Alice Smith";`와 `getAge()++`는 setter를 거치지 않고 멤버를 바꾸므로, setter에서 나이가 음수인지 검사하는 등의 규칙을 두어도 그 규칙을 피해 갈 수 있다. 이 코드는 참조 리턴의 효과를 보이기 위해 이 방식을 쓴 것이며, 캡슐화를 지키려면 getter는 값이나 `const` 참조를 리턴하고 변경은 setter나 `celebrateBirthday()` 같은 멤버함수로 하는 편이 낫다.
 
 ### 4.3 실행 결과와 검토
 

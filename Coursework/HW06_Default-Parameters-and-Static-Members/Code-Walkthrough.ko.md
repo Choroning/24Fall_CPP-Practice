@@ -2,14 +2,14 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Code-Walkthrough.md) | [한국어](Code-Walkthrough.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 6
 
 > **학습 목표:**
 > 1. 네 풀이의 클래스 선언부, 클래스 밖의 정의, `main()`을 줄 단위로 읽고 각 부분의 역할을 설명할 수 있다
 > 2. 디폴트 매개변수를 갖는 생성자 호출이 실제로 어떤 인자로 바뀌는지 쓸 수 있다
-> 3. 생성자와 소멸자가 호출될 때마다 static 멤버 변수의 값이 어떻게 바뀌는지 문장 단위로 추적할 수 있다
+> 3. 생성자와 소멸자가 호출될 때마다 static 멤버변수의 값이 어떻게 바뀌는지 문장 단위로 추적할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
 
@@ -20,7 +20,7 @@
 - [1. 전체 구성](#1-전체-구성)
 - [2. Q1.cpp: 디폴트 매개변수를 갖는 Person 생성자](#2-q1cpp-디폴트-매개변수를-갖는-person-생성자)
 - [3. Q2.cpp: numPerson으로 회원 수를 세는 Person 클래스](#3-q2cpp-numperson으로-회원-수를-세는-person-클래스)
-- [4. Q3.cpp: static 멤버 함수로 이루어진 Random 클래스](#4-q3cpp-static-멤버-함수로-이루어진-random-클래스)
+- [4. Q3.cpp: static 멤버함수로 이루어진 Random 클래스](#4-q3cpp-static-멤버함수로-이루어진-random-클래스)
 - [5. Q4.cpp: count로 객체 수를 세는 Circle 클래스](#5-q4cpp-count로-객체-수를-세는-circle-클래스)
 
 ---
@@ -37,7 +37,7 @@
 |:-----|:-----|:-----|:-----|
 | [`Q1.cpp`](Solution/Q1.cpp) | `Person` | 디폴트 매개변수를 갖는 생성자 | 생성자 |
 | [`Q2.cpp`](Solution/Q2.cpp) | `Person` | `static int numPerson`, `static void nPerson()` | 세 생성자, 소멸자, `nPerson()`, `numPerson` |
-| [`Q3.cpp`](Solution/Q3.cpp) | `Random` | static 멤버 함수 네 개 | `nextInt()`, `nextAlphabet()`, `nextDouble()` |
+| [`Q3.cpp`](Solution/Q3.cpp) | `Random` | static 멤버함수 네 개 | `nextInt()`, `nextAlphabet()`, `nextDouble()` |
 | [`Q4.cpp`](Solution/Q4.cpp) | `Circle` | `static int count` | 소멸자, `count` |
 
 *표 1. HW6 풀이 파일의 구성*
@@ -181,11 +181,11 @@ int main() {
 | 17~19 | 세 생성자의 선언 | 인자 0개, 2개, 3개의 생성을 각각 맡는다 |
 | 20 | `~Person();` | 소멸자의 선언이다 |
 | 21 | `show()` | 세 멤버 뒤에 `numPerson`을 출력한다 |
-| 22 | `static void nPerson();` | 회원 수만 출력하는 static 멤버 함수의 선언이다 |
+| 22 | `static void nPerson();` | 회원 수만 출력하는 static 멤버함수의 선언이다 |
 | 24~41 | 세 생성자의 정의 | 멤버를 초기화한 뒤 각각 `numPerson++`를 실행한다 |
 | 42~44 | `Person::~Person()` | `numPerson--`를 실행한다 |
 | 45~47 | `Person::nPerson()` | `numPerson`을 출력한다. 정의에는 `static`을 다시 쓰지 않는다 |
-| 49 | `int Person::numPerson = 0;` | static 멤버 변수의 정의와 초기화이다 |
+| 49 | `int Person::numPerson = 0;` | static 멤버변수의 정의와 초기화이다 |
 | 52~56 | `grace`, `helen` | 기본 생성자와 세 번째 생성자로 만들고 각각 출력한다 |
 | 58 | `new Person[2] { {43, "Tera"}, {98, "Hera"} }` | 두 번째 생성자로 원소 두 개를 만든다 |
 | 59~61 | 두 `show()`와 `nPerson()` | 배열의 원소와 회원 수를 출력한다 |
@@ -213,7 +213,7 @@ int main() {
 
 <br>
 
-## 4. Q3.cpp: static 멤버 함수로 이루어진 Random 클래스
+## 4. Q3.cpp: static 멤버함수로 이루어진 Random 클래스
 
 ```cpp wide-ok
 /**
@@ -360,7 +360,7 @@ int main() {
 | 23 | `~Circle();` | 소멸자의 선언이며, 정의는 28~30행에 있다 |
 | 24~26 | `show()` | `Radius: ..., Count: ...` 형식으로 출력한다 |
 | 28~30 | `Circle::~Circle()` | `count--`를 실행한다 |
-| 31 | `int Circle::count = 0;` | static 멤버 변수의 정의와 초기화이다 |
+| 31 | `int Circle::count = 0;` | static 멤버변수의 정의와 초기화이다 |
 | 34~35 | `Circle a(5);`와 출력 | 객체 하나를 만들고 출력한다 |
 | 37 | `Circle *p = new Circle[2];` | 기본 생성자로 원소 두 개를 만든다 |
 | 39~42 | 원소 출력과 `a.show()` | 세 객체가 있는 상태를 출력한다 |

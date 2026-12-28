@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 10
 
@@ -366,7 +366,7 @@ void Container<T>::setData(T d) {
 }
 ```
 
-타입 매개변수가 둘 이상인 클래스 템플릿도 같은 방식으로 선언한다. 예를 들어 `template <class T1, class T2> class GClass { T1 data1; T2 data2; ... };`로 선언하고, `GClass<int, double> x;`처럼 타입을 순서대로 지정하여 사용하며, 멤버 함수는 `GClass<T1, T2>::set(T1 a, T2 b)`처럼 정의한다.
+타입 매개변수가 둘 이상인 클래스 템플릿도 같은 방식으로 선언한다. 예를 들어 `template <class T1, class T2> class GClass { T1 data1; T2 data2; ... };`로 선언하고, `GClass<int, double> x;`처럼 타입을 순서대로 지정하여 사용하며, 멤버함수는 `GClass<T1, T2>::set(T1 a, T2 b)`처럼 정의한다.
 
 ### 2.2 구체화
 
@@ -424,7 +424,7 @@ cout << r3.getArea() << endl;            // 279.48 (area of r2)
 
 > **핵심:** 연산자(`>`, `==`, `<` 등)에 의존하는 템플릿 함수를 사용할 때, 타입 `T`는 해당 연산자가 정의되어 있어야 한다. 기본 타입은 자동으로 지원되지만, 사용자 정의 클래스는 직접 중복해야 한다.
 
-`operator>`의 `other`는 `const` 참조이므로, 그 객체에서 호출하는 `getArea()`도 `const` 멤버 함수로 선언해야 컴파일된다. 연산자를 정의하는 대신 `Rectangle<T>`를 매개변수로 받는 `bigger()` 템플릿을 따로 정의해도 된다. 두 `bigger()` 템플릿을 모두 호출할 수 있으면 더 특수화된 쪽이 선택된다(1.5절).
+`operator>`의 `other`는 `const` 참조이므로, 그 객체에서 호출하는 `getArea()`도 `const` 멤버함수로 선언해야 컴파일된다. 연산자를 정의하는 대신 `Rectangle<T>`를 매개변수로 받는 `bigger()` 템플릿을 따로 정의해도 된다. 두 `bigger()` 템플릿을 모두 호출할 수 있으면 더 특수화된 쪽이 선택된다(1.5절).
 
 ### 2.4 디폴트 템플릿 매개변수
 
@@ -456,15 +456,15 @@ C++14까지는 기본값을 쓸 때도 `Stack<>`처럼 꺾쇠괄호를 써야 �
 
 ## 3. STL의 구성
 
-**STL(Standard Template Library)** 은 C++ 표준 라이브러리 가운데 제네릭 클래스와 제네릭 함수를 모아 놓은 부분이다. 개발자는 STL을 이용하여 자료 구조와 알고리즘을 직접 구현하지 않고도 응용 프로그램을 쉽게 작성할 수 있다.
+**STL(Standard Template Library)** 은 C++ 표준 라이브러리 가운데 제네릭 클래스와 제네릭 함수를 모아 놓은 부분이다. 개발자는 STL을 이용하여 자료구조와 알고리즘을 직접 구현하지 않고도 응용 프로그램을 쉽게 작성할 수 있다.
 
 ### 3.1 STL의 구성 요소
 
 STL은 세 가지 요소로 구성된다.
 
-- **컨테이너(container):** 데이터를 담아 두는 자료 구조를 구현한 템플릿 클래스이다. `vector`, `list`, `stack`, `queue`, `map`, `set` 등이 있다.
+- **컨테이너(container):** 데이터를 담아 두는 자료구조를 구현한 템플릿 클래스이다. `vector`, `list`, `stack`, `queue`, `map`, `set` 등이 있다.
 - **반복자(iterator):** 컨테이너의 원소들을 순회하면서 접근하기 위한 객체로, 원소에 대한 포인터 역할을 한다.
-- **알고리즘(algorithm):** 컨테이너 원소의 복사, 검색, 삭제, 정렬 같은 기능을 구현한 템플릿 함수이다. 컨테이너의 멤버 함수가 아닌 전역 함수이며, 반복자를 통해 원소에 접근한다.
+- **알고리즘(algorithm):** 컨테이너 원소의 복사, 검색, 삭제, 정렬 같은 기능을 구현한 템플릿 함수이다. 컨테이너의 멤버함수가 아닌 전역 함수이며, 반복자를 통해 원소에 접근한다.
 
 ```mermaid
 flowchart LR
@@ -2150,12 +2150,12 @@ for (const auto& x : names) {
 
    </details>
 
-5. **템플릿과 링크 오류:** 클래스 템플릿 `MyTemplate`의 멤버 함수 정의를 `MyTemplate.cpp`에만 두고 `main.cpp`에서 `MyTemplate<int>`를 사용하면 어떤 오류가 나는가? 이유와 해결 방법 두 가지를 쓰라.
+5. **템플릿과 링크 오류:** 클래스 템플릿 `MyTemplate`의 멤버함수 정의를 `MyTemplate.cpp`에만 두고 `main.cpp`에서 `MyTemplate<int>`를 사용하면 어떤 오류가 나는가? 이유와 해결 방법 두 가지를 쓰라.
 
    <details>
    <summary>정답</summary>
 
-   링크 단계에서 `MyTemplate<int>::getData()` 같은 멤버 함수를 찾지 못하는 "undefined reference" 오류가 난다. `main.cpp`는 헤더의 선언만 보므로 호출 코드만 만들고, `MyTemplate.cpp`는 정의를 가졌지만 그 안에서 `int`로 사용되지 않아 `MyTemplate<int>`의 코드를 생성하지 않기 때문이다. 멤버 함수 정의를 헤더로 옮기거나, `MyTemplate.cpp`에 `template class MyTemplate<int>;`라는 명시적 구체화를 추가하여 해결한다.
+   링크 단계에서 `MyTemplate<int>::getData()` 같은 멤버함수를 찾지 못하는 "undefined reference" 오류가 난다. `main.cpp`는 헤더의 선언만 보므로 호출 코드만 만들고, `MyTemplate.cpp`는 정의를 가졌지만 그 안에서 `int`로 사용되지 않아 `MyTemplate<int>`의 코드를 생성하지 않기 때문이다. 멤버함수 정의를 헤더로 옮기거나, `MyTemplate.cpp`에 `template class MyTemplate<int>;`라는 명시적 구체화를 추가하여 해결한다.
 
    </details>
 

@@ -2,14 +2,14 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **최종 수정일:** 2026-12-17
+> **최종 수정일:** 2026-12-29
 >
 > 명품 C++ Programming, 황기태, Ch 7
 
 > **학습 목표:**
 > 1. 왼쪽 피연산자가 클래스의 객체가 아닌 연산자를 중복하고, 그 연산자 함수를 어떤 형태로 작성해야 하는지 이유와 함께 설명할 수 있다
 > 2. 전위 `++`와 후위 `++`를 프렌드 함수로 구분하여 작성하고, 각 함수의 리턴값과 객체의 상태 변화를 추적할 수 있다
-> 3. 같은 연산자를 멤버 함수와 프렌드 함수로 각각 구현하고, 두 방식의 매개변수 목록과 호출 형태를 비교할 수 있다
+> 3. 같은 연산자를 멤버함수와 프렌드 함수로 각각 구현하고, 두 방식의 매개변수 목록과 호출 형태를 비교할 수 있다
 > 4. 연산자 함수의 리턴 타입이 연쇄된 식과 리턴값의 활용에 주는 영향을 설명할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
@@ -77,16 +77,16 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 | 구현 방식 | `1 + a`의 변환 | 가능 여부 |
 |:-----|:-----|:-----|
-| 멤버 함수 | `1.operator+(a)` | 불가능하다. `int`는 클래스가 아니므로 멤버 함수를 추가할 수 없다 |
+| 멤버함수 | `1.operator+(a)` | 불가능하다. `int`는 클래스가 아니므로 멤버함수를 추가할 수 없다 |
 | 외부 함수 | `operator+(1, a)` | 가능하다. `radius`가 `private`이므로 `Circle`의 프렌드로 선언한다 |
 
 *표 1. `1 + a`를 구현하는 두 방식의 비교*
 
 ### 2.2 설계와 해결 방법
 
-입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Circle` 클래스는 원을 표현하며, 반지름 `radius`를 `private` 멤버 변수로 둔다. `public` 아래에는 생성자와 `show()`를 두고, `friend` 키워드로 클래스 밖의 `+` 연산자 함수가 `private` 멤버에 접근할 수 있게 하였다.
+입출력을 위해 `<iostream>`을 포함하고, `using namespace std;`로 표준 네임스페이스를 기본으로 쓴다. `Circle` 클래스는 원을 표현하며, 반지름 `radius`를 `private` 멤버변수로 둔다. `public` 아래에는 생성자와 `show()`를 두고, `friend` 키워드로 클래스 밖의 `+` 연산자 함수가 `private` 멤버에 접근할 수 있게 하였다.
 
-- **생성자:** 반지름 `radius`를 받으며 디폴트 값은 0이다. `this->radius = radius;`로 매개변수의 값을 멤버 변수에 대입한다.
+- **생성자:** 반지름 `radius`를 받으며 디폴트 값은 0이다. `this->radius = radius;`로 매개변수의 값을 멤버변수에 대입한다.
 - **`show()`:** `radius = 5 인 원`처럼 반지름을 출력한다.
 - **프렌드 선언:** `friend Circle operator+ (int op1, Circle op2);`는 이 이름의 외부 함수가 `Circle`의 `private` 멤버에 접근할 수 있게 한다. 프렌드 선언은 함수를 클래스의 멤버로 만들지 않는다.
 - **`operator+(int op1, Circle op2)`:** 클래스 밖에서 `Circle::` 없이 정의한다. 기본 생성자로 임시 객체 `tmp`를 만들고, `tmp.radius`에 `op1 + op2.radius`를 저장하여 `tmp`를 값으로 리턴한다. 프렌드이므로 `tmp.radius`와 `op2.radius`에 직접 접근할 수 있다([7장 1.1절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#11-프렌드-함수), [7장 3.2절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#32-프렌드-함수로-구현)).
@@ -95,7 +95,7 @@ Xcode에서 실행할 때 콘솔의 마지막 줄에 나타나는 `Program ended
 
 다음 네 가지는 이 설계의 성질이다.
 
-- **피연산자의 순서:** 이 함수는 `int`가 왼쪽, `Circle`이 오른쪽인 경우만 처리한다. `a + 1`은 첫 번째 매개변수 `int`에 `Circle`을 넘길 수 없으므로 `invalid operands to binary expression ('Circle' and 'int')` 오류가 난다. `a + 1`도 지원하려면 `Circle operator+(int op)` 멤버 함수나 `friend Circle operator+(Circle op1, int op2)`를 따로 둔다.
+- **피연산자의 순서:** 이 함수는 `int`가 왼쪽, `Circle`이 오른쪽인 경우만 처리한다. `a + 1`은 첫 번째 매개변수 `int`에 `Circle`을 넘길 수 없으므로 `invalid operands to binary expression ('Circle' and 'int')` 오류가 난다. `a + 1`도 지원하려면 `Circle operator+(int op)` 멤버함수나 `friend Circle operator+(Circle op1, int op2)`를 따로 둔다.
 - **프렌드 선언의 역할:** 클래스 안의 `friend` 선언을 지우면 외부 함수 `operator+`가 `private` 멤버에 접근하게 되어 `'radius' is a private member of 'Circle'` 오류가 난다. `Circle`에 `public` get/set 함수가 있다면 프렌드 없이 일반 외부 함수로도 구현할 수 있다.
 - **매개변수 전달 방식:** `op2`는 값으로 전달되므로 호출할 때마다 `a`가 복사된다. 피연산자를 바꾸지 않는 이항 연산자는 보통 `const Circle&`로 받는다.
 - **연쇄된 덧셈:** `1 + 2 + a`는 `(1 + 2) + a`로 정수 덧셈을 먼저 하여 `operator+(3, a)`가 되므로 반지름 8의 원이 된다. 반면 `1 + a + 2`는 `(1 + a) + 2`, 즉 `Circle + int`가 되어 이 코드에서는 컴파일되지 않는다.
@@ -128,7 +128,7 @@ radius = 6 인 원
 
 ### 3.2 설계와 해결 방법
 
-`Circle` 클래스의 멤버 변수, 생성자, `show()`는 Q1과 같다. 클래스 안에는 두 `operator++`의 프렌드 선언을 두고, 몸체는 클래스 밖에서 정의하였다.
+`Circle` 클래스의 멤버변수, 생성자, `show()`는 Q1과 같다. 클래스 안에는 두 `operator++`의 프렌드 선언을 두고, 몸체는 클래스 밖에서 정의하였다.
 
 - **전위 `operator++(Circle& op)`:** 참조로 받은 객체의 `radius`를 1 늘리고 그 객체를 리턴한다. 리턴 타입이 `Circle`이므로 증가한 뒤의 객체의 복사본이 리턴된다.
 - **후위 `operator++(Circle& op, int notUsed)`:** `Circle tmp = op;`로 증가하기 전의 상태를 복사해 두고, 원래 객체의 `radius`를 1 늘린 뒤 `tmp`를 리턴한다. 두 번째 매개변수 `int`는 값이 쓰이지 않으며 전위와 후위를 구분하기 위해서만 있다. 컴파일러는 `a++`를 `operator++(a, 0)`처럼 의미 없는 정수를 넘겨 호출한다([7장 4.3절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#43-증가--감소-연산자)).
@@ -140,7 +140,7 @@ radius = 6 인 원
 후위 함수가 `Circle`을 값으로 리턴하는 것은 올바르다. 증가하기 전의 상태는 지역 객체 `tmp`에만 남아 있으므로, 참조를 리턴하면 함수가 끝난 뒤 사라진 객체를 가리키게 된다. 반면 전위 `++`는 증가한 객체 자신을 결과로 내므로 보통 `Circle& operator++(Circle& op)`처럼 참조를 리턴한다([7장 4.4절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#44-전위-vs-후위-상세-추적)). 이 풀이처럼 전위에서 복사본을 리턴하면 결과가 임시 객체가 되어 다음과 같은 차이가 생긴다.
 
 - **`++(++a)`:** 안쪽 `++a`가 임시 복사본을 리턴하는데, 바깥쪽 `operator++`는 `Circle&`를 받으므로 임시 객체를 넘길 수 없다. 그래서 `cannot increment value of type 'Circle'` 오류로 컴파일되지 않는다. 리턴 타입을 `Circle&`로 바꾸면 컴파일되고 `a`가 두 번 증가하여 반지름 7이 된다.
-- **멤버 함수와의 차이:** 같은 전위 `++`를 복사본을 리턴하는 멤버 함수 `Circle operator++()`로 만들면, 멤버 함수는 임시 객체에 대해서도 호출할 수 있으므로 `++(++a)`가 컴파일된다. 그러나 두 번째 증가는 임시 객체에 적용되어 `a`는 한 번만 증가한 반지름 6이 된다.
+- **멤버함수와의 차이:** 같은 전위 `++`를 복사본을 리턴하는 멤버함수 `Circle operator++()`로 만들면, 멤버함수는 임시 객체에 대해서도 호출할 수 있으므로 `++(++a)`가 컴파일된다. 그러나 두 번째 증가는 임시 객체에 적용되어 `a`는 한 번만 증가한 반지름 6이 된다.
 - **복사 비용:** 결과를 쓰지 않는 `++a;`에서도 리턴할 때마다 객체가 한 번 복사된다.
 
 `notUsed`는 값이 쓰이지 않는 매개변수이므로 `-Wextra`를 더해 컴파일하면 `unused parameter 'notUsed'` 경고가 나온다. `-Wall`에는 이 경고가 포함되지 않는다. 정의에서 매개변수 이름을 생략하여 `Circle operator++(Circle& op, int)`로 쓰면 경고가 사라진다.
@@ -162,9 +162,9 @@ radius = 6 인 원
 
 ### 4.1 요구사항
 
-2×2 행렬의 네 원소를 배열 `ar`에 저장하는 `Matrix` 클래스에서, `a >> x`는 `a`의 원소를 배열 `x`에 복사하고 `b << y`는 배열 `y`의 원소로 `b`의 원소를 설정하게 한다. (1)은 두 연산자 함수를 `Matrix`의 멤버 함수로, (2)는 프렌드 함수로 구현하는 문제이다.
+2×2 행렬의 네 원소를 배열 `ar`에 저장하는 `Matrix` 클래스에서, `a >> x`는 `a`의 원소를 배열 `x`에 복사하고 `b << y`는 배열 `y`의 원소로 `b`의 원소를 설정하게 한다. (1)은 두 연산자 함수를 `Matrix`의 멤버함수로, (2)는 프렌드 함수로 구현하는 문제이다.
 
-| 식 | 멤버 함수일 때의 호출 | 프렌드 함수일 때의 호출 |
+| 식 | 멤버함수일 때의 호출 | 프렌드 함수일 때의 호출 |
 |:-----|:-----|:-----|
 | `a >> x` | `a.operator>>(x)` | `operator>>(a, x)` |
 | `b << y` | `b.operator<<(y)` | `operator<<(b, y)` |
@@ -173,14 +173,14 @@ radius = 6 인 원
 
 ### 4.2 설계와 해결 방법
 
-`Matrix` 클래스의 멤버 변수 `ar[4]`, 두 생성자, `show()`는 문제에 주어진 코드와 같다. 기본 생성자는 네 원소를 0으로, 인자 4개 생성자는 `ar[0]`부터 `ar[3]`까지를 차례로 초기화하고, `show()`는 `Matrix = { 1 2 3 4 }` 형식으로 원소를 출력한다. 여기의 `<<`와 `>>`는 왼쪽 피연산자가 `Matrix`이므로 멤버 함수로 구현할 수 있으며, 왼쪽 피연산자가 `ostream`인 스트림 출력의 `<<`와는 경우가 다르다([7장 5절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#5-스트림-연산자-중복)).
+`Matrix` 클래스의 멤버변수 `ar[4]`, 두 생성자, `show()`는 문제에 주어진 코드와 같다. 기본 생성자는 네 원소를 0으로, 인자 4개 생성자는 `ar[0]`부터 `ar[3]`까지를 차례로 초기화하고, `show()`는 `Matrix = { 1 2 3 4 }` 형식으로 원소를 출력한다. 여기의 `<<`와 `>>`는 왼쪽 피연산자가 `Matrix`이므로 멤버함수로 구현할 수 있으며, 왼쪽 피연산자가 `ostream`인 스트림 출력의 `<<`와는 경우가 다르다([7장 5절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#5-스트림-연산자-중복)).
 
-(1)의 멤버 함수 버전에서는 왼쪽 피연산자인 `Matrix` 객체가 `this`이므로 매개변수가 오른쪽 피연산자인 배열 하나뿐이다.
+(1)의 멤버함수 버전에서는 왼쪽 피연산자인 `Matrix` 객체가 `this`이므로 매개변수가 오른쪽 피연산자인 배열 하나뿐이다.
 
 - **`int* operator >> (int op[])`:** `ar`의 네 원소를 `op`에 복사하고 `op`를 리턴한다. 매개변수 `int op[]`는 실제로는 포인터 `int*`이므로 `main()`의 배열 `x` 자체에 값이 저장된다.
 - **`Matrix& operator << (int op[])`:** `op`의 네 원소를 `ar`에 복사하고 `*this`의 참조를 리턴한다.
 
-(2)의 프렌드 함수 버전은 클래스 안의 블록 주석(41~52행)에 있다. 프렌드 함수에는 `this`가 없으므로 왼쪽 피연산자인 `Matrix`를 첫 번째 매개변수 `op1`로, 배열을 두 번째 매개변수 `op2`로 받는다. 클래스 안에서 몸체까지 정의하였지만 `friend`가 붙은 함수는 멤버 함수가 아니며, `op1.ar`처럼 매개변수를 통해 `private` 멤버에 접근한다([7장 2.4절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#24-멤버-함수-vs-프렌드-함수-판단-가이드)).
+(2)의 프렌드 함수 버전은 클래스 안의 블록 주석(41~52행)에 있다. 프렌드 함수에는 `this`가 없으므로 왼쪽 피연산자인 `Matrix`를 첫 번째 매개변수 `op1`로, 배열을 두 번째 매개변수 `op2`로 받는다. 클래스 안에서 몸체까지 정의하였지만 `friend`가 붙은 함수는 멤버함수가 아니며, `op1.ar`처럼 매개변수를 통해 `private` 멤버에 접근한다([7장 2.4절](../../Lecture-Notes/Ch07_Friend-Functions-and-Operator-Overloads/Concepts_Lecture.ko.md#24-멤버함수-vs-프렌드-함수-판단-가이드)).
 
 - **`friend int* operator>>(Matrix& op1, int op2[])`:** `op1.ar`의 원소를 `op2`에 복사하고 `op2`를 리턴한다.
 - **`friend Matrix& operator<<(Matrix& op1, int op2[])`:** `op2`의 원소를 `op1.ar`에 복사하고 `op1`의 참조를 리턴한다. `op1`을 참조로 받으므로 `b` 자체가 바뀌며, 값으로 받으면 복사본만 바뀐다.
@@ -191,11 +191,11 @@ radius = 6 인 원
 
 프렌드 함수 버전으로 바꾸려면 다음과 같이 한다.
 
-1. 멤버 함수 버전(27~39행)을 지우거나 각 줄 앞에 `//`를 붙여 주석으로 만든다.
+1. 멤버함수 버전(27~39행)을 지우거나 각 줄 앞에 `//`를 붙여 주석으로 만든다.
 2. 41행의 `/*`를 `//`로 바꾸어 설명 문구만 한 줄 주석으로 남긴다. `/*`만 지우면 `(2) <<, >>를 ...`이 코드로 해석되어 컴파일 오류가 난다.
 3. 52행 끝의 `*/`를 지운다.
 
-이렇게 바꾼 코드는 멤버 함수 버전과 같은 결과를 출력한다. 멤버 함수 버전을 남겨 둔 채 프렌드 함수 버전의 주석만 풀면, `a >> x`에 대해 `a.operator>>(x)`와 `operator>>(a, x)`가 똑같이 일치하므로 `use of overloaded operator '>>' is ambiguous` 오류가 나고 `<<`도 마찬가지이다. 그래서 두 버전 중 하나만 활성화해야 한다.
+이렇게 바꾼 코드는 멤버함수 버전과 같은 결과를 출력한다. 멤버함수 버전을 남겨 둔 채 프렌드 함수 버전의 주석만 풀면, `a >> x`에 대해 `a.operator>>(x)`와 `operator>>(a, x)`가 똑같이 일치하므로 `use of overloaded operator '>>' is ambiguous` 오류가 나고 `<<`도 마찬가지이다. 그래서 두 버전 중 하나만 활성화해야 한다.
 
 코드를 더 견고하게 만들려면 배열의 크기를 고려할 수 있다. `int op[]`는 포인터이므로 함수는 넘겨받은 배열의 크기를 알 수 없고, 언제나 네 원소를 읽거나 쓴다. 원소가 4개보다 적은 배열을 넘기면 배열의 범위를 벗어난 메모리에 접근하게 되므로, 크기가 고정된 배열의 참조 `int (&op)[4]`로 받으면 크기가 다른 배열을 넘기는 코드를 컴파일 단계에서 막을 수 있다.
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Distinguish literals from variables and the left side from the right side of the assignment operator, and explain the input and output of `bool` values

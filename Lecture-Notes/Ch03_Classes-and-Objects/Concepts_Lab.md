@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lab.md) | [한국어](Concepts_Lab.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Compare the procedural and object-oriented approaches and distinguish is-a relationships from has-a relationships
