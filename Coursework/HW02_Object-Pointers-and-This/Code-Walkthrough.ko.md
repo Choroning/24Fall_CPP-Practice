@@ -10,7 +10,7 @@
 > 1. 네 풀이의 클래스 정의와 `main()`을 줄 단위로 읽고, 객체 포인터와 `this`가 쓰이는 곳을 찾을 수 있다
 > 2. 객체 배열의 원소와 포인터가 가리키는 대상이 문장마다 어떻게 바뀌는지 추적할 수 있다
 > 3. 동적 배열이 할당되고 반환되는 시점과 그 뒤의 포인터 상태를 설명할 수 있다
-> 4. `this`를 리턴하는 멤버함수를 이어서 호출할 때 각 호출이 어느 객체에 적용되는지 추적할 수 있다
+> 4. `this`를 리턴하는 멤버 함수를 이어서 호출할 때 각 호출이 어느 객체에 적용되는지 추적할 수 있다
 
 **문항 출처:** 이종욱 교수, 컴퓨터언어실습Ⅱ (DCCS104-03)
 
@@ -44,14 +44,14 @@
 
 > **풀어 보기:** 이 문서는 작성한 코드 전체와 줄 단위 설명을 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-네 풀이는 모두 하나의 파일 안에 헤더 포함, 클래스 정의, `main()`을 차례로 두며, Q3만은 클래스 없이 `main()` 하나로 된 강의자료의 코드이다. 세 클래스는 멤버함수를 모두 클래스 안에서 선언과 동시에 정의한다. 파일 머리의 Doxygen 주석(1~6행)은 파일 이름, 문제, 작성자, 제출일을 적은 것이며 프로그램의 동작과는 관계가 없다. 문제의 요구사항과 설계 판단은 [HW2 과제 해설](Assignment-Explanation.ko.md)에 정리하였다.
+네 풀이는 모두 하나의 파일 안에 헤더 포함, 클래스 정의, `main()`을 차례로 두며, Q3만은 클래스 없이 `main()` 하나로 된 강의자료의 코드이다. 세 클래스는 멤버 함수를 모두 클래스 안에서 선언과 동시에 정의한다. 파일 머리의 Doxygen 주석(1~6행)은 파일 이름, 문제, 작성자, 제출일을 적은 것이며 프로그램의 동작과는 관계가 없다. 문제의 요구 사항과 설계 판단은 [HW2 과제 해설](Assignment-Explanation.ko.md)에 정리하였다.
 
 | 파일 | 클래스 | 포인터의 쓰임 | 입력 |
 |:-----|:-----|:-----|:-----|
 | [`Q1.cpp`](Solution/Q1.cpp) | `Complex` | 객체 배열 `data`를 가리키는 `Complex *p` | 없음 |
 | [`Q2.cpp`](Solution/Q2.cpp) | `Person` | 객체 `person2`를 가리키는 `Person* personPtr` | 없음 |
 | [`Q3.cpp`](Solution/Q3.cpp) | 없음 | `new int[size]`로 만든 동적 배열을 가리키는 `int* pDynamic` | 배열 크기 `size` |
-| [`Q4.cpp`](Solution/Q4.cpp) | `Counter` | 멤버함수가 리턴하는 `this` | 없음 |
+| [`Q4.cpp`](Solution/Q4.cpp) | `Counter` | 멤버 함수가 리턴하는 `this` | 없음 |
 
 *표 1. HW2 풀이 파일의 구성*
 
@@ -122,7 +122,7 @@ int main()
 |:-----|:-----|:-----|
 | 8~10 | `#include <iostream>`, `#define MAX 2`, `using namespace std;` | `cout`과 `endl`을 위해 `<iostream>`을 포함하고, 전처리기가 이후의 `MAX`를 모두 2로 바꾸게 하며, `std::`를 생략한다 |
 | 12~13 | `class Complex{ int real, image;` | 접근 지정자 없이 선언한 두 멤버는 `class`의 기본 접근 지정에 따라 `private`이다 |
-| 14 | `public:` | 이후의 생성자와 멤버함수를 `public`으로 선언한다 |
+| 14 | `public:` | 이후의 생성자와 멤버 함수를 `public`으로 선언한다 |
 | 15~17 | `Complex(){ real = image = 1; }` | 기본 생성자이다. 대입은 오른쪽부터 결합하므로 `image`에 1을 대입한 뒤 그 값을 `real`에 대입한다 |
 | 18~21 | `Complex(int ir, int ii)` | 받은 두 정수를 `real`, `image`에 대입한다. 이 프로그램에서는 호출되지 않는다 |
 | 23~28 | `setReal()`, `setImage()` | 실수부와 허수부를 각각 받은 값으로 바꾼다 |
@@ -224,8 +224,8 @@ int main() {
 | 20~22 | `setAge(int newAge)` | `age`를 `newAge`로 바꾼다 |
 | 26~27 | `person1`, `person2` 생성 | 생성자에 이름과 나이를 주어 두 객체를 만든다. 문자열 리터럴은 `string` 매개변수 `n`으로 변환된다 |
 | 28 | `Person* personPtr = &person2;` | 주소 연산자 `&`로 얻은 `person2`의 주소를 객체 포인터에 저장한다 |
-| 30 | `person1.introduce();` | 객체 이름과 점 연산자로 `person1`의 멤버함수를 호출한다 |
-| 31 | `personPtr->introduce();` | 화살표 연산자로 `person2`의 멤버함수를 호출한다 |
+| 30 | `person1.introduce();` | 객체 이름과 점 연산자로 `person1`의 멤버 함수를 호출한다 |
+| 31 | `personPtr->introduce();` | 화살표 연산자로 `person2`의 멤버 함수를 호출한다 |
 | 33 | `(*personPtr).setAge(31);` | 포인터를 역참조하여 얻은 `person2`에 점 연산자로 `setAge(31)`을 호출한다 |
 | 34 | `personPtr->introduce();` | 바뀐 나이가 반영된 `person2`의 자기소개를 출력한다 |
 | 36 | `return 0;` | 0을 리턴하여 프로그램이 정상 종료되었음을 알린다 |

@@ -320,7 +320,7 @@ case 4: throw string("text");            // no handler below matches std::string
 4: caught by ...
 ```
 
-`float` 3.5는 `catch (double)`을 지나쳐 `catch (...)`에서 잡힌다. `Derived` 객체는 `public` 기본 클래스의 참조인 `catch (const Base& b)`에 맞고, `b.name()`은 가상함수이므로 `Derived`의 버전이 호출된다. `catch (...)`는 모든 예외에 맞으므로 반드시 마지막에 둔다[1].
+`float` 3.5는 `catch (double)`을 지나쳐 `catch (...)`에서 잡힌다. `Derived` 객체는 `public` 기본 클래스의 참조인 `catch (const Base& b)`에 맞고, `b.name()`은 가상 함수이므로 `Derived`의 버전이 호출된다. `catch (...)`는 모든 예외에 맞으므로 반드시 마지막에 둔다[1].
 
 **순서의 함정.** 기본 클래스의 처리기를 파생 클래스의 처리기보다 앞에 두면, 파생 클래스의 예외도 앞의 처리기가 모두 받으므로 뒤의 처리기는 실행될 수 없다. Clang은 이런 코드를 `warning: exception of type 'const D &' will be caught by earlier handler`로 경고한다. 처리기는 **가장 구체적인 파생 클래스부터 기본 클래스 순서로** 둔다.
 
@@ -510,7 +510,7 @@ libc++abi: terminating due to uncaught exception of type std::invalid_argument: 
 
 ### 4.2 표준 예외 클래스의 계층
 
-표준 라이브러리가 던지는 예외는 모두 `<exception>`의 `std::exception`을 기본 클래스로 한다[1]. `std::exception`은 오류를 설명하는 문자열을 리턴하는 가상함수 `virtual const char* what() const noexcept`를 가진다. `<stdexcept>`는 오류를 프로그램 내부의 논리가 잘못되어 생기는 논리 오류(`logic_error`)와 프로그램 바깥의 사정으로 생겨 미리 예측하기 어려운 실행 시간 오류(`runtime_error`)로 나눈다[1].
+표준 라이브러리가 던지는 예외는 모두 `<exception>`의 `std::exception`을 기본 클래스로 한다[1]. `std::exception`은 오류를 설명하는 문자열을 리턴하는 가상 함수 `virtual const char* what() const noexcept`를 가진다. `<stdexcept>`는 오류를 프로그램 내부의 논리가 잘못되어 생기는 논리 오류(`logic_error`)와 프로그램 바깥의 사정으로 생겨 미리 예측하기 어려운 실행 시간 오류(`runtime_error`)로 나눈다[1].
 
 ```mermaid
 flowchart TD
@@ -614,7 +614,7 @@ insufficient funds: short by 130
 예외 클래스를 작성할 때는 다음을 지킨다.
 
 - 표준 예외 클래스(`runtime_error`, `logic_error` 또는 그 파생 클래스)를 `public`으로 상속한다.
-- 멤버함수, 특히 정보를 꺼내는 함수와 `what()`의 재정의는 `noexcept`로 만든다.
+- 멤버 함수, 특히 정보를 꺼내는 함수와 `what()`의 재정의는 `noexcept`로 만든다.
 - 멤버로 `std::string`을 많이 두면 복사할 때 메모리를 할당하다 실패할 수 있으므로, 메시지는 기본 클래스의 생성자에 넘겨 저장한다.
 - `new`로 만든 예외 객체의 포인터를 던지지 않는다. 받은 쪽이 `delete`해야 하는지 알 수 없다.
 
@@ -765,9 +765,9 @@ flowchart LR
 
 ### 6.2 이름 장식
 
-C++는 함수 중복([6장](../Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md))을 허용하므로 `int square(int)`와 `double square(double)`이 한 프로그램에 함께 있을 수 있다. 두 함수의 심볼이 모두 `square`이면 링커가 구별할 수 없으므로, C++ 컴파일러는 함수의 이름에 매개변수 타입, 클래스, 이름공간의 정보를 덧붙여 심볼을 만든다.
+C++는 함수 중복([6장](../Ch06_Overloading-and-Static-Members/Concepts_Lecture.ko.md))을 허용하므로 `int square(int)`와 `double square(double)`이 한 프로그램에 함께 있을 수 있다. 두 함수의 심볼이 모두 `square`이면 링커가 구별할 수 없으므로, C++ 컴파일러는 함수의 이름에 매개변수 타입, 클래스, 이름 공간의 정보를 덧붙여 심볼을 만든다.
 
-> **용어 정의:** **이름 장식(name mangling)** 은 컴파일러가 함수와 변수의 이름에 매개변수 타입, 소속 클래스, 이름공간 같은 정보를 부호화하여 덧붙여, 중복된 이름도 서로 다른 심볼이 되게 하는 변환이다.
+> **용어 정의:** **이름 장식(name mangling)** 은 컴파일러가 함수와 변수의 이름에 매개변수 타입, 소속 클래스, 이름 공간 같은 정보를 부호화하여 덧붙여, 중복된 이름도 서로 다른 심볼이 되게 하는 변환이다.
 
 이 장의 실행 환경(macOS의 Clang)에서 [Example_CLinkMain.cpp](Example_CLinkMain.cpp)를 컴파일한 목적 파일의 심볼을 `nm`으로 보면 다음과 같다.
 
@@ -832,8 +832,8 @@ extern "C" {                             // applied to a group of declarations
 C 언어 링크에는 C의 제약이 따른다.
 
 - **함수 중복을 할 수 없다.** 표준은 같은 이름의 함수 가운데 C 언어 링크를 가질 수 있는 것은 하나뿐이라고 정한다[1]. `extern "C" int area(int, int)`와 `extern "C" double area(double)`을 함께 정의하면 `error: conflicting types for 'area'`가 난다.
-- **클래스 멤버함수에는 적용되지 않는다.** `extern "C"` 블록 안에서 선언한 클래스의 멤버함수도 C++ 언어 링크를 가진다[1]. C에서 객체를 다루게 하려면 객체의 포인터를 받는 전역 함수를 `extern "C"`로 제공한다.
-- **이름공간이 구별되지 않는다.** 서로 다른 이름공간에서 같은 이름으로 선언한 C 링크 함수는 같은 함수를 가리킨다[1].
+- **클래스 멤버 함수에는 적용되지 않는다.** `extern "C"` 블록 안에서 선언한 클래스의 멤버 함수도 C++ 언어 링크를 가진다[1]. C에서 객체를 다루게 하려면 객체의 포인터를 받는 전역 함수를 `extern "C"`로 제공한다.
+- **이름 공간이 구별되지 않는다.** 서로 다른 이름 공간에서 같은 이름으로 선언한 C 링크 함수는 같은 함수를 가리킨다[1].
 
 ### 6.4 C와 C++가 함께 쓰는 헤더
 

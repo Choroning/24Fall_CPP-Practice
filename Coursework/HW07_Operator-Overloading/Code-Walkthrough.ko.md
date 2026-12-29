@@ -39,7 +39,7 @@
 
 > **풀어 보기:** 이 문서는 작성한 코드 전체와 줄 단위 설명을 담고 있다. 먼저 [과제 안내문](Original/Assignment.ko.md)의 문제를 직접 풀어 본 뒤 읽는다.
 
-세 풀이는 모두 하나의 파일 안에 헤더 포함, 클래스 선언, `main()`을 차례로 두며, 멤버함수는 모두 클래스 안에서 몸체까지 정의한다. 파일 머리의 Doxygen 주석(1~6행)은 파일 이름, 문제, 작성자, 제출일을 적은 것이며 프로그램의 동작과는 관계가 없다. 문제의 요구사항과 설계 판단은 [HW7 과제 해설](Assignment-Explanation.ko.md)에 정리하였다.
+세 풀이는 모두 하나의 파일 안에 헤더 포함, 클래스 선언, `main()`을 차례로 두며, 멤버 함수는 모두 클래스 안에서 몸체까지 정의한다. 파일 머리의 Doxygen 주석(1~6행)은 파일 이름, 문제, 작성자, 제출일을 적은 것이며 프로그램의 동작과는 관계가 없다. 문제의 요구 사항과 설계 판단은 [HW7 과제 해설](Assignment-Explanation.ko.md)에 정리하였다.
 
 | 파일 | 클래스 | 중복한 연산자 | 입력 |
 |:-----|:-----|:-----|:-----|
@@ -110,9 +110,9 @@ int main() {
 | 줄 | 코드 | 설명 |
 |:-----|:-----|:-----|
 | 8~9 | `#include <iostream>`, `using namespace std;` | `cout`, `endl`, `string`을 쓰기 위해 `<iostream>`을 포함하고 `std::`를 생략한다. `<string>`은 포함하지 않는다 |
-| 11~14 | `class Book { string title; int price; int pages;` | 접근 지정자 없이 선언한 세 멤버변수는 `class`의 기본 접근 지정에 따라 `private`이다 |
+| 11~14 | `class Book { string title; int price; int pages;` | 접근 지정자 없이 선언한 세 멤버 변수는 `class`의 기본 접근 지정에 따라 `private`이다 |
 | 15 | `public:` | 이후의 멤버를 `public`으로 선언한다 |
-| 16~20 | `Book (string title = "", int price = 0, int pages = 0)` | 디폴트 매개변수를 가진 생성자이다. 매개변수가 멤버변수와 이름이 같으므로 `this->`로 멤버변수를 가리켜 대입한다 |
+| 16~20 | `Book (string title = "", int price = 0, int pages = 0)` | 디폴트 매개변수를 가진 생성자이다. 매개변수가 멤버 변수와 이름이 같으므로 `this->`로 멤버 변수를 가리켜 대입한다 |
 | 21~23 | `void show()` | 제목, 공백, 가격, `"원 "`, 쪽수, `"페이지"`를 차례로 출력하고 줄을 바꾼다 |
 | 25~27 | `getTitle()`, `getPrice()`, `setPrice()` | 클래스 안에서 정의한 get/set 함수이며, 이 `main()`에서는 호출되지 않는다 |
 | 28~31 | `Book operator += (int op)` | `price`에 `op`를 더하고 `*this`를 리턴한다. 리턴 타입이 `Book`이므로 객체의 복사본이 리턴된다 |
@@ -209,7 +209,7 @@ int main() {
 | 줄 | 코드 | 설명 |
 |:-----|:-----|:-----|
 | 8~9 | `#include <iostream>`, `using namespace std;` | Q1과 같다 |
-| 11~20 | 멤버변수와 생성자 | Q1과 같은 `private` 멤버변수 세 개와 디폴트 매개변수를 가진 생성자이다 |
+| 11~20 | 멤버 변수와 생성자 | Q1과 같은 `private` 멤버 변수 세 개와 디폴트 매개변수를 가진 생성자이다 |
 | 21~23 | `void show()` | Q1과 같은 출력 함수이며, 이 `main()`에서는 호출되지 않는다 |
 | 24~26 | `string getTitle()` | 제목을 리턴하며, 이 `main()`에서는 호출되지 않는다 |
 | 27~32 | `bool operator == (string op)` | 문자열 `op`를 값으로 받아 `this->title`과 같으면 `true`, 다르면 `false`를 리턴한다 |

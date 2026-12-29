@@ -35,7 +35,7 @@
 
 **문제:** 예시 코드와 실행 예시를 참고하여 `main()` 함수가 정상적으로 실행되도록 `ColorPoint` 클래스를 정의하라. `ColorPoint` 클래스는 `Point` 클래스의 파생 클래스이다. 교재 8장 실습 문제 3, 4번을 바탕으로 한 문제이다.
 
-**프로그램 요구사항**
+**프로그램 요구 사항**
 
 - `[ blank ]`를 완성하되, 주어진 예시 코드는 변경할 수 없다.
 
@@ -102,15 +102,15 @@ Program ended with exit code: 0
 
 **문제:** 예시 코드와 실행 예시를 참고하여 `main()` 함수가 정상적으로 실행되도록 상속 구조를 고려하여 `Student` 클래스와 파생 클래스를 완성하라. `Student` 클래스는 세 파생 클래스 `FirstGrade`, `SecondGrade`, `ThirdGrade`에서 중복되는 요소를 가지고 있으며, 세 파생 클래스는 `Student` 클래스 상속을 통해 구현된다.
 
-![그림 1. FirstGrade, SecondGrade, ThirdGrade 클래스의 멤버변수와 멤버함수](../../images/Ch08_Grade-Classes.png)
+![그림 1. FirstGrade, SecondGrade, ThirdGrade 클래스의 멤버 변수와 멤버 함수](../../images/Ch08_Grade-Classes.png)
 
-*그림 1. FirstGrade, SecondGrade, ThirdGrade 클래스의 멤버변수와 멤버함수*
+*그림 1. FirstGrade, SecondGrade, ThirdGrade 클래스의 멤버 변수와 멤버 함수*
 
-세 클래스는 모두 이름(`name`), 국어(`kor`), 정보(`pro`) 점수를 멤버변수로 가지며, `FirstGrade`는 수학(`mat`), `SecondGrade`는 과학(`sci`)과 도덕(`mor`), `ThirdGrade`는 영어(`eng`)와 한국사(`his`) 점수를 더 가진다. 멤버함수는 세 클래스 모두 생성자, 이름을 리턴하는 `getName()`, 성적 평균을 리턴하는 `getAverage()`, 성적을 출력하는 `display()`이다.
+세 클래스는 모두 이름(`name`), 국어(`kor`), 정보(`pro`) 점수를 멤버 변수로 가지며, `FirstGrade`는 수학(`mat`), `SecondGrade`는 과학(`sci`)과 도덕(`mor`), `ThirdGrade`는 영어(`eng`)와 한국사(`his`) 점수를 더 가진다. 멤버 함수는 세 클래스 모두 생성자, 이름을 리턴하는 `getName()`, 성적 평균을 리턴하는 `getAverage()`, 성적을 출력하는 `display()`이다.
 
 그림 1에서 빨간색으로 표시한 요소(이름)는 `private`, 초록색으로 표시한 요소(과목별 점수)는 `protected`로 접근을 제어한다.
 
-**프로그램 요구사항**
+**프로그램 요구 사항**
 
 - 주어진 예시 코드는 변경할 수 없다.
 

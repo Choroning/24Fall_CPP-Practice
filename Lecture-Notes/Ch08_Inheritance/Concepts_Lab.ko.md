@@ -50,7 +50,7 @@
 
 ## 2. 이름을 가진 원
 
-**문제:** 다음 `Circle` 클래스를 `public`으로 상속받아, `private` 멤버변수 `name`(`string`)과 생성자, `show()`를 가진 `NamedCircle` 클래스를 작성한다. `main()`은 실행 예시처럼 출력한다.
+**문제:** 다음 `Circle` 클래스를 `public`으로 상속받아, `private` 멤버 변수 `name`(`string`)과 생성자, `show()`를 가진 `NamedCircle` 클래스를 작성한다. `main()`은 실행 예시처럼 출력한다.
 
 ```cpp wide-ok
 #include <iostream>
@@ -94,7 +94,7 @@ int main() {
 ```
 
 - **기본 클래스 생성자의 선택:** `: Circle(radius)`는 `NamedCircle`의 생성자가 실행되기 전에 기본 클래스 부분을 `Circle(int)`로 초기화하라는 뜻이다. 이를 쓰지 않으면 기본 클래스의 기본 생성자가 호출되는데, 이 `Circle`에서는 디폴트 매개변수 때문에 `Circle(0)`이 되어 반지름이 0인 원이 만들어진다(8장 강의 노트 3.1절).
-- **private 멤버의 상속:** `radius`는 `Circle`의 `private` 멤버이므로 `NamedCircle` 객체 안에 있기는 하지만 `NamedCircle`의 멤버함수가 직접 접근할 수 없다. 그래서 `show()`는 상속받은 `public` 함수 `getRadius()`로 반지름을 읽는다.
+- **private 멤버의 상속:** `radius`는 `Circle`의 `private` 멤버이므로 `NamedCircle` 객체 안에 있기는 하지만 `NamedCircle`의 멤버 함수가 직접 접근할 수 없다. 그래서 `show()`는 상속받은 `public` 함수 `getRadius()`로 반지름을 읽는다.
 
 ---
 
@@ -102,7 +102,7 @@ int main() {
 
 ## 3. 색을 가진 점
 
-**문제:** 다음 `Point` 클래스를 `public`으로 상속받아, `private` 멤버변수 `color`(`string`)와 생성자, `show()`, `setPoint()`, `setColor()`를 가진 `ColorPoint` 클래스를 작성한다.
+**문제:** 다음 `Point` 클래스를 `public`으로 상속받아, `private` 멤버 변수 `color`(`string`)와 생성자, `show()`, `setPoint()`, `setColor()`를 가진 `ColorPoint` 클래스를 작성한다.
 
 ```cpp wide-ok
 #include <iostream>
@@ -151,7 +151,7 @@ BLUE색으로 (10,20)에 위치한 점입니다.
 ```
 
 - **기본 생성자가 없는 기본 클래스:** `Point`에는 매개변수 2개 생성자만 있고 기본 생성자가 없다. 따라서 `ColorPoint`의 생성자는 반드시 `: Point(x, y)`로 기본 클래스 생성자를 지정해야 하며, 빠뜨리면 컴파일 오류가 난다.
-- **protected 멤버:** `move()`는 `protected`이므로 `main()` 같은 외부 함수는 `cp.move(10, 20)`을 호출할 수 없지만, 파생 클래스 `ColorPoint`의 멤버함수 `setPoint()`는 호출할 수 있다. 위치를 바꾸는 기능을 파생 클래스에만 열어 두고, 외부에는 파생 클래스가 정한 `setPoint()`로만 제공하는 설계이다.
+- **protected 멤버:** `move()`는 `protected`이므로 `main()` 같은 외부 함수는 `cp.move(10, 20)`을 호출할 수 없지만, 파생 클래스 `ColorPoint`의 멤버 함수 `setPoint()`는 호출할 수 있다. 위치를 바꾸는 기능을 파생 클래스에만 열어 두고, 외부에는 파생 클래스가 정한 `setPoint()`로만 제공하는 설계이다.
 
 ---
 
@@ -290,9 +290,9 @@ public:
 
 | 개념 | 핵심 요약 |
 |:-----|:-----|
-| 파생 클래스의 작성 | 기본 클래스를 `public`으로 상속받아 멤버변수와 멤버함수를 더하며, 기본 클래스의 `private` 멤버는 상속받은 `public` 함수로 다룬다. |
+| 파생 클래스의 작성 | 기본 클래스를 `public`으로 상속받아 멤버 변수와 멤버 함수를 더하며, 기본 클래스의 `private` 멤버는 상속받은 `public` 함수로 다룬다. |
 | 기본 클래스 생성자의 선택 | 파생 클래스 생성자의 초기화 목록 `: Base(인자)`로 기본 클래스 생성자를 고르며, 기본 클래스에 기본 생성자가 없으면 반드시 지정해야 한다. |
-| protected 멤버 | 외부 함수는 접근할 수 없지만 파생 클래스의 멤버함수는 접근할 수 있어, 파생 클래스에만 여는 기능에 쓴다. |
+| protected 멤버 | 외부 함수는 접근할 수 없지만 파생 클래스의 멤버 함수는 접근할 수 있어, 파생 클래스에만 여는 기능에 쓴다. |
 | 큐 | 선입선출 자료구조로, 뒤쪽으로 넣고 앞쪽에서 꺼낸다. |
 | 원형 큐 | 배열 끝 다음을 처음으로 이어 인덱스를 `% capacity`로 계산하여, 꺼내서 비워진 자리를 다시 쓴다. |
 
@@ -316,7 +316,7 @@ public:
    <details>
    <summary>정답</summary>
 
-   `move()`는 `Point`의 `protected` 멤버이고 `public` 상속에서도 `protected`로 남으므로, 외부 함수인 `main()`에서 호출하면 컴파일 오류가 난다. `protected` 상속으로 바꾸면 `Point`의 `public` 멤버 `getX()`가 `ColorPoint`에서 `protected`가 되므로 `main()`에서 `cp.getX()`도 호출할 수 없다. `ColorPoint`의 멤버함수 안에서는 여전히 호출할 수 있다(8장 강의 노트 2.4절).
+   `move()`는 `Point`의 `protected` 멤버이고 `public` 상속에서도 `protected`로 남으므로, 외부 함수인 `main()`에서 호출하면 컴파일 오류가 난다. `protected` 상속으로 바꾸면 `Point`의 `public` 멤버 `getX()`가 `ColorPoint`에서 `protected`가 되므로 `main()`에서 `cp.getX()`도 호출할 수 없다. `ColorPoint`의 멤버 함수 안에서는 여전히 호출할 수 있다(8장 강의 노트 2.4절).
 
    </details>
 

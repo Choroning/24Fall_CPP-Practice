@@ -12,7 +12,7 @@
 
 - [레포지토리 소개](#about-this-repository)
 - [강의 정보](#course-information)
-- [사전 요구사항](#prerequisites)
+- [사전 요구 사항](#prerequisites)
 - [레포지토리 구조](#repository-structure)
 - [라이선스](#license)
 
@@ -45,7 +45,7 @@
 C++의 기초와 객체지향 프로그래밍(캡슐화, 상속, 다형성)을 배우는 교양 과목이며, 컴퓨터언어실습Ⅱ는 같은 학기에 연계된 실습 과목입니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
 
 <br><a name="prerequisites"></a>
-## ✅ 사전 요구사항
+## ✅ 사전 요구 사항
 
 - 프로그래밍 개념에 대한 기본적인 이해
 - C++ 컴파일러 설치(예: GCC, Clang, MSVC)

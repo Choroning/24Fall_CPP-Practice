@@ -6,7 +6,7 @@
 
 > **학습 목표:**
 > 1. 여러 소스 파일로 된 프로젝트를 명령으로 직접 빌드할 때의 문제를 설명하고 빌드 시스템이 대신하는 일을 말할 수 있다
-> 2. CMake로 라이브러리 타깃과 실행 파일 타깃을 정의하고 `PUBLIC`과 `PRIVATE`에 따라 사용 요구사항이 전달되는 방식을 설명할 수 있다
+> 2. CMake로 라이브러리 타깃과 실행 파일 타깃을 정의하고 `PUBLIC`과 `PRIVATE`에 따라 사용 요구 사항이 전달되는 방식을 설명할 수 있다
 > 3. 빌드 유형, 컴파일러별 옵션, 새니타이저 빌드, 외부 라이브러리를 CMake 설정으로 지정하고 소스 밖의 빌드 디렉터리에서 구성하고 빌드할 수 있다
 > 4. GoogleTest로 함수와 클래스의 단위 테스트를 작성하고 CTest로 실행하여 실패 보고를 읽을 수 있다
 > 5. 경계값과 오류 경로를 포함하도록 시험할 경우를 고르고, 새니타이저를 켠 시험으로 테스트가 놓치는 오류를 찾을 수 있다
@@ -21,7 +21,7 @@
 - [2. CMake로 정의하는 프로젝트](#2-cmake로-정의하는-프로젝트)
   - [2.1 예제 프로젝트의 구조](#21-예제-프로젝트의-구조)
   - [2.2 `CMakeLists.txt`와 타깃](#22-cmakeliststxt와-타깃)
-  - [2.3 사용 요구사항과 `PUBLIC`, `PRIVATE`](#23-사용-요구사항과-public-private)
+  - [2.3 사용 요구 사항과 `PUBLIC`, `PRIVATE`](#23-사용-요구-사항과-public-private)
   - [2.4 구성과 빌드](#24-구성과-빌드)
   - [2.5 증분 빌드](#25-증분-빌드)
 - [3. 빌드 설정](#3-빌드-설정)
@@ -69,7 +69,7 @@ $ c++ main.o parse.o bounded_stack.o -o sum
 
 ### 1.2 빌드 시스템과 CMake
 
-> **용어 정의:** **빌드 시스템(buildsystem)** 은 프로젝트의 실행 파일과 라이브러리를 소스코드로부터 어떻게 만드는지 기술한 것으로, 빌드 도구가 이를 읽어 필요한 컴파일과 링크 명령을 실행한다.
+> **용어 정의:** **빌드 시스템(buildsystem)** 은 프로젝트의 실행 파일과 라이브러리를 소스 코드로부터 어떻게 만드는지 기술한 것으로, 빌드 도구가 이를 읽어 필요한 컴파일과 링크 명령을 실행한다.
 
 Make와 Ninja 같은 빌드 도구는 "이 파일은 저 파일들로부터 이 명령으로 만든다"는 규칙을 읽고, 바뀐 입력에 의존하는 파일만 다시 만든다. CMake는 이런 규칙 파일을 직접 쓰지 않고, 프로젝트를 기술한 `CMakeLists.txt`로부터 각 사용자의 환경에 맞는 빌드 시스템을 생성한다[1]. 이 생성을 맡는 부분을 생성기(generator)라 하며, 생성기는 Makefile, Ninja, Visual Studio, Xcode 같은 고유 빌드 시스템의 입력 파일을 쓴다[2]. 생성기는 플랫폼마다 쓸 수 있는 것이 다르며 `cmake --help`가 그 목록을 보여 준다[2].
 
@@ -122,7 +122,7 @@ numparse/
 - `src/`는 라이브러리의 구현, `app/`은 라이브러리를 쓰는 프로그램, `tests/`는 4절의 테스트이다.
 - `#pragma once`는 3장 7절에서 본 것처럼 헤더가 한 번역 단위에 두 번 포함되는 것을 막는다.
 
-`parse.h`는 15장 2.3절의 선언을 이름공간 `numparse`에 넣은 것이고, `parse.cpp`는 같은 절의 `parse_int` 정의이다.
+`parse.h`는 15장 2.3절의 선언을 이름 공간 `numparse`에 넣은 것이고, `parse.cpp`는 같은 절의 `parse_int` 정의이다.
 
 ```cpp
 #pragma once
@@ -243,7 +243,7 @@ target_link_libraries(sum PRIVATE numparse)
 | `target_compile_features(numparse PUBLIC cxx_std_23)` | C++23을 요구한다. 필요한 컴파일러 플래그는 CMake가 자동으로 붙인다[4] |
 | `target_compile_options(numparse PRIVATE -Wall -Wextra)` | `numparse` 자신을 컴파일할 때만 경고 옵션을 준다 |
 | `add_executable(sum app/main.cpp)` | 실행 파일 타깃 `sum`을 만든다 |
-| `target_link_libraries(sum PRIVATE numparse)` | `sum`을 `numparse`와 링크하고, `numparse`의 사용 요구사항을 받는다[5] |
+| `target_link_libraries(sum PRIVATE numparse)` | `sum`을 `numparse`와 링크하고, `numparse`의 사용 요구 사항을 받는다[5] |
 
 *표 1. 예제의 `CMakeLists.txt`가 쓰는 명령*
 
@@ -251,11 +251,11 @@ target_link_libraries(sum PRIVATE numparse)
 
 > **[시스템프로그래밍]** 시스템프로그래밍에서 배우는 정적 라이브러리는 여러 목적 파일을 하나로 묶은 아카이브 파일(`.a`, Windows는 `.lib`)이다. 링커는 정적 라이브러리에서 프로그램이 참조하는 기호를 정의한 목적 파일만 골라 실행 파일에 복사하므로, `sum`은 실행할 때 `libnumparse.a`가 없어도 된다.
 
-### 2.3 사용 요구사항과 `PUBLIC`, `PRIVATE`
+### 2.3 사용 요구 사항과 `PUBLIC`, `PRIVATE`
 
-`numparse`를 쓰는 타깃은 `numparse`의 헤더를 찾을 수 있어야 하고, 그 헤더가 `std::expected`를 쓰므로 C++23으로 컴파일되어야 한다. CMake는 이런 조건을 그 라이브러리의 사용 요구사항으로 기록해 두었다가 라이브러리를 쓰는 타깃에 전달한다.
+`numparse`를 쓰는 타깃은 `numparse`의 헤더를 찾을 수 있어야 하고, 그 헤더가 `std::expected`를 쓰므로 C++23으로 컴파일되어야 한다. CMake는 이런 조건을 그 라이브러리의 사용 요구 사항으로 기록해 두었다가 라이브러리를 쓰는 타깃에 전달한다.
 
-> **용어 정의:** **사용 요구사항(usage requirement)** 은 어떤 타깃을 쓰는(링크하는) 다른 타깃이 컴파일되고 링크될 때 따라야 하는 포함 경로, 컴파일 옵션, 정의, 링크할 라이브러리 같은 조건이다.
+> **용어 정의:** **사용 요구 사항(usage requirement)** 은 어떤 타깃을 쓰는(링크하는) 다른 타깃이 컴파일되고 링크될 때 따라야 하는 포함 경로, 컴파일 옵션, 정의, 링크할 라이브러리 같은 조건이다.
 
 `target_` 명령의 범위 키워드가 이 전달을 정한다[3].
 
@@ -265,9 +265,9 @@ target_link_libraries(sum PRIVATE numparse)
 | `PUBLIC` | 적용 | 적용 | `include` 경로, C++23 요구 |
 | `INTERFACE` | 적용하지 않음 | 적용 | 헤더만 있는 라이브러리의 포함 경로 |
 
-*표 2. 범위 키워드와 사용 요구사항의 전달*
+*표 2. 범위 키워드와 사용 요구 사항의 전달*
 
-사용 요구사항은 의존 관계를 따라 이어서 전달된다[3]. `target_link_libraries`로 연결한 라이브러리 타깃의 사용 요구사항이 전달되므로[5], `sum`은 `numparse`를 링크한다고만 적었는데도 `-Iinclude`와 C++23 플래그를 받는다. 반면 `PRIVATE`인 경고 옵션은 `sum`의 `main.cpp`에 붙지 않는다(3.5절에서 실제 명령으로 확인한다).
+사용 요구 사항은 의존 관계를 따라 이어서 전달된다[3]. `target_link_libraries`로 연결한 라이브러리 타깃의 사용 요구 사항이 전달되므로[5], `sum`은 `numparse`를 링크한다고만 적었는데도 `-Iinclude`와 C++23 플래그를 받는다. 반면 `PRIVATE`인 경고 옵션은 `sum`의 `main.cpp`에 붙지 않는다(3.5절에서 실제 명령으로 확인한다).
 
 범위를 잘못 고르면 라이브러리 자신은 빌드되고 그것을 쓰는 쪽에서 오류가 난다.
 
@@ -299,7 +299,7 @@ skip: 12ab
 sum = 12
 ```
 
-- `-S`는 프로젝트의 맨 위 디렉터리, `-B`는 빌드 디렉터리이며 없으면 만든다. `-G`는 생성기를 고른다[1]. `-G`를 생략하면 환경변수 `CMAKE_GENERATOR`가 정한 생성기를 쓰고, 이 변수가 없으면 CMake에 내장된 기본 생성기를 쓴다.
+- `-S`는 프로젝트의 맨 위 디렉터리, `-B`는 빌드 디렉터리이며 없으면 만든다. `-G`는 생성기를 고른다[1]. `-G`를 생략하면 환경 변수 `CMAKE_GENERATOR`가 정한 생성기를 쓰고, 이 변수가 없으면 CMake에 내장된 기본 생성기를 쓴다.
 - `cmake --build`는 생성기의 종류와 관계없이 같은 명령으로 빌드한다. Ninja는 빌드 명령마다 `[번호/전체]`를 보이며, 독립된 컴파일을 여러 프로세스로 함께 실행한다.
 - 라이브러리의 목적 파일 두 개가 먼저 만들어져 `libnumparse.a`로 묶이고, 그 뒤에 `sum`이 링크된다. 이 순서는 2.2절의 의존 관계에서 나온다.
 
@@ -592,7 +592,7 @@ TEST(ParseIntTest, RejectsMalformedText) {
 
 - `EXPECT_EQ(parse_int("42"), 42)`는 C++23의 `expected`와 값의 비교를 쓴다. 성공하여 42를 담고 있을 때만 같다.
 - 실패를 검사할 때 `parse_int("12ab").error()`를 바로 쓰지 않고 `error_of`를 거친다. 버그 때문에 파싱이 성공하면 성공한 `expected`의 `error()`를 부르게 되어 테스트 자체가 정의되지 않은 동작이 되기 때문이다(15장 2.3절). `error_of`는 성공을 `nullopt`로 바꾸어 비교가 실패하도록 한다.
-- GoogleTest는 출력할 줄 모르는 타입의 값을 원시 바이트로 출력한다. 타입과 같은 이름공간에 `PrintTo`를 정의하면 실패 메시지에 그 함수로 만든 글이 나온다[17].
+- GoogleTest는 출력할 줄 모르는 타입의 값을 원시 바이트로 출력한다. 타입과 같은 이름 공간에 `PrintTo`를 정의하면 실패 메시지에 그 함수로 만든 글이 나온다[17].
 
 > **용어 정의:** **테스트 픽스처(test fixture)** 는 여러 테스트가 같은 준비 상태에서 시작하도록 그 상태를 만드는 클래스로, GoogleTest는 `TEST_F`로 정의한 테스트마다 픽스처 객체를 새로 만든다.
 
@@ -827,7 +827,7 @@ allocated by thread T0 here:
 | 문장 | 판단과 근거 |
 |:-----|:-----|
 | CMake는 `CMakeLists.txt`를 읽어 직접 컴파일러를 호출하는 빌드 도구이다. | **F.** CMake는 Ninja나 Makefile 같은 고유 빌드 시스템의 입력 파일을 생성하고, 컴파일 명령은 그 빌드 도구가 실행한다(1.2절). |
-| `target_link_libraries(sum PRIVATE numparse)`만 적어도 `sum`은 `numparse`의 `include` 디렉터리를 쓸 수 있다. | **T.** `numparse`가 `include`를 `PUBLIC`으로 지정했으므로 그 사용 요구사항이 `numparse`를 링크하는 `sum`에 전달된다(2.3절). |
+| `target_link_libraries(sum PRIVATE numparse)`만 적어도 `sum`은 `numparse`의 `include` 디렉터리를 쓸 수 있다. | **T.** `numparse`가 `include`를 `PUBLIC`으로 지정했으므로 그 사용 요구 사항이 `numparse`를 링크하는 `sum`에 전달된다(2.3절). |
 | 헤더 파일 하나를 고치면 프로젝트의 모든 소스 파일이 다시 컴파일된다. | **F.** 빌드 시스템은 그 헤더를 포함하는 소스만 다시 컴파일하며, 2.5절에서 `parse.h`를 고쳤을 때 `bounded_stack.cpp`는 다시 컴파일되지 않았다. |
 | `CMAKE_BUILD_TYPE=Release`로 빌드한 테스트에서도 `assert`는 검사된다. | **F.** `Release`는 `-DNDEBUG`를 붙이므로 `assert` 문장이 통째로 사라지고, 그 안의 호출도 실행되지 않는다(3.1절, 4.2절). |
 | `EXPECT_EQ`가 실패하면 그 테스트 함수는 그 자리에서 끝난다. | **F.** `EXPECT_*`는 치명적이지 않은 실패로 기록하고 계속 실행하며, 함수를 끝내는 것은 `ASSERT_*`이다(4.3절). |
@@ -846,7 +846,7 @@ allocated by thread T0 here:
 | 빌드 시스템 | 소스로부터 실행 파일과 라이브러리를 만드는 규칙을 기술하며, 바뀐 입력에 의존하는 결과만 다시 만든다. |
 | CMake와 생성기 | `CMakeLists.txt`로부터 Ninja, Makefile, Visual Studio, Xcode 같은 고유 빌드 시스템의 입력 파일을 생성한다. |
 | 타깃 | `add_library`와 `add_executable`로 정의하는 실행 파일이나 라이브러리이며, 의존 관계는 `target_link_libraries`로 나타낸다. |
-| 사용 요구사항 | `PUBLIC`은 자신과 자신을 쓰는 타깃에, `PRIVATE`은 자신에게만, `INTERFACE`는 쓰는 타깃에만 포함 경로와 옵션을 적용한다. |
+| 사용 요구 사항 | `PUBLIC`은 자신과 자신을 쓰는 타깃에, `PRIVATE`은 자신에게만, `INTERFACE`는 쓰는 타깃에만 포함 경로와 옵션을 적용한다. |
 | 구성과 빌드 | `cmake -S . -B build`로 빌드 시스템을 생성하고 `cmake --build build`로 빌드하며, 빌드 결과는 소스 밖의 빌드 디렉터리에만 둔다. |
 | 증분 빌드 | 각 소스가 포함하는 헤더를 기록해 두어 고친 파일과 그 파일에 의존하는 결과만 다시 만든다. |
 | 빌드 유형 | `Debug`, `Release`, `RelWithDebInfo`, `MinSizeRel`이 최적화와 디버그 정보를 정하며, `Release` 계열은 `NDEBUG`로 `assert`를 없앤다. |
